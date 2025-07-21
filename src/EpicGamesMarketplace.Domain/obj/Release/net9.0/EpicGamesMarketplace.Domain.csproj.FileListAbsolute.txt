@@ -1,0 +1,11 @@
+E:\dubai\production\Market\src\EpicGamesMarketplace.Domain\bin\Release\net9.0\EpicGamesMarketplace.Domain.deps.json
+E:\dubai\production\Market\src\EpicGamesMarketplace.Domain\bin\Release\net9.0\EpicGamesMarketplace.Domain.dll
+E:\dubai\production\Market\src\EpicGamesMarketplace.Domain\bin\Release\net9.0\EpicGamesMarketplace.Domain.pdb
+E:\dubai\production\Market\src\EpicGamesMarketplace.Domain\obj\Release\net9.0\EpicGamesMarketplace.Domain.GeneratedMSBuildEditorConfig.editorconfig
+E:\dubai\production\Market\src\EpicGamesMarketplace.Domain\obj\Release\net9.0\EpicGamesMarketplace.Domain.AssemblyInfoInputs.cache
+E:\dubai\production\Market\src\EpicGamesMarketplace.Domain\obj\Release\net9.0\EpicGamesMarketplace.Domain.AssemblyInfo.cs
+E:\dubai\production\Market\src\EpicGamesMarketplace.Domain\obj\Release\net9.0\EpicGamesMarketplace.Domain.csproj.CoreCompileInputs.cache
+E:\dubai\production\Market\src\EpicGamesMarketplace.Domain\obj\Release\net9.0\EpicGamesMarketplace.Domain.dll
+E:\dubai\production\Market\src\EpicGamesMarketplace.Domain\obj\Release\net9.0\refint\EpicGamesMarketplace.Domain.dll
+E:\dubai\production\Market\src\EpicGamesMarketplace.Domain\obj\Release\net9.0\EpicGamesMarketplace.Domain.pdb
+E:\dubai\production\Market\src\EpicGamesMarketplace.Domain\obj\Release\net9.0\ref\EpicGamesMarketplace.Domain.dll

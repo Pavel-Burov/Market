@@ -1,0 +1,44 @@
+{
+  "PerformanceThresholds": {
+    "BasicCatalogRetrieval": {
+      "MaxResponseTimeMs": 2000,
+      "Description": "Basic catalog endpoint should respond within 2 seconds"
+    },
+    "CategoryFiltering": {
+      "MaxResponseTimeMs": 1500,
+      "Description": "Category filtering should respond within 1.5 seconds"
+    },
+    "SearchPerformance": {
+      "MaxResponseTimeMs": 3000,
+      "Description": "Search functionality should respond within 3 seconds"
+    },
+    "LargePageSize": {
+      "MaxResponseTimeMs": 5000,
+      "Description": "Large page requests should respond within 5 seconds"
+    }
+  },
+  "LoadTestSettings": {
+    "ConcurrentUsers": 10,
+    "RequestsPerUser": 5,
+    "MinSuccessRate": 0.8,
+    "MaxAverageResponseTimeMs": 10000,
+    "RapidRequestCount": 50
+  },
+  "CacheTestSettings": {
+    "CacheWarmupDelayMs": 100,
+    "ExpectedCacheImprovementPercent": 10
+  },
+  "ResourceLimits": {
+    "MaxMemoryIncreaseInMB": 100,
+    "MaxTestDurationMs": 300000
+  },
+  "TestEndpoints": [
+    "/api/accounts/catalog",
+    "/api/accounts/catalog?category=Fortnite",
+    "/api/accounts/catalog?category=EpicGames",
+    "/api/accounts/search?query=test&page=1&pageSize=10",
+    "/api/accounts/search?query=fortnite&page=1&pageSize=20",
+    "/api/accounts/search?query=account&page=1&pageSize=100",
+    "/api/accounts/featured"
+  ]
+}

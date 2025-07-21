@@ -1,0 +1,815 @@
+# Epic Games Marketplace - Примеры API запросов
+
+Этот документ содержит примеры HTTP запросов для всех основных эндпоинтов API.
+
+## 🔐 Аутентификация
+
+### Регистрация нового пользователя
+
+```http
+POST https://localhost:7001/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "SecurePassword123!",
+  "confirmPassword": "SecurePassword123!"
+}
+```
+
+**Ответ (201 Created):**
+```json
+{
+  "message": "Пользователь зарегистрирован успешно",
+  "userId": "550e8400-e29b-41d4-a716-446655440000"
+}
+```
+
+### Вход в систему
+
+```http
+POST https://localhost:7001/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "SecurePassword123!"
+}
+```
+
+**Ответ (200 OK):**
+```json
+{
+  "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "refreshToken": "550e8400-e29b-41d4-a716-446655440000",
+  "expiresAt": "2024-01-01T12:15:00Z",
+  "user": {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "email": "user@example.com",
+    "role": "buyer"
+  }
+}
+```
+
+### Обновление токена
+
+```http
+POST https://localhost:7001/api/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "550e8400-e29b-41d4-a716-446655440000"
+}
+```
+
+### Восстановление пароля
+
+```http
+POST https://localhost:7001/api/auth/forgot-password
+Content-Type: application/json
+
+{
+  "email": "user@example.com"
+}
+```
+
+### Сброс пароля
+
+```http
+POST https://localhost:7001/api/auth/reset-password
+Content-Type: application/json
+
+{
+  "token": "reset-token-here",
+  "newPassword": "NewSecurePassword123!",
+  "confirmPassword": "NewSecurePassword123!"
+}
+```
+
+## 👤 Управление пользователем
+
+### Получение профиля пользователя
+
+```http
+GET https://localhost:7001/api/user/profile
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+**Ответ (200 OK):**
+```json
+{
+  "id": "550e8400-e29b-41d4-a716-446655440000",
+  "email": "user@example.com",
+  "firstName": "John",
+  "lastName": "Doe",
+  "phoneNumber": "+1234567890",
+  "role": "buyer",
+  "isEmailVerified": true,
+  "createdAt": "2024-01-01T10:00:00Z",
+  "lastLoginAt": "2024-01-01T12:00:00Z"
+}
+```
+
+### Обновление профиля
+
+```http
+PUT https://localhost:7001/api/user/profile
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "phoneNumber": "+1234567890"
+}
+```
+
+### Смена пароля
+
+```http
+POST https://localhost:7001/api/user/change-password
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "currentPassword": "OldPassword123!",
+  "newPassword": "NewPassword123!",
+  "confirmNewPassword": "NewPassword123!"
+}
+```
+
+### Подтверждение email
+
+```http
+POST https://localhost:7001/api/user/verify-email
+Content-Type: application/json
+
+{
+  "token": "email-verification-token"
+}
+```
+
+## 🎮 Управление аккаунтами
+
+### Получение каталога аккаунтов
+
+```http
+GET https://localhost:7001/api/accounts/catalog?category=Fortnite&page=1&pageSize=20&minPrice=50&maxPrice=500
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+**Параметры запроса:**
+- `category` (optional): `Fortnite`, `EpicGames`
+- `page` (optional): Номер страницы (по умолчанию 1)
+- `pageSize` (optional): Размер страницы (по умолчанию 20, максимум 100)
+- `minPrice` (optional): Минимальная цена
+- `maxPrice` (optional): Максимальная цена
+- `sortBy` (optional): `price`, `createdAt`, `popularity`
+- `sortOrder` (optional): `asc`, `desc`
+
+**Ответ (200 OK):**
+```json
+{
+  "items": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "title": "Fortnite Account with Rare Skins",
+      "description": "Account with exclusive skins and V-Bucks",
+      "price": 150.00,
+      "category": "Fortnite",
+      "status": "active",
+      "seller": {
+        "id": "550e8400-e29b-41d4-a716-446655440001",
+        "username": "seller123",
+        "rating": 4.8,
+        "totalSales": 25
+      },
+      "fortniteData": {
+        "vBucks": 2500,
+        "level": 85,
+        "battlePassTier": 100,
+        "rareSkins": ["Skull Trooper", "Renegade Raider"],
+        "wins": 150,
+        "kills": 1200
+      },
+      "images": [
+        "https://example.com/image1.jpg",
+        "https://example.com/image2.jpg"
+      ],
+      "createdAt": "2024-01-01T10:00:00Z",
+      "updatedAt": "2024-01-01T11:00:00Z"
+    }
+  ],
+  "pagination": {
+    "currentPage": 1,
+    "pageSize": 20,
+    "totalItems": 150,
+    "totalPages": 8,
+    "hasNextPage": true,
+    "hasPreviousPage": false
+  }
+}
+```
+
+### Поиск аккаунтов
+
+```http
+GET https://localhost:7001/api/accounts/search?query=fortnite%20skull%20trooper&page=1&pageSize=20
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+### Получение деталей аккаунта
+
+```http
+GET https://localhost:7001/api/accounts/550e8400-e29b-41d4-a716-446655440000
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+### Создание листинга аккаунта
+
+```http
+POST https://localhost:7001/api/accounts
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "title": "Epic Fortnite Account with Rare Skins",
+  "description": "High-level Fortnite account with exclusive skins, high V-Bucks balance, and impressive stats",
+  "price": 200.00,
+  "category": "Fortnite",
+  "fortniteAccountData": {
+    "vBucks": 5000,
+    "level": 120,
+    "battlePassTier": 100,
+    "rareSkins": ["Black Knight", "Skull Trooper", "Renegade Raider"],
+    "wins": 250,
+    "kills": 1500,
+    "kd": 2.1,
+    "winRate": 15.5
+  },
+  "epicAccountData": {
+    "games": ["Fortnite", "Rocket League", "Fall Guys"],
+    "epicGamesTitles": ["Fortnite", "Rocket League", "Fall Guys", "Unreal Tournament"]
+  },
+  "tags": ["rare-skins", "high-level", "battle-pass"]
+}
+```
+
+**Ответ (201 Created):**
+```json
+{
+  "id": "550e8400-e29b-41d4-a716-446655440000",
+  "message": "Листинг аккаунта создан успешно",
+  "status": "pending_review"
+}
+```
+
+### Обновление листинга аккаунта
+
+```http
+PUT https://localhost:7001/api/accounts/550e8400-e29b-41d4-a716-446655440000
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "title": "Updated Title",
+  "description": "Updated description",
+  "price": 180.00
+}
+```
+
+### Удаление листинга аккаунта
+
+```http
+DELETE https://localhost:7001/api/accounts/550e8400-e29b-41d4-a716-446655440000
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+### Покупка аккаунта
+
+```http
+POST https://localhost:7001/api/accounts/550e8400-e29b-41d4-a716-446655440000/purchase
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "paymentMethod": "wallet"
+}
+```
+
+**Ответ (200 OK):**
+```json
+{
+  "purchaseId": "550e8400-e29b-41d4-a716-446655440002",
+  "message": "Покупка выполнена успешно",
+  "accountDetails": {
+    "username": "account_username",
+    "password": "account_password",
+    "email": "account@example.com"
+  },
+  "transactionId": "550e8400-e29b-41d4-a716-446655440003"
+}
+```
+
+### Получение рекомендуемых аккаунтов
+
+```http
+GET https://localhost:7001/api/accounts/featured
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+## 💰 Управление кошельком
+
+### Получение баланса
+
+```http
+GET https://localhost:7001/api/wallet/balance
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+**Ответ (200 OK):**
+```json
+{
+  "balance": 500.00,
+  "currency": "USD",
+  "lastUpdated": "2024-01-01T12:00:00Z"
+}
+```
+
+### Пополнение баланса
+
+```http
+POST https://localhost:7001/api/wallet/deposit
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "amount": 100.00,
+  "paymentMethod": "credit_card",
+  "paymentDetails": {
+    "cardNumber": "4111111111111111",
+    "expiryMonth": "12",
+    "expiryYear": "2025",
+    "cvv": "123",
+    "cardholderName": "John Doe"
+  }
+}
+```
+
+**Ответ (200 OK):**
+```json
+{
+  "transactionId": "550e8400-e29b-41d4-a716-446655440003",
+  "message": "Баланс пополнен успешно",
+  "newBalance": 600.00,
+  "amount": 100.00
+}
+```
+
+### История транзакций
+
+```http
+GET https://localhost:7001/api/wallet/transactions?page=1&pageSize=20&type=all&startDate=2024-01-01&endDate=2024-01-31
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+**Параметры запроса:**
+- `page` (optional): Номер страницы
+- `pageSize` (optional): Размер страницы
+- `type` (optional): `all`, `deposit`, `purchase`, `sale`, `withdrawal`
+- `startDate` (optional): Дата начала (YYYY-MM-DD)
+- `endDate` (optional): Дата окончания (YYYY-MM-DD)
+
+**Ответ (200 OK):**
+```json
+{
+  "transactions": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440003",
+      "type": "deposit",
+      "amount": 100.00,
+      "description": "Пополнение баланса",
+      "status": "completed",
+      "createdAt": "2024-01-01T12:00:00Z",
+      "completedAt": "2024-01-01T12:01:00Z"
+    },
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440004",
+      "type": "purchase",
+      "amount": -150.00,
+      "description": "Покупка аккаунта: Fortnite Account with Rare Skins",
+      "status": "completed",
+      "accountId": "550e8400-e29b-41d4-a716-446655440000",
+      "createdAt": "2024-01-01T11:00:00Z",
+      "completedAt": "2024-01-01T11:01:00Z"
+    }
+  ],
+  "pagination": {
+    "currentPage": 1,
+    "pageSize": 20,
+    "totalItems": 25,
+    "totalPages": 2
+  }
+}
+```
+
+### Вывод средств
+
+```http
+POST https://localhost:7001/api/wallet/withdraw
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "amount": 50.00,
+  "withdrawalMethod": "bank_transfer",
+  "bankDetails": {
+    "accountNumber": "1234567890",
+    "routingNumber": "123456789",
+    "accountHolderName": "John Doe"
+  }
+}
+```
+
+## 📊 Дашборд и статистика
+
+### Получение дашборда пользователя
+
+```http
+GET https://localhost:7001/api/dashboard
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+**Ответ (200 OK):**
+```json
+{
+  "user": {
+    "totalPurchases": 5,
+    "totalSales": 3,
+    "totalSpent": 750.00,
+    "totalEarned": 450.00,
+    "currentBalance": 200.00
+  },
+  "recentActivity": [
+    {
+      "type": "purchase",
+      "description": "Купил аккаунт Fortnite",
+      "amount": -150.00,
+      "date": "2024-01-01T12:00:00Z"
+    }
+  ],
+  "activeListings": 2,
+  "pendingPurchases": 0,
+  "notifications": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440005",
+      "type": "info",
+      "message": "Ваш аккаунт был продан!",
+      "isRead": false,
+      "createdAt": "2024-01-01T10:00:00Z"
+    }
+  ]
+}
+```
+
+### Статистика продаж (для продавцов)
+
+```http
+GET https://localhost:7001/api/dashboard/sales-stats?period=month
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+**Параметры запроса:**
+- `period`: `week`, `month`, `quarter`, `year`
+
+## 🔍 Поиск и фильтрация
+
+### Расширенный поиск
+
+```http
+POST https://localhost:7001/api/accounts/advanced-search
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "query": "fortnite",
+  "category": "Fortnite",
+  "priceRange": {
+    "min": 50,
+    "max": 300
+  },
+  "fortniteFilters": {
+    "minLevel": 50,
+    "minVBucks": 1000,
+    "requiredSkins": ["Skull Trooper"],
+    "minWins": 100
+  },
+  "sortBy": "price",
+  "sortOrder": "asc",
+  "page": 1,
+  "pageSize": 20
+}
+```
+
+### Получение фильтров
+
+```http
+GET https://localhost:7001/api/accounts/filters
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+**Ответ (200 OK):**
+```json
+{
+  "categories": ["Fortnite", "EpicGames"],
+  "priceRanges": [
+    {"label": "До $50", "min": 0, "max": 50},
+    {"label": "$50-$100", "min": 50, "max": 100},
+    {"label": "$100-$200", "min": 100, "max": 200},
+    {"label": "Свыше $200", "min": 200, "max": null}
+  ],
+  "fortniteFilters": {
+    "levelRanges": [
+      {"label": "1-50", "min": 1, "max": 50},
+      {"label": "51-100", "min": 51, "max": 100},
+      {"label": "100+", "min": 100, "max": null}
+    ],
+    "popularSkins": ["Skull Trooper", "Renegade Raider", "Black Knight"],
+    "vBucksRanges": [
+      {"label": "До 1000", "min": 0, "max": 1000},
+      {"label": "1000-5000", "min": 1000, "max": 5000},
+      {"label": "5000+", "min": 5000, "max": null}
+    ]
+  }
+}
+```
+
+## 🛡️ Администрирование (только для админов)
+
+### Получение всех пользователей
+
+```http
+GET https://localhost:7001/api/admin/users?page=1&pageSize=50&role=all&status=all
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+X-API-Key: your-admin-api-key
+```
+
+### Модерация листингов
+
+```http
+POST https://localhost:7001/api/admin/accounts/550e8400-e29b-41d4-a716-446655440000/moderate
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+X-API-Key: your-admin-api-key
+Content-Type: application/json
+
+{
+  "action": "approve",
+  "reason": "Листинг соответствует требованиям"
+}
+```
+
+### Блокировка пользователя
+
+```http
+POST https://localhost:7001/api/admin/users/550e8400-e29b-41d4-a716-446655440001/block
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+X-API-Key: your-admin-api-key
+Content-Type: application/json
+
+{
+  "reason": "Нарушение правил платформы",
+  "duration": "permanent"
+}
+```
+
+## 📈 Аналитика и отчеты
+
+### Получение аналитики платформы
+
+```http
+GET https://localhost:7001/api/analytics/platform?period=month
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+X-API-Key: your-admin-api-key
+```
+
+### Экспорт данных
+
+```http
+GET https://localhost:7001/api/export/transactions?format=csv&startDate=2024-01-01&endDate=2024-01-31
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+## 🔔 Уведомления
+
+### Получение уведомлений
+
+```http
+GET https://localhost:7001/api/notifications?page=1&pageSize=20&unreadOnly=false
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+### Отметить уведомление как прочитанное
+
+```http
+PUT https://localhost:7001/api/notifications/550e8400-e29b-41d4-a716-446655440005/read
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+## 🏥 Мониторинг системы
+
+### Health Check
+
+```http
+GET https://localhost:7001/health
+```
+
+**Ответ (200 OK):**
+```json
+{
+  "status": "Healthy",
+  "checks": {
+    "database": "Healthy",
+    "redis": "Healthy",
+    "email": "Healthy"
+  },
+  "duration": "00:00:00.0234567",
+  "timestamp": "2024-01-01T12:00:00Z"
+}
+```
+
+### Метрики системы
+
+```http
+GET https://localhost:7001/metrics
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+X-API-Key: your-admin-api-key
+```
+
+## 🚨 Обработка ошибок
+
+### Стандартный формат ошибок
+
+```json
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Данные запроса содержат ошибки",
+    "details": [
+      {
+        "field": "email",
+        "message": "Email адрес обязателен"
+      },
+      {
+        "field": "password",
+        "message": "Пароль должен содержать минимум 8 символов"
+      }
+    ],
+    "timestamp": "2024-01-01T12:00:00Z",
+    "traceId": "550e8400-e29b-41d4-a716-446655440000"
+  }
+}
+```
+
+### Коды ошибок
+
+- `400 Bad Request` - Неверный запрос
+- `401 Unauthorized` - Не авторизован
+- `403 Forbidden` - Доступ запрещен
+- `404 Not Found` - Ресурс не найден
+- `409 Conflict` - Конфликт данных
+- `422 Unprocessable Entity` - Ошибка валидации
+- `429 Too Many Requests` - Превышен лимит запросов
+- `500 Internal Server Error` - Внутренняя ошибка сервера
+
+## 📝 Примечания
+
+### Заголовки запросов
+
+Все запросы должны содержать:
+```
+Content-Type: application/json
+Authorization: Bearer {your-jwt-token}
+```
+
+Для админских запросов дополнительно:
+```
+X-API-Key: {your-api-key}
+```
+
+### Пагинация
+
+Все эндпоинты с пагинацией возвращают:
+```json
+{
+  "items": [...],
+  "pagination": {
+    "currentPage": 1,
+    "pageSize": 20,
+    "totalItems": 100,
+    "totalPages": 5,
+    "hasNextPage": true,
+    "hasPreviousPage": false
+  }
+}
+```
+
+### Rate Limiting
+
+- Обычные пользователи: 60 запросов в минуту
+- Админы: 120 запросов в минуту
+- При превышении лимита возвращается `429 Too Many Requests`
+
+### Версионирование API
+
+Текущая версия API: `v1`
+Все эндпоинты начинаются с `/api/`
+#
+## Создание листинга аккаунта (новый формат)
+
+```http
+POST https://localhost:7001/api/accounts
+X-API-Key: your-api-key-here
+Content-Type: application/json
+
+{
+  "seller_id": "550e8400-e29b-41d4-a716-446655440000",
+  "title": "Epic Fortnite Account with Rare Skins",
+  "description": "High-level Fortnite account with exclusive skins including Skull Trooper and Black Knight. Account has over 2500 V-Bucks and impressive battle royale statistics. Perfect for collectors and competitive players.",
+  "account_id": "epic_account_12345",
+  "email": "account@example.com",
+  "password": "SecureAccountPassword123!",
+  "email_password": "EmailPassword456!",
+  "price": 1500.0,
+  "category_id": 9,
+  "fortnite_value": 1200.0,
+  "outfit_count": 23,
+  "outfits": [
+    {
+      "id": "cid_028_athena_commando_f",
+      "name": "Skull Trooper",
+      "rarity": "legendary",
+      "type": "outfit",
+      "icon_url": "https://fortnite-api.com/images/cosmetics/br/cid_028_athena_commando_f/icon.png"
+    },
+    {
+      "id": "cid_017_athena_commando_m",
+      "name": "Black Knight",
+      "rarity": "legendary", 
+      "type": "outfit",
+      "icon_url": "https://fortnite-api.com/images/cosmetics/br/cid_017_athena_commando_m/icon.png"
+    }
+  ],
+  "backpack_count": 15,
+  "pickaxe_count": 10,
+  "glider_count": 8,
+  "wrap_count": 5,
+  "emote_count": 20,
+  "total_items": 100,
+  "type_counts": {
+    "outfit": 23,
+    "backpack": 15,
+    "pickaxe": 10,
+    "glider": 8,
+    "wrap": 5,
+    "emote": 20
+  },
+  "epic_games_value": 300.0,
+  "total_games": 5,
+  "games": [
+    "Fortnite",
+    "Rocket League", 
+    "Fall Guys"
+  ],
+  "epic_games_titles": [
+    "Fortnite Battle Royale",
+    "Rocket League",
+    "Fall Guys: Ultimate Knockout"
+  ],
+  "total_cost_rub": 150000.0,
+  "total_cost_usd": 1500.0,
+  "formatted_total_rub": "150,000 RUB",
+  "formatted_total_usd": "$1,500.00",
+  "screenshots": [
+    "https://example.com/screenshots/account_overview.jpg",
+    "https://example.com/screenshots/rare_skins.jpg"
+  ],
+  "tags": [
+    "rare-skins",
+    "high-level",
+    "battle-pass",
+    "skull-trooper"
+  ],
+  "is_negotiable": false,
+  "is_featured": false
+}
+```
+
+**Ответ (200 OK):**
+```json
+{
+  "success": true,
+  "id": "550e8400-e29b-41d4-a716-446655440001",
+  "message": "Account listing created successfully",
+  "status": "pending_review"
+}
+```
