@@ -77,7 +77,7 @@ public static class DependencyInjection
         // Repositories
         services.AddScoped(typeof(IRepository<>), typeof(BaseRepository<>));
         services.AddScoped<IUserRepository, UserRepository>();
-        services.AddScoped<IPromoCodeRepository, PromoCodeRepository>();
+
         services.AddScoped<Domain.Common.IRefreshTokenRepository, RefreshTokenRepository>();
         services.AddScoped<IApiKeyRepository, ApiKeyRepository>();
         services.AddScoped<IPurchaseRepository, PurchaseRepository>();

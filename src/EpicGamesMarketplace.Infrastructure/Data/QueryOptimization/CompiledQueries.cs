@@ -44,8 +44,7 @@ public static class CompiledQueries
                     .ThenInclude(fd => fd!.Items.Where(i => !i.IsDeleted))
                 .Include(al => al.Screenshots.Where(s => !s.IsDeleted))
                 .Include(al => al.Tags.Where(t => !t.IsDeleted))
-                .Include(al => al.PromoCode)
-                    .ThenInclude(pc => pc!.Influencer)
+
                 .AsNoTracking()
                 .FirstOrDefault());
 
@@ -95,12 +94,7 @@ public static class CompiledQueries
                 .Include(ak => ak.User)
                 .FirstOrDefault());
 
-    public static readonly Func<ApplicationDbContext, string, Task<PromoCode?>> GetPromoCodeByCodeAsync =
-        EF.CompileAsyncQuery((ApplicationDbContext context, string code) =>
-            context.PromoCodes
-                .Where(pc => pc.Code == code && pc.IsActive && !pc.IsDeleted)
-                .Include(pc => pc.Influencer)
-                .FirstOrDefault());
+
 
     public static readonly Func<ApplicationDbContext, string, Task<RefreshToken?>> GetRefreshTokenAsync =
         EF.CompileAsyncQuery((ApplicationDbContext context, string token) =>

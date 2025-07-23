@@ -46,11 +46,7 @@ public class CreateAccountListingValidator : AbstractValidator<CreateAccountList
             .NotEmpty()
             .WithMessage("Account ID is required");
 
-        // Validate promo code if provided
-        RuleFor(x => x.PromoCode)
-            .MaximumLength(50)
-            .When(x => !string.IsNullOrEmpty(x.PromoCode))
-            .WithMessage("Promo code must not exceed 50 characters");
+
 
         // Validate Fortnite data consistency
         RuleFor(x => x)

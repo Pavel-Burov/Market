@@ -184,7 +184,7 @@ public class DashboardService : IDashboardService
     private async Task<DashboardStatsDto> CalculateSellerStatsAsync(Guid userId)
     {
         var now = DateTime.UtcNow;
-        var thisMonthStart = new DateTime(now.Year, now.Month, 1);
+        var thisMonthStart = new DateTime(now.Year, now.Month, 1, 0, 0, 0, DateTimeKind.Utc);
         var lastMonthStart = thisMonthStart.AddMonths(-1);
         var lastMonthEnd = thisMonthStart.AddDays(-1);
 
@@ -227,7 +227,7 @@ public class DashboardService : IDashboardService
     private async Task<DashboardStatsDto> CalculateBuyerStatsAsync(Guid userId)
     {
         var now = DateTime.UtcNow;
-        var thisMonthStart = new DateTime(now.Year, now.Month, 1);
+        var thisMonthStart = new DateTime(now.Year, now.Month, 1, 0, 0, 0, DateTimeKind.Utc);
         var lastMonthStart = thisMonthStart.AddMonths(-1);
         var lastMonthEnd = thisMonthStart.AddDays(-1);
 
@@ -260,7 +260,7 @@ public class DashboardService : IDashboardService
     private async Task<DashboardStatsDto> CalculateAdminStatsAsync()
     {
         var now = DateTime.UtcNow;
-        var thisMonthStart = new DateTime(now.Year, now.Month, 1);
+        var thisMonthStart = new DateTime(now.Year, now.Month, 1, 0, 0, 0, DateTimeKind.Utc);
         var lastMonthStart = thisMonthStart.AddMonths(-1);
         var lastMonthEnd = thisMonthStart.AddDays(-1);
 

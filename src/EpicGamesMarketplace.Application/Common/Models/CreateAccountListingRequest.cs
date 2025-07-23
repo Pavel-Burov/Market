@@ -100,7 +100,5 @@ public class CreateAccountListingRequest
     [JsonPropertyName("is_featured")]
     public bool IsFeatured { get; set; } = false;
     
-    // Optional promo code for referral tracking
-    [JsonPropertyName("promo_code")]
-    public string? PromoCode { get; set; }
+
 }

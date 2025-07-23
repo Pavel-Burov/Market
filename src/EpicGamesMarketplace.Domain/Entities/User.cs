@@ -16,7 +16,6 @@ public class User : BaseEntity
     
     // Navigation properties
     public virtual UserProfile? Profile { get; set; }
-    public virtual ICollection<PromoCode> PromoCodes { get; set; } = new List<PromoCode>();
     public virtual ICollection<TrackedDomain> TrackedDomains { get; set; } = new List<TrackedDomain>();
     public virtual ICollection<AccountListing> AccountListings { get; set; } = new List<AccountListing>();
     public virtual ICollection<Purchase> Purchases { get; set; } = new List<Purchase>();

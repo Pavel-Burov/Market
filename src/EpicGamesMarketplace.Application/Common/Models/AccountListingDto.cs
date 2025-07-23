@@ -26,7 +26,4 @@ public class AccountListingDto
     // Media and metadata
     public List<string> Screenshots { get; set; } = new List<string>();
     public List<string> Tags { get; set; } = new List<string>();
-    
-    // Referral tracking
-    public string? PromoCode { get; set; }
 }

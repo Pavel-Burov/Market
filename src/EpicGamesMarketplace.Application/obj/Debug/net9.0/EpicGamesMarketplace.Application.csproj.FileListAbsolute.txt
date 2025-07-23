@@ -13,3 +13,4 @@ E:\dubai\production\Market\src\EpicGamesMarketplace.Application\obj\Debug\net9.0
 E:\dubai\production\Market\src\EpicGamesMarketplace.Application\obj\Debug\net9.0\refint\EpicGamesMarketplace.Application.dll
 E:\dubai\production\Market\src\EpicGamesMarketplace.Application\obj\Debug\net9.0\EpicGamesMarketplace.Application.pdb
 E:\dubai\production\Market\src\EpicGamesMarketplace.Application\obj\Debug\net9.0\ref\EpicGamesMarketplace.Application.dll
+E:\dubai\production\Market\src\EpicGamesMarketplace.Application\obj\Debug\net9.0\EpicGamesMarketplace.Application.sourcelink.json

@@ -297,3 +297,4 @@ E:\dubai\production\Market\tests\EpicGamesMarketplace.UnitTests\bin\Debug\net9.0
 E:\dubai\production\Market\tests\EpicGamesMarketplace.UnitTests\bin\Debug\net9.0\System.IdentityModel.Tokens.Jwt.dll
 E:\dubai\production\Market\tests\EpicGamesMarketplace.UnitTests\bin\Debug\net9.0\System.Security.Permissions.dll
 E:\dubai\production\Market\tests\EpicGamesMarketplace.UnitTests\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.InMemory.dll
+E:\dubai\production\Market\tests\EpicGamesMarketplace.UnitTests\obj\Debug\net9.0\EpicGamesMarketplace.UnitTests.sourcelink.json

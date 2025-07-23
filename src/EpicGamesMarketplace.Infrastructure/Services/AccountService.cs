@@ -10,7 +10,6 @@ namespace EpicGamesMarketplace.Infrastructure.Services;
 public class AccountService : IAccountService
 {
     private readonly IAccountListingRepository _accountListingRepository;
-    private readonly IPromoCodeRepository _promoCodeRepository;
     private readonly IUserRepository _userRepository;
     private readonly ITagRepository _tagRepository;
     private readonly IUnitOfWork _unitOfWork;
@@ -18,14 +17,12 @@ public class AccountService : IAccountService
 
     public AccountService(
         IAccountListingRepository accountListingRepository,
-        IPromoCodeRepository promoCodeRepository,
         IUserRepository userRepository,
         ITagRepository tagRepository,
         IUnitOfWork unitOfWork,
         ILogger<AccountService> logger)
     {
         _accountListingRepository = accountListingRepository;
-        _promoCodeRepository = promoCodeRepository;
         _userRepository = userRepository;
         _tagRepository = tagRepository;
         _unitOfWork = unitOfWork;
@@ -56,22 +53,7 @@ public class AccountService : IAccountService
                 };
             }
 
-            // Validate and link promo code if provided
-            PromoCode? promoCode = null;
-            if (!string.IsNullOrEmpty(request.PromoCode))
-            {
-                promoCode = await _promoCodeRepository.GetByCodeAsync(request.PromoCode);
-                if (promoCode == null)
-                {
-                    _logger.LogWarning("Invalid promo code provided: {PromoCode}", request.PromoCode);
-                    // Continue without promo code rather than failing
-                }
-                else if (!promoCode.IsActive || (promoCode.ExpiresAt.HasValue && promoCode.ExpiresAt < DateTime.UtcNow))
-                {
-                    _logger.LogWarning("Expired or inactive promo code provided: {PromoCode}", request.PromoCode);
-                    promoCode = null; // Don't use expired/inactive codes
-                }
-            }
+
 
             // Validate category
             if (!Enum.IsDefined(typeof(AccountCategory), request.CategoryId))
@@ -95,7 +77,6 @@ public class AccountService : IAccountService
                 IsNegotiable = request.IsNegotiable,
                 IsFeatured = request.IsFeatured,
                 SellerId = request.SellerId,
-                PromoCodeId = promoCode?.Id,
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow
             };
@@ -206,15 +187,6 @@ public class AccountService : IAccountService
 
             // Save to database
             await _accountListingRepository.AddAsync(accountListing);
-            
-            // Update promo code usage count if used
-            if (promoCode != null)
-            {
-                promoCode.UsageCount++;
-                promoCode.UpdatedAt = DateTime.UtcNow;
-                await _promoCodeRepository.UpdateAsync(promoCode);
-            }
-
             await _unitOfWork.SaveChangesAsync();
 
             _logger.LogInformation("Account listing created successfully: {ListingId}", accountListing.Id);
@@ -462,8 +434,7 @@ public class AccountService : IAccountService
                 }).ToList()
             } : null,
             Screenshots = listing.Screenshots.Select(s => s.Url).ToList(),
-            Tags = listing.Tags.Select(t => t.Name).ToList(),
-            PromoCode = listing.PromoCode?.Code
+            Tags = listing.Tags.Select(t => t.Name).ToList()
         };
     }
 }

@@ -9,3 +9,4 @@ E:\dubai\production\Market\src\EpicGamesMarketplace.Domain\obj\Debug\net9.0\Epic
 E:\dubai\production\Market\src\EpicGamesMarketplace.Domain\obj\Debug\net9.0\refint\EpicGamesMarketplace.Domain.dll
 E:\dubai\production\Market\src\EpicGamesMarketplace.Domain\obj\Debug\net9.0\EpicGamesMarketplace.Domain.pdb
 E:\dubai\production\Market\src\EpicGamesMarketplace.Domain\obj\Debug\net9.0\ref\EpicGamesMarketplace.Domain.dll
+E:\dubai\production\Market\src\EpicGamesMarketplace.Domain\obj\Debug\net9.0\EpicGamesMarketplace.Domain.sourcelink.json

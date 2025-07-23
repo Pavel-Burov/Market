@@ -19,10 +19,8 @@ public class ApplicationDbContext : DbContext, IApplicationDbContext
     public DbSet<EpicAccountData> EpicAccountData => Set<EpicAccountData>();
     public DbSet<FortniteAccountData> FortniteAccountData => Set<FortniteAccountData>();
     public DbSet<FortniteItem> FortniteItems => Set<FortniteItem>();
-    public DbSet<PromoCode> PromoCodes => Set<PromoCode>();
     public DbSet<TrackedDomain> TrackedDomains => Set<TrackedDomain>();
     public DbSet<Purchase> Purchases => Set<Purchase>();
-    public DbSet<ReferralSource> ReferralSources => Set<ReferralSource>();
     public DbSet<Screenshot> Screenshots => Set<Screenshot>();
     public DbSet<Tag> Tags => Set<Tag>();
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();

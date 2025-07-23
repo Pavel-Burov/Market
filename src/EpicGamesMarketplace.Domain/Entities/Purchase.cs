@@ -17,9 +17,7 @@ public class Purchase : BaseEntity
     public Guid AccountListingId { get; set; }
     public virtual AccountListing AccountListing { get; set; } = null!;
     
-    // Referral tracking
-    public Guid? ReferralSourceId { get; set; }
-    public virtual ReferralSource? ReferralSource { get; set; }
+
     
     // Commission tracking
     public decimal? CommissionAmount { get; set; }

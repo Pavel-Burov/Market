@@ -217,18 +217,7 @@ public class QueryOptimizationService : IQueryOptimizationService
         }
     }
 
-    public async Task<PromoCode?> GetPromoCodeByCodeAsync(string code)
-    {
-        try
-        {
-            return await CompiledQueries.GetPromoCodeByCodeAsync(_context, code);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "Error getting promo code by code {Code}", code);
-            return null;
-        }
-    }
+
 
     public async Task<RefreshToken?> GetRefreshTokenAsync(string token)
     {

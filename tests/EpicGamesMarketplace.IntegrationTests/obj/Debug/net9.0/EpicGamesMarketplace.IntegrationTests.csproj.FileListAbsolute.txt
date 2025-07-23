@@ -600,3 +600,4 @@ E:\dubai\production\Market\tests\EpicGamesMarketplace.IntegrationTests\bin\Debug
 E:\dubai\production\Market\tests\EpicGamesMarketplace.IntegrationTests\bin\Debug\net9.0\System.Security.Permissions.dll
 E:\dubai\production\Market\tests\EpicGamesMarketplace.IntegrationTests\bin\Debug\net9.0\DotNetEnv.dll
 E:\dubai\production\Market\tests\EpicGamesMarketplace.IntegrationTests\bin\Debug\net9.0\Sprache.dll
+E:\dubai\production\Market\tests\EpicGamesMarketplace.IntegrationTests\obj\Debug\net9.0\EpicGamesMarketplace.IntegrationTests.sourcelink.json

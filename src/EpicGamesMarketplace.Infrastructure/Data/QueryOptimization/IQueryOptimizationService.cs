@@ -26,7 +26,6 @@ public interface IQueryOptimizationService
 
     // Authentication operations
     Task<ApiKey?> GetApiKeyByHashAsync(string keyHash);
-    Task<PromoCode?> GetPromoCodeByCodeAsync(string code);
     Task<RefreshToken?> GetRefreshTokenAsync(string token);
 
     // Purchase and transaction operations

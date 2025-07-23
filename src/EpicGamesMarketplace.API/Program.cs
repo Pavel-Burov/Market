@@ -11,10 +11,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
-using DotNetEnv;
-
-// Load environment variables from .env file
-Env.Load();
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -108,14 +104,7 @@ builder.Services.AddAuthentication(options =>
     };
 });
 
-// Configure session for referral tracking
-builder.Services.AddDistributedMemoryCache();
-builder.Services.AddSession(options =>
-{
-    options.IdleTimeout = TimeSpan.FromMinutes(30);
-    options.Cookie.HttpOnly = true;
-    options.Cookie.IsEssential = true;
-});
+
 
 // Register filters
 builder.Services.AddScoped<ValidationFilter>();
@@ -168,11 +157,7 @@ app.UseMiddleware<GlobalExceptionMiddleware>();
 // HTTPS redirection
 app.UseHttpsRedirection();
 
-// Session middleware for referral tracking
-app.UseSession();
 
-// Referral tracking middleware (before authentication)
-app.UseMiddleware<ReferralTrackingMiddleware>();
 
 // Authentication and authorization
 app.UseAuthentication();

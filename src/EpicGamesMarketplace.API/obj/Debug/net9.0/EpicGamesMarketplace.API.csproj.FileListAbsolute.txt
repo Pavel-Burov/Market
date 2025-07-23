@@ -161,5 +161,4 @@ E:\dubai\production\Market\src\EpicGamesMarketplace.API\bin\Debug\net9.0\Microso
 E:\dubai\production\Market\src\EpicGamesMarketplace.API\bin\Debug\net9.0\Microsoft.Extensions.Configuration.Binder.dll
 E:\dubai\production\Market\src\EpicGamesMarketplace.API\bin\Debug\net9.0\Microsoft.Extensions.Options.ConfigurationExtensions.dll
 E:\dubai\production\Market\src\EpicGamesMarketplace.API\bin\Debug\net9.0\System.Security.Permissions.dll
-E:\dubai\production\Market\src\EpicGamesMarketplace.API\bin\Debug\net9.0\DotNetEnv.dll
-E:\dubai\production\Market\src\EpicGamesMarketplace.API\bin\Debug\net9.0\Sprache.dll
+E:\dubai\production\Market\src\EpicGamesMarketplace.API\obj\Debug\net9.0\EpicGamesMarketplace.API.sourcelink.json

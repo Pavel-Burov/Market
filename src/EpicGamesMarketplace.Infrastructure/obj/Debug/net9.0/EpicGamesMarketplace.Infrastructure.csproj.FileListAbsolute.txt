@@ -17,3 +17,4 @@ E:\dubai\production\Market\src\EpicGamesMarketplace.Infrastructure\obj\Debug\net
 E:\dubai\production\Market\src\EpicGamesMarketplace.Infrastructure\obj\Debug\net9.0\EpicGamesMarketplace.Infrastructure.pdb
 E:\dubai\production\Market\src\EpicGamesMarketplace.Infrastructure\obj\Debug\net9.0\EpicGamesMarketplace.Infrastructure.genruntimeconfig.cache
 E:\dubai\production\Market\src\EpicGamesMarketplace.Infrastructure\obj\Debug\net9.0\ref\EpicGamesMarketplace.Infrastructure.dll
+E:\dubai\production\Market\src\EpicGamesMarketplace.Infrastructure\obj\Debug\net9.0\EpicGamesMarketplace.Infrastructure.sourcelink.json

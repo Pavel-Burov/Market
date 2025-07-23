@@ -2,6 +2,53 @@
 
 Этот документ содержит примеры HTTP запросов для всех основных эндпоинтов API.
 
+## 📋 Список всех доступных эндпоинтов
+
+### Accounts
+- `GET /api/Accounts/catalog` - Получение каталога аккаунтов
+- `GET /api/Accounts/{id}` - Получение деталей аккаунта по ID
+- `GET /api/Accounts/search` - Поиск аккаунтов
+- `GET /api/Accounts/featured` - Получение рекомендуемых аккаунтов
+- `POST /api/Accounts` - Создание листинга аккаунта
+- `POST /api/Accounts/add_account` - Создание листинга аккаунта (legacy endpoint)
+- `GET /api/Accounts/my-listings` - Получение листингов продавца
+- `PATCH /api/Accounts/{id}/status` - Обновление статуса листинга
+
+### Auth
+- `POST /api/Auth/register` - Регистрация пользователя
+- `POST /api/Auth/login` - Вход в систему
+- `POST /api/Auth/refresh` - Обновление токена
+- `POST /api/Auth/logout` - Выход из системы
+- `POST /api/Auth/forgot-password` - Запрос восстановления пароля
+- `POST /api/Auth/reset-password` - Сброс пароля
+- `POST /api/Auth/verify-email` - Подтверждение email
+- `POST /api/Auth/resend-verification` - Повторная отправка подтверждения email
+
+### Dashboard
+- `GET /api/Dashboard/seller` - Дашборд продавца
+- `GET /api/Dashboard/buyer` - Дашборд покупателя
+- `GET /api/Dashboard/admin` - Дашборд администратора
+- `GET /api/Dashboard` - Дашборд в зависимости от роли пользователя
+
+### Health
+- `GET /api/Health` - Проверка состояния системы
+
+### User
+- `GET /api/User/profile` - Получение профиля пользователя
+- `PUT /api/User/profile` - Обновление профиля пользователя
+- `GET /api/User/me` - Получение информации о текущем пользователе
+- `POST /api/User/change-password` - Смена пароля
+- `GET /api/User/balance` - Получение баланса пользователя
+- `PATCH /api/User/{userId}/role` - Обновление роли пользователя (только админ)
+- `GET /api/User/{userId}` - Получение пользователя по ID (только админ)
+
+### Wallet
+- `GET /api/Wallet/balance` - Получение баланса кошелька
+- `POST /api/Wallet/deposit` - Пополнение баланса
+- `GET /api/Wallet/transactions` - История транзакций
+- `GET /api/Wallet/transactions/{transactionId}` - Детали транзакции
+- `GET /api/Wallet/check-balance` - Проверка достаточности баланса
+
 ## 🔐 Аутентификация
 
 ### Регистрация нового пользователя

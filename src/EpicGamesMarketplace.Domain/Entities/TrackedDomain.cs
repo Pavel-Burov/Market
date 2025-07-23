@@ -13,6 +13,5 @@ public class TrackedDomain : BaseEntity
     public Guid InfluencerId { get; set; }
     public virtual User Influencer { get; set; } = null!;
     
-    // Navigation properties
-    public virtual ICollection<ReferralSource> ReferralSources { get; set; } = new List<ReferralSource>();
+
 }

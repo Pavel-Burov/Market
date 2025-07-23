@@ -134,50 +134,7 @@ public class AccountsControllerTests
         }
     }
 
-    [TestMethod]
-    public async Task AddAccount_WithPromoCode_ShouldLinkReferral()
-    {
-        // Arrange
-        var request = new CreateAccountListingRequest
-        {
-            SellerId = Guid.NewGuid(),
-            Title = "Test Account with Promo",
-            Description = "Test account with promo code",
-            AccountId = "test-account-promo",
-            Email = "promo@test.com",
-            Password = "password123",
-            Price = 100.00m,
-            CategoryId = (int)AccountCategory.Fortnite,
-            FortniteValue = 100.00m,
-            TotalItems = 10,
-            PromoCode = "TESTPROMO123", // Include promo code
-            Screenshots = new List<string>(),
-            Tags = new List<string>(),
-            Outfits = new List<FortniteItemDto>()
-        };
 
-        var json = JsonConvert.SerializeObject(request);
-        var content = new StringContent(json, Encoding.UTF8, "application/json");
-        
-        // Add API key header
-        _client.DefaultRequestHeaders.Add("X-API-Key", "test-api-key");
-
-        // Act
-        var response = await _client.PostAsync("/api/add_account", content);
-
-        // Assert (Requirement 8.1)
-        var responseContent = await response.Content.ReadAsStringAsync();
-        var result = JsonConvert.DeserializeObject<CreateAccountListingResponse>(responseContent);
-
-        Assert.IsNotNull(result);
-        
-        // Should succeed even with invalid promo code (requirement 8.3)
-        if (response.StatusCode == HttpStatusCode.OK)
-        {
-            Assert.IsTrue(result.Success);
-            Assert.IsNotNull(result.ListingId);
-        }
-    }
 
     [TestMethod]
     public async Task AddAccount_WithoutApiKey_ShouldReturnUnauthorized()
