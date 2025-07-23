@@ -35,10 +35,6 @@ public class TrackedDomainConfiguration : IEntityTypeConfiguration<TrackedDomain
             .HasForeignKey(x => x.InfluencerId)
             .OnDelete(DeleteBehavior.Cascade);
             
-        // Relationship with ReferralSources
-        builder.HasMany(x => x.ReferralSources)
-            .WithOne()
-            .HasForeignKey("TrackedDomainId")
-            .OnDelete(DeleteBehavior.Cascade);
+
     }
 }

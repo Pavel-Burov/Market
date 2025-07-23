@@ -34,43 +34,49 @@ cd EpicGamesMarketplace
 #### Создание базы данных PostgreSQL:
 
 ```sql
-CREATE DATABASE EpicGamesMarketplace;
+  CREATE DATABASE EpicGamesMarketplace;
 CREATE USER marketplace_user WITH PASSWORD 'your_password';
 GRANT ALL PRIVILEGES ON DATABASE EpicGamesMarketplace TO marketplace_user;
 ```
 
-#### Настройка переменных окружения:
+#### Настройка конфигурации:
 
-Создайте файл `.env` в корне проекта:
+Конфигурация приложения находится в файлах `appsettings.json` и `appsettings.Development.json` в папке `src/EpicGamesMarketplace.API/`.
 
-```env
-# Database Configuration
-DB_HOST=localhost
-DB_PORT=5432
-DB_NAME=EpicGamesMarketplace
-DB_USER=marketplace_user
-DB_PASSWORD=your_password
+Основные настройки в `appsettings.json`:
 
-# JWT Configuration
-JWT_SECRET=your-super-secret-jwt-key-here-make-it-long-and-secure
-JWT_ISSUER=EpicGamesMarketplace
-JWT_AUDIENCE=EpicGamesMarketplace.Users
-JWT_EXPIRY_MINUTES=60
-
-# Redis Configuration (optional)
-REDIS_CONNECTION_STRING=localhost:6379
-
-# Email Configuration (for password reset)
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=587
-SMTP_USERNAME=your-email@gmail.com
-SMTP_PASSWORD=your-app-password
-SMTP_FROM_EMAIL=noreply@epicgamesmarketplace.com
-
-# Application Settings
-ASPNETCORE_ENVIRONMENT=Development
-ASPNETCORE_URLS=https://localhost:7001;http://localhost:5001
+```json
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Host=localhost;Port=5432;Database=EpicGamesMarketplace;Username=marketplace_user;Password=your_password",
+    "Redis": "localhost:6379"
+  },
+  "JwtSettings": {
+    "SecretKey": "your-super-secret-jwt-key-here-make-it-long-and-secure",
+    "Issuer": "EpicGamesMarketplace",
+    "Audience": "EpicGamesMarketplace.Users",
+    "ExpiryMinutes": 60
+  },
+  "RedisSettings": {
+    "ConnectionString": "localhost:6379",
+    "Enabled": true
+  },
+  "EmailSettings": {
+    "SmtpHost": "smtp.gmail.com",
+    "SmtpPort": 587,
+    "Username": "your-email@gmail.com",
+    "Password": "your-app-password",
+    "FromEmail": "noreply@epicgamesmarketplace.com",
+    "EnableSsl": true
+  },
+  "CommissionSettings": {
+    "DefaultRate": 0.05,
+    "MinimumAmount": 1.00
+  }
+}
 ```
+
+Для разработки используйте `appsettings.Development.json` с отладочными настройками.
 
 ### 3. Установка зависимостей
 
@@ -97,42 +103,35 @@ dotnet run --project src/EpicGamesMarketplace.API
 
 ## 🔧 Конфигурация
 
-### appsettings.json
+### Настройка для Production
 
-Основные настройки приложения находятся в `src/EpicGamesMarketplace.API/appsettings.json`:
+Для production окружения обновите значения в `appsettings.json`:
 
 ```json
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Host=${DB_HOST};Port=${DB_PORT};Database=${DB_NAME};Username=${DB_USER};Password=${DB_PASSWORD}"
+    "DefaultConnection": "Host=your-production-db-host;Port=5432;Database=EpicGamesMarketplace;Username=marketplace_user;Password=your-secure-password",
+    "Redis": "your-redis-connection-string"
   },
   "JwtSettings": {
-    "Secret": "${JWT_SECRET}",
-    "Issuer": "${JWT_ISSUER}",
-    "Audience": "${JWT_AUDIENCE}",
-    "ExpiryMinutes": "${JWT_EXPIRY_MINUTES}"
+    "SecretKey": "your-production-jwt-secret-key-make-it-very-long-and-secure",
+    "Issuer": "EpicGamesMarketplace",
+    "Audience": "EpicGamesMarketplace.Users",
+    "ExpiryMinutes": 60
   },
   "RedisSettings": {
-    "ConnectionString": "${REDIS_CONNECTION_STRING}",
+    "ConnectionString": "your-redis-connection-string",
     "Enabled": true
   },
   "EmailSettings": {
-    "SmtpHost": "${SMTP_HOST}",
-    "SmtpPort": "${SMTP_PORT}",
-    "Username": "${SMTP_USERNAME}",
-    "Password": "${SMTP_PASSWORD}",
-    "FromEmail": "${SMTP_FROM_EMAIL}"
+    "SmtpHost": "your-smtp-host",
+    "SmtpPort": 587,
+    "Username": "your-smtp-username",
+    "Password": "your-smtp-password",
+    "FromEmail": "noreply@yourdomain.com",
+    "EnableSsl": true
   }
 }
-```
-
-### Переменные окружения для Production
-
-```bash
-export DB_HOST=your-production-db-host
-export DB_PASSWORD=your-secure-password
-export JWT_SECRET=your-production-jwt-secret
-export REDIS_CONNECTION_STRING=your-redis-connection
 ```
 
 ## 📚 API Документация
@@ -509,7 +508,7 @@ Npgsql.PostgresException: 28P01: пользователь "postgres" не про
 ```
 
 **Решение:**
-- Проверьте настройки в `.env` файле
+- Проверьте настройки в `appsettings.json` файле
 - Убедитесь, что PostgreSQL запущен
 - Проверьте права пользователя базы данных
 
@@ -519,7 +518,7 @@ Npgsql.PostgresException: 28P01: пользователь "postgres" не про
 ```
 
 **Решение:**
-- Проверьте настройку `JWT_SECRET` в `.env`
+- Проверьте настройку `JwtSettings.SecretKey` в `appsettings.json`
 - Убедитесь, что токен не истек
 - Проверьте формат заголовка Authorization
 
@@ -530,8 +529,8 @@ StackExchange.Redis.RedisConnectionException: No connection is available
 
 **Решение:**
 - Установите и запустите Redis
-- Проверьте `REDIS_CONNECTION_STRING` в `.env`
-- Или отключите Redis в настройках
+- Проверьте `RedisSettings.ConnectionString` в `appsettings.json`
+- Или отключите Redis установив `RedisSettings.Enabled: false`
 
 ### Логи приложения
 

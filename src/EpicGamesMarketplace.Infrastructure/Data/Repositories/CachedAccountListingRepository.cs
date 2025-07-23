@@ -227,7 +227,6 @@ public class CachedAccountListingRepository : IAccountListingRepository
     public Task<bool> ExistsAsync(Guid id) => _repository.ExistsAsync(id);
     public Task<IEnumerable<AccountListing>> GetBySellerAsync(Guid sellerId) => _repository.GetBySellerAsync(sellerId);
     public Task<IEnumerable<AccountListing>> GetByStatusAsync(AccountStatus status) => _repository.GetByStatusAsync(status);
-    public Task<IEnumerable<AccountListing>> GetByPromoCodeAsync(Guid promoCodeId) => _repository.GetByPromoCodeAsync(promoCodeId);
     public Task<AccountListing?> GetWithDetailsAsync(Guid id) => _repository.GetWithDetailsAsync(id);
 
     public async Task<(IEnumerable<AccountListing> Items, int TotalCount)> SearchWithPaginationAsync(

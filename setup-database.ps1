@@ -6,23 +6,36 @@ param(
     [string]$AdminPassword = "postgres"
 )
 
-# Load environment variables from .env file
-if (Test-Path ".env") {
-    Write-Host "🔧 Loading environment variables from .env file..." -ForegroundColor Yellow
-    Get-Content ".env" | ForEach-Object {
-        if ($_ -match "^([^#][^=]+)=(.*)$") {
-            $name = $matches[1].Trim()
-            $value = $matches[2].Trim()
-            [Environment]::SetEnvironmentVariable($name, $value, "Process")
-        }
-    }
-}
+# Load configuration from appsettings.json
+$appsettingsPath = "src/EpicGamesMarketplace.API/appsettings.Development.json"
+$DbHost = "localhost"
+$DbPort = "5432"
+$Database = "EpicGamesMarketplace"
+$Username = "postgres"
+$Password = "hjhbnmkliop"
 
-$DbHost = $env:DB_HOST
-$DbPort = $env:DB_PORT
-$Database = $env:DB_NAME
-$Username = $env:DB_USER
-$Password = $env:DB_PASSWORD
+if (Test-Path $appsettingsPath) {
+    Write-Host "🔧 Loading configuration from $appsettingsPath..." -ForegroundColor Yellow
+    try {
+        $config = Get-Content $appsettingsPath | ConvertFrom-Json
+        $connectionString = $config.ConnectionStrings.DefaultConnection
+        
+        # Parse PostgreSQL connection string
+        if ($connectionString -match "Host=([^;]+)") { $DbHost = $matches[1] }
+        if ($connectionString -match "Port=([^;]+)") { $DbPort = $matches[1] }
+        if ($connectionString -match "Database=([^;]+)") { $Database = $matches[1] }
+        if ($connectionString -match "Username=([^;]+)") { $Username = $matches[1] }
+        if ($connectionString -match "Password=([^;]+)") { $Password = $matches[1] }
+        
+        Write-Host "✅ Configuration loaded from appsettings.json" -ForegroundColor Green
+    }
+    catch {
+        Write-Host "❌ Error reading appsettings.json: $($_.Exception.Message)" -ForegroundColor Red
+        Write-Host "⚠️ Using default parameters" -ForegroundColor Yellow
+    }
+} else {
+    Write-Host "⚠️ File $appsettingsPath not found. Using default parameters" -ForegroundColor Yellow
+}
 
 Write-Host "🚀 Setting up Epic Games Marketplace Database" -ForegroundColor Green
 Write-Host "=============================================" -ForegroundColor Green

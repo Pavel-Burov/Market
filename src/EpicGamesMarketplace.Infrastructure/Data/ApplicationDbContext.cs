@@ -3,6 +3,7 @@ using EpicGamesMarketplace.Application.Common.Interfaces;
 using EpicGamesMarketplace.Domain.Common;
 using EpicGamesMarketplace.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 
 namespace EpicGamesMarketplace.Infrastructure.Data;
 
@@ -10,6 +11,13 @@ public class ApplicationDbContext : DbContext, IApplicationDbContext
 {
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
     {
+    }
+
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    {
+        optionsBuilder.ConfigureWarnings(warnings => 
+            warnings.Ignore(RelationalEventId.PendingModelChangesWarning));
+        base.OnConfiguring(optionsBuilder);
     }
 
     // DbSets for all entities

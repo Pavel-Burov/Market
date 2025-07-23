@@ -1,22 +1,30 @@
 # Quick Database Fix Script
 # This script will clean up and properly set up the database
 
-# Load environment variables
-if (Test-Path ".env") {
-    Get-Content ".env" | ForEach-Object {
-        if ($_ -match "^([^#][^=]+)=(.*)$") {
-            $name = $matches[1].Trim()
-            $value = $matches[2].Trim()
-            [Environment]::SetEnvironmentVariable($name, $value, "Process")
-        }
+# Load configuration from appsettings.json
+$appsettingsPath = "src/EpicGamesMarketplace.API/appsettings.Development.json"
+$DbHost = "localhost"
+$DbPort = "5432"
+$Database = "EpicGamesMarketplace"
+$Username = "postgres"
+$Password = "hjhbnmkliop"
+
+if (Test-Path $appsettingsPath) {
+    try {
+        $config = Get-Content $appsettingsPath | ConvertFrom-Json
+        $connectionString = $config.ConnectionStrings.DefaultConnection
+        
+        # Parse PostgreSQL connection string
+        if ($connectionString -match "Host=([^;]+)") { $DbHost = $matches[1] }
+        if ($connectionString -match "Port=([^;]+)") { $DbPort = $matches[1] }
+        if ($connectionString -match "Database=([^;]+)") { $Database = $matches[1] }
+        if ($connectionString -match "Username=([^;]+)") { $Username = $matches[1] }
+        if ($connectionString -match "Password=([^;]+)") { $Password = $matches[1] }
+    }
+    catch {
+        Write-Host "❌ Error reading appsettings.json, using defaults" -ForegroundColor Red
     }
 }
-
-$DbHost = $env:DB_HOST
-$DbPort = $env:DB_PORT
-$Database = $env:DB_NAME
-$Username = $env:DB_USER
-$Password = $env:DB_PASSWORD
 
 Write-Host "🔧 Database Cleanup and Setup" -ForegroundColor Green
 Write-Host "=============================" -ForegroundColor Green

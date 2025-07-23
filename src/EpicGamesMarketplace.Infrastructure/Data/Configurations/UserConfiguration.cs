@@ -43,10 +43,6 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         builder.HasIndex(x => new { x.Role, x.IsInfluencer });
         
         // Navigation properties
-        builder.HasMany(x => x.PromoCodes)
-            .WithOne(x => x.Influencer)
-            .HasForeignKey(x => x.InfluencerId)
-            .OnDelete(DeleteBehavior.Cascade);
             
         builder.HasMany(x => x.TrackedDomains)
             .WithOne(x => x.Influencer)

@@ -12,26 +12,29 @@ param(
     [switch]$SeedData
 )
 
-# Загрузка переменных окружения из .env файла
-if (Test-Path ".env") {
-    Write-Host "🔧 Загрузка переменных окружения из .env файла..." -ForegroundColor Yellow
-    Get-Content ".env" | ForEach-Object {
-        if ($_ -match "^([^#][^=]+)=(.*)$") {
-            $name = $matches[1].Trim()
-            $value = $matches[2].Trim()
-            [Environment]::SetEnvironmentVariable($name, $value, "Process")
-            Write-Host "  ✓ $name" -ForegroundColor Green
-        }
+# Загрузка конфигурации из appsettings.json
+$appsettingsPath = "src/EpicGamesMarketplace.API/appsettings.Development.json"
+if (Test-Path $appsettingsPath) {
+    Write-Host "🔧 Загрузка конфигурации из $appsettingsPath..." -ForegroundColor Yellow
+    try {
+        $config = Get-Content $appsettingsPath | ConvertFrom-Json
+        $connectionString = $config.ConnectionStrings.DefaultConnection
+        
+        # Парсинг строки подключения PostgreSQL
+        if ($connectionString -match "Host=([^;]+)") { $DbHost = $matches[1] }
+        if ($connectionString -match "Port=([^;]+)") { $DbPort = $matches[1] }
+        if ($connectionString -match "Database=([^;]+)") { $Database = $matches[1] }
+        if ($connectionString -match "Username=([^;]+)") { $Username = $matches[1] }
+        if ($connectionString -match "Password=([^;]+)") { $Password = $matches[1] }
+        
+        Write-Host "  ✓ Конфигурация загружена из appsettings.json" -ForegroundColor Green
     }
-    
-    # Обновляем параметры из переменных окружения
-    if ($env:DB_HOST) { $DbHost = $env:DB_HOST }
-    if ($env:DB_PORT) { $DbPort = $env:DB_PORT }
-    if ($env:DB_NAME) { $Database = $env:DB_NAME }
-    if ($env:DB_USER) { $Username = $env:DB_USER }
-    if ($env:DB_PASSWORD) { $Password = $env:DB_PASSWORD }
+    catch {
+        Write-Host "  ❌ Ошибка при чтении appsettings.json: $($_.Exception.Message)" -ForegroundColor Red
+        Write-Host "  ⚠️ Используются параметры по умолчанию" -ForegroundColor Yellow
+    }
 } else {
-    Write-Host "⚠️ Файл .env не найден. Используются параметры по умолчанию" -ForegroundColor Yellow
+    Write-Host "⚠️ Файл $appsettingsPath не найден. Используются параметры по умолчанию" -ForegroundColor Yellow
 }
 
 Write-Host "`n🔍 Тестирование подключения к базе данных PostgreSQL" -ForegroundColor Green

@@ -25,19 +25,20 @@ if (-not (Get-Command dotnet -ErrorAction SilentlyContinue)) {
 $dotnetVersion = dotnet --version
 Write-Host "📦 Версия .NET SDK: $dotnetVersion" -ForegroundColor Cyan
 
-# Загрузка переменных окружения из .env файла
-if (Test-Path ".env") {
-    Write-Host "🔧 Загрузка переменных окружения из .env файла..." -ForegroundColor Yellow
-    Get-Content ".env" | ForEach-Object {
-        if ($_ -match "^([^#][^=]+)=(.*)$") {
-            $name = $matches[1].Trim()
-            $value = $matches[2].Trim()
-            [Environment]::SetEnvironmentVariable($name, $value, "Process")
-            Write-Host "  ✓ $name" -ForegroundColor Green
-        }
-    }
+# Проверка конфигурации appsettings.json
+$appsettingsPath = "src/EpicGamesMarketplace.API/appsettings.json"
+$appsettingsDevPath = "src/EpicGamesMarketplace.API/appsettings.Development.json"
+
+if (Test-Path $appsettingsPath) {
+    Write-Host "✅ Найден файл конфигурации: $appsettingsPath" -ForegroundColor Green
 } else {
-    Write-Host "⚠️ Файл .env не найден. Создайте его на основе примера в README.md" -ForegroundColor Yellow
+    Write-Host "❌ Не найден файл конфигурации: $appsettingsPath" -ForegroundColor Red
+}
+
+if (Test-Path $appsettingsDevPath) {
+    Write-Host "✅ Найден файл конфигурации для разработки: $appsettingsDevPath" -ForegroundColor Green
+} else {
+    Write-Host "⚠️ Не найден файл конфигурации для разработки: $appsettingsDevPath" -ForegroundColor Yellow
 }
 
 # Установка переменных окружения для запуска
@@ -88,25 +89,36 @@ if (-not $SkipBuild) {
 # Проверка конфигурации
 Write-Host "`n⚙️ Проверка конфигурации..." -ForegroundColor Yellow
 
-$requiredEnvVars = @("DB_HOST", "DB_NAME", "DB_USER", "JWT_SECRET")
-$missingVars = @()
-
-foreach ($var in $requiredEnvVars) {
-    $value = [Environment]::GetEnvironmentVariable($var)
-    if ([string]::IsNullOrEmpty($value)) {
-        $missingVars += $var
+try {
+    $configPath = if ($Environment -eq "Development") { $appsettingsDevPath } else { $appsettingsPath }
+    if (Test-Path $configPath) {
+        $config = Get-Content $configPath | ConvertFrom-Json
+        
+        # Проверка основных настроек
+        if ($config.ConnectionStrings.DefaultConnection) {
+            Write-Host "  ✓ Строка подключения к БД настроена" -ForegroundColor Green
+        } else {
+            Write-Host "  ❌ Отсутствует строка подключения к БД" -ForegroundColor Red
+        }
+        
+        if ($config.JwtSettings.SecretKey) {
+            Write-Host "  ✓ JWT секретный ключ настроен" -ForegroundColor Green
+        } else {
+            Write-Host "  ❌ Отсутствует JWT секретный ключ" -ForegroundColor Red
+        }
+        
+        if ($config.RedisSettings.ConnectionString) {
+            Write-Host "  ✓ Redis настроен" -ForegroundColor Green
+        } else {
+            Write-Host "  ⚠️ Redis не настроен" -ForegroundColor Yellow
+        }
+        
+        Write-Host "  ✅ Конфигурация загружена из $configPath" -ForegroundColor Green
     } else {
-        $displayValue = if ($var -eq "JWT_SECRET" -or $var -eq "DB_PASSWORD") { "***" } else { $value }
-        Write-Host "  ✓ $var = $displayValue" -ForegroundColor Green
+        Write-Host "  ❌ Файл конфигурации не найден: $configPath" -ForegroundColor Red
     }
-}
-
-if ($missingVars.Count -gt 0) {
-    Write-Host "⚠️ Отсутствуют обязательные переменные окружения:" -ForegroundColor Yellow
-    foreach ($var in $missingVars) {
-        Write-Host "  ❌ $var" -ForegroundColor Red
-    }
-    Write-Host "Проверьте файл .env или установите переменные окружения" -ForegroundColor Cyan
+} catch {
+    Write-Host "  ❌ Ошибка при чтении конфигурации: $($_.Exception.Message)" -ForegroundColor Red
 }
 
 # Информация о запуске

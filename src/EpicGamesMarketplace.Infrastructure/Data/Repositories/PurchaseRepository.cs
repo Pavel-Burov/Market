@@ -21,8 +21,6 @@ public class PurchaseRepository : BaseRepository<Purchase>, IPurchaseRepository
                 .ThenInclude(al => al.EpicData)
             .Include(p => p.AccountListing)
                 .ThenInclude(al => al.FortniteData)
-            .Include(p => p.ReferralSource)
-                .ThenInclude(rs => rs!.Influencer)
             .AsNoTracking()
             .OrderByDescending(p => p.CreatedAt)
             .ToListAsync();
@@ -39,39 +37,12 @@ public class PurchaseRepository : BaseRepository<Purchase>, IPurchaseRepository
                 .ThenInclude(al => al.EpicData)
             .Include(p => p.AccountListing)
                 .ThenInclude(al => al.FortniteData)
-            .Include(p => p.ReferralSource)
-                .ThenInclude(rs => rs!.Influencer)
             .AsNoTracking()
             .OrderByDescending(p => p.CreatedAt)
             .ToListAsync();
     }
 
-    public async Task<List<Purchase>> GetByInfluencerAsync(Guid influencerId)
-    {
-        return await _context.Purchases
-            .Where(p => p.ReferralSource != null && p.ReferralSource.InfluencerId == influencerId)
-            .AsSplitQuery()
-            .Include(p => p.Buyer)
-                .ThenInclude(b => b.Profile)
-            .Include(p => p.AccountListing)
-                .ThenInclude(al => al.EpicData)
-            .Include(p => p.AccountListing)
-                .ThenInclude(al => al.FortniteData)
-            .Include(p => p.ReferralSource)
-                .ThenInclude(rs => rs!.Influencer)
-            .AsNoTracking()
-            .OrderByDescending(p => p.CreatedAt)
-            .ToListAsync();
-    }
 
-    public async Task<decimal> GetTotalCommissionByInfluencerAsync(Guid influencerId)
-    {
-        return await _context.Purchases
-            .Where(p => p.ReferralSource != null && 
-                       p.ReferralSource.InfluencerId == influencerId && 
-                       p.CommissionAmount.HasValue)
-            .SumAsync(p => p.CommissionAmount.Value);
-    }
 
     public async Task<List<Purchase>> GetRecentPurchasesAsync(int count = 10)
     {
@@ -83,8 +54,6 @@ public class PurchaseRepository : BaseRepository<Purchase>, IPurchaseRepository
                 .ThenInclude(al => al.EpicData)
             .Include(p => p.AccountListing)
                 .ThenInclude(al => al.FortniteData)
-            .Include(p => p.ReferralSource)
-                .ThenInclude(rs => rs!.Influencer)
             .AsNoTracking()
             .OrderByDescending(p => p.CreatedAt)
             .Take(Math.Min(count, 50)) // Limit max count for performance
@@ -102,8 +71,6 @@ public class PurchaseRepository : BaseRepository<Purchase>, IPurchaseRepository
                 .ThenInclude(al => al.EpicData)
             .Include(p => p.AccountListing)
                 .ThenInclude(al => al.FortniteData)
-            .Include(p => p.ReferralSource)
-                .ThenInclude(rs => rs!.Influencer)
             .AsNoTracking()
             .OrderByDescending(p => p.CreatedAt)
             .Take(1000) // Limit for performance on large date ranges
@@ -165,11 +132,7 @@ public class PurchaseRepository : BaseRepository<Purchase>, IPurchaseRepository
             queryable = queryable.Where(p => p.AccountListing.SellerId == sellerId.Value);
         }
 
-        if (influencerId.HasValue)
-        {
-            queryable = queryable.Where(p => p.ReferralSource != null && 
-                                           p.ReferralSource.InfluencerId == influencerId.Value);
-        }
+        // Influencer functionality removed - skip influencer filter
 
         if (status.HasValue)
         {
@@ -195,8 +158,6 @@ public class PurchaseRepository : BaseRepository<Purchase>, IPurchaseRepository
                 .ThenInclude(al => al.EpicData)
             .Include(p => p.AccountListing)
                 .ThenInclude(al => al.FortniteData)
-            .Include(p => p.ReferralSource)
-                .ThenInclude(rs => rs!.Influencer)
             .AsNoTracking()
             .OrderByDescending(p => p.CreatedAt)
             .PaginateAsync(page, pageSize);

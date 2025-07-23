@@ -8,7 +8,6 @@ public interface IAccountListingRepository : IRepository<AccountListing>
     Task<IEnumerable<AccountListing>> GetByCategoryAsync(AccountCategory category);
     Task<IEnumerable<AccountListing>> GetBySellerAsync(Guid sellerId);
     Task<IEnumerable<AccountListing>> GetByStatusAsync(AccountStatus status);
-    Task<IEnumerable<AccountListing>> GetByPromoCodeAsync(Guid promoCodeId);
     Task<IEnumerable<AccountListing>> SearchAsync(string query);
     Task<IEnumerable<AccountListing>> SearchWithRankingAsync(string query, int limit = 50);
     Task<IEnumerable<AccountListing>> SearchByCategoryAsync(string query, AccountCategory category);

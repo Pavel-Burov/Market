@@ -34,7 +34,7 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
 
                     b.HasIndex("TagsId");
 
-                    b.ToTable("AccountListingTags");
+                    b.ToTable("AccountListingTags", (string)null);
                 });
 
             modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.AccountListing", b =>
@@ -110,7 +110,7 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
 
                     b.HasIndex("Category", "Status", "Price");
 
-                    b.ToTable("AccountListings");
+                    b.ToTable("AccountListings", (string)null);
                 });
 
             modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.ApiKey", b =>
@@ -174,7 +174,7 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
 
                     b.HasIndex("UserId", "IsActive");
 
-                    b.ToTable("ApiKeys");
+                    b.ToTable("ApiKeys", (string)null);
                 });
 
             modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.EpicAccountData", b =>
@@ -268,7 +268,7 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
                     b.HasIndex("AccountListingId")
                         .IsUnique();
 
-                    b.ToTable("EpicAccountData");
+                    b.ToTable("EpicAccountData", (string)null);
                 });
 
             modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.FortniteAccountData", b =>
@@ -341,7 +341,7 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
                     b.HasIndex("AccountListingId")
                         .IsUnique();
 
-                    b.ToTable("FortniteAccountData");
+                    b.ToTable("FortniteAccountData", (string)null);
                 });
 
             modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.FortniteItem", b =>
@@ -406,7 +406,7 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
 
                     b.HasIndex("Type", "Rarity");
 
-                    b.ToTable("FortniteItems");
+                    b.ToTable("FortniteItems", (string)null);
                 });
 
             modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.PromoCode", b =>
@@ -464,7 +464,7 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
 
                     b.HasIndex("InfluencerId", "IsActive");
 
-                    b.ToTable("PromoCodes");
+                    b.ToTable("PromoCodes", (string)null);
                 });
 
             modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.Purchase", b =>
@@ -542,7 +542,7 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
 
                     b.HasIndex("Status");
 
-                    b.ToTable("Purchases");
+                    b.ToTable("Purchases", (string)null);
                 });
 
             modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.ReferralSource", b =>
@@ -614,7 +614,7 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
 
                     b.HasIndex("Type", "SourceValue");
 
-                    b.ToTable("ReferralSources");
+                    b.ToTable("ReferralSources", (string)null);
                 });
 
             modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.RefreshToken", b =>
@@ -662,7 +662,7 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
 
                     b.HasIndex("UserId", "IsRevoked");
 
-                    b.ToTable("RefreshTokens");
+                    b.ToTable("RefreshTokens", (string)null);
                 });
 
             modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.Screenshot", b =>
@@ -701,7 +701,7 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
 
                     b.HasIndex("AccountListingId", "Order");
 
-                    b.ToTable("Screenshots");
+                    b.ToTable("Screenshots", (string)null);
                 });
 
             modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.Tag", b =>
@@ -733,7 +733,7 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
                     b.HasIndex("Name")
                         .IsUnique();
 
-                    b.ToTable("Tags");
+                    b.ToTable("Tags", (string)null);
                 });
 
             modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.TrackedDomain", b =>
@@ -783,7 +783,7 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
                     b.HasIndex("Domain", "InfluencerId")
                         .IsUnique();
 
-                    b.ToTable("TrackedDomains");
+                    b.ToTable("TrackedDomains", (string)null);
                 });
 
             modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.Transaction", b =>
@@ -859,7 +859,7 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
 
                     b.HasIndex("UserId", "CreatedAt");
 
-                    b.ToTable("Transactions");
+                    b.ToTable("Transactions", (string)null);
                 });
 
             modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.User", b =>
@@ -919,7 +919,7 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
 
                     b.HasIndex("Role", "IsInfluencer");
 
-                    b.ToTable("Users");
+                    b.ToTable("Users", (string)null);
                 });
 
             modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.UserProfile", b =>
@@ -982,7 +982,7 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
                     b.HasIndex("UserId")
                         .IsUnique();
 
-                    b.ToTable("UserProfiles");
+                    b.ToTable("UserProfiles", (string)null);
                 });
 
             modelBuilder.Entity("AccountListingTags", b =>

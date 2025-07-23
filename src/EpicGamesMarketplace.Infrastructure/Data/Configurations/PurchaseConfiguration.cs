@@ -52,11 +52,6 @@ public class PurchaseConfiguration : IEntityTypeConfiguration<Purchase>
             .HasForeignKey(x => x.AccountListingId)
             .OnDelete(DeleteBehavior.Restrict);
             
-        // Relationship with ReferralSource
-        builder.HasOne(x => x.ReferralSource)
-            .WithMany(x => x.Purchases)
-            .HasForeignKey(x => x.ReferralSourceId)
-            .IsRequired(false)
-            .OnDelete(DeleteBehavior.SetNull);
+
     }
 }

@@ -371,7 +371,6 @@ public class DashboardService : IDashboardService
             Amount = purchase.Amount,
             Status = purchase.Status.ToString(),
             PurchaseDate = purchase.CreatedAt,
-            ReferralSource = purchase.ReferralSource?.SourceValue,
             CommissionAmount = purchase.CommissionAmount
         };
     }
@@ -387,7 +386,6 @@ public class DashboardService : IDashboardService
             Amount = purchase.Amount,
             Status = purchase.Status.ToString(),
             SaleDate = purchase.CreatedAt,
-            ReferralSource = purchase.ReferralSource?.SourceValue,
             CommissionAmount = purchase.CommissionAmount
         };
     }

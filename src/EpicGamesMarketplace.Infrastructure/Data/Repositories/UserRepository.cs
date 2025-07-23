@@ -49,16 +49,7 @@ public class UserRepository : BaseRepository<User>, IUserRepository
             .ToListAsync();
     }
 
-    public async Task<User?> GetWithPromoCodesAsync(Guid userId)
-    {
-        return await _dbSet
-            .Where(u => !u.IsDeleted && u.Id == userId)
-            .AsSplitQuery()
-            .Include(u => u.Profile)
-            .Include(u => u.PromoCodes.Where(pc => !pc.IsDeleted))
-            .AsNoTracking()
-            .FirstOrDefaultAsync();
-    }
+
 
     public async Task<User?> GetWithTrackedDomainsAsync(Guid userId)
     {
@@ -147,7 +138,6 @@ public class UserRepository : BaseRepository<User>, IUserRepository
         return await queryable
             .AsSplitQuery()
             .Include(u => u.Profile)
-            .Include(u => u.PromoCodes.Where(pc => !pc.IsDeleted))
             .Include(u => u.TrackedDomains.Where(td => !td.IsDeleted))
             .AsNoTracking()
             .OrderBy(u => u.Email)

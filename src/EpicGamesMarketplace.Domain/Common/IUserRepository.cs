@@ -9,6 +9,5 @@ public interface IUserRepository : IRepository<User>
     Task<bool> EmailExistsAsync(string email);
     Task<IEnumerable<User>> GetByRoleAsync(UserRole role);
     Task<IEnumerable<User>> GetInfluencersAsync();
-    Task<User?> GetWithPromoCodesAsync(Guid userId);
     Task<User?> GetWithTrackedDomainsAsync(Guid userId);
 }

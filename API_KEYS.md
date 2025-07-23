@@ -44,9 +44,8 @@ Invoke-RestMethod -Uri "http://localhost:5000/api/accounts" -Method POST -Header
 ## Конфигурация:
 
 Приложение использует следующие источники конфигурации:
-1. **appsettings.json** - основные настройки
+1. **appsettings.json** - основные настройки для production
 2. **appsettings.Development.json** - настройки для разработки (переопределяют основные)
-3. **.env файл** - загружается через DotNetEnv.Env.Load(), но не переопределяет appsettings автоматически
 
 ### Текущие настройки подключения к БД:
 - **Host**: localhost

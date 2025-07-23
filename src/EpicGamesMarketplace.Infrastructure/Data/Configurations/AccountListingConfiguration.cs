@@ -54,11 +54,7 @@ public class AccountListingConfiguration : IEntityTypeConfiguration<AccountListi
             .HasForeignKey(x => x.SellerId)
             .OnDelete(DeleteBehavior.Restrict);
             
-        builder.HasOne(x => x.PromoCode)
-            .WithMany(x => x.AccountListings)
-            .HasForeignKey(x => x.PromoCodeId)
-            .IsRequired(false)
-            .OnDelete(DeleteBehavior.SetNull);
+
             
         // One-to-one relationships with account data
         builder.HasOne(x => x.EpicData)

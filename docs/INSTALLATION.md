@@ -26,26 +26,25 @@ git clone <repository-url>
 cd EpicGamesMarketplace
 ```
 
-### 2. Настройка переменных окружения
+### 2. Настройка конфигурации
 
-Скопируйте файл `.env` и настройте его:
+Настройте файлы конфигурации в `src/EpicGamesMarketplace.API/`:
 
-```bash
-# Файл .env уже создан, отредактируйте его под ваши настройки
-```
+**Основные настройки в appsettings.json:**
 
-**Обязательные настройки в .env:**
-
-```env
-# Database Configuration
-DB_HOST=localhost
-DB_PORT=5432
-DB_NAME=EpicGamesMarketplace
-DB_USER=postgres
-DB_PASSWORD=your_actual_password
-
-# JWT Configuration
-JWT_SECRET=your-super-secret-jwt-key-here-make-it-long-and-secure-at-least-32-characters
+```json
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Host=localhost;Port=5432;Database=EpicGamesMarketplace;Username=postgres;Password=your_actual_password",
+    "Redis": "localhost:6379"
+  },
+  "JwtSettings": {
+    "SecretKey": "your-super-secret-jwt-key-here-make-it-long-and-secure-at-least-32-characters",
+    "Issuer": "EpicGamesMarketplace",
+    "Audience": "EpicGamesMarketplace.Users",
+    "ExpiryMinutes": 60
+  }
+}
 ```
 
 ### 3. Установка PostgreSQL
@@ -165,48 +164,55 @@ redis-cli ping
 
 ### Настройка переменных окружения
 
-#### Полный пример .env файла:
+#### Полный пример appsettings.json файла:
 
-```env
-# Database Configuration
-DB_HOST=localhost
-DB_PORT=5432
-DB_NAME=EpicGamesMarketplace
-DB_USER=postgres
-DB_PASSWORD=your_secure_password
-
-# JWT Configuration
-JWT_SECRET=your-super-secret-jwt-key-here-make-it-long-and-secure-at-least-32-characters
-JWT_ISSUER=EpicGamesMarketplace
-JWT_AUDIENCE=EpicGamesMarketplace.Users
-JWT_EXPIRY_MINUTES=60
-
-# Redis Configuration (optional)
-REDIS_CONNECTION_STRING=localhost:6379
-REDIS_ENABLED=true
-
-# Email Configuration (for password reset)
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=587
-SMTP_USERNAME=your-email@gmail.com
-SMTP_PASSWORD=your-app-password
-SMTP_FROM_EMAIL=noreply@epicgamesmarketplace.com
-
-# Application Settings
-ASPNETCORE_ENVIRONMENT=Development
-ASPNETCORE_URLS=https://localhost:7001;http://localhost:5001
-
-# Commission Settings
-DEFAULT_COMMISSION_RATE=0.05
-MINIMUM_COMMISSION=1.00
-
-# File Upload Settings
-MAX_FILE_SIZE_MB=10
-ALLOWED_FILE_EXTENSIONS=.jpg,.jpeg,.png,.gif
-
-# Rate Limiting
-RATE_LIMIT_REQUESTS_PER_MINUTE=60
-RATE_LIMIT_BURST_SIZE=10
+```json
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Host=localhost;Port=5432;Database=EpicGamesMarketplace;Username=postgres;Password=your_secure_password",
+    "Redis": "localhost:6379"
+  },
+  "JwtSettings": {
+    "SecretKey": "your-super-secret-jwt-key-here-make-it-long-and-secure-at-least-32-characters",
+    "Issuer": "EpicGamesMarketplace",
+    "Audience": "EpicGamesMarketplace.Users",
+    "ExpiryMinutes": 60,
+    "AccessTokenExpirationMinutes": 15,
+    "RefreshTokenExpirationDays": 7
+  },
+  "RedisSettings": {
+    "ConnectionString": "localhost:6379",
+    "Enabled": true
+  },
+  "EmailSettings": {
+    "SmtpHost": "smtp.gmail.com",
+    "SmtpPort": 587,
+    "Username": "your-email@gmail.com",
+    "Password": "your-app-password",
+    "FromEmail": "noreply@epicgamesmarketplace.com",
+    "EnableSsl": true
+  },
+  "CommissionSettings": {
+    "DefaultRate": 0.05,
+    "MinimumAmount": 1.00
+  },
+  "FileUploadSettings": {
+    "MaxFileSizeMB": 10,
+    "AllowedExtensions": [".jpg", ".jpeg", ".png", ".gif"]
+  },
+  "RateLimitSettings": {
+    "RequestsPerMinute": 60,
+    "BurstSize": 10
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+  "Urls": "https://localhost:7001;http://localhost:5001"
+}
 ```
 
 #### Настройка email (для восстановления пароля):
@@ -328,7 +334,7 @@ Npgsql.PostgresException: 28P01: пользователь "postgres" не про
 ```
 
 **Решение:**
-1. Проверьте пароль в `.env` файле
+1. Проверьте пароль в `appsettings.json` файле
 2. Убедитесь, что PostgreSQL запущен
 3. Проверьте настройки `pg_hba.conf`
 
@@ -340,7 +346,7 @@ Unable to bind to https://localhost:7001
 ```
 
 **Решение:**
-1. Измените порты в `.env` файле
+1. Измените порты в `appsettings.json` файле (секция "Urls")
 2. Или остановите процесс, использующий порт:
 ```bash
 # Windows
@@ -376,9 +382,13 @@ StackExchange.Redis.RedisConnectionException
 
 **Решение:**
 1. Установите и запустите Redis
-2. Или отключите Redis в `.env`:
-```env
-REDIS_ENABLED=false
+2. Или отключите Redis в `appsettings.json`:
+```json
+{
+  "RedisSettings": {
+    "Enabled": false
+  }
+}
 ```
 
 ### Логи и диагностика

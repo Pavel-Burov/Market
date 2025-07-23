@@ -59,22 +59,6 @@ public class OptimizedAccountListingRepository : BaseRepository<AccountListing>,
             .ToListAsync();
     }
 
-    public async Task<IEnumerable<AccountListing>> GetByPromoCodeAsync(Guid promoCodeId)
-    {
-        return await _dbSet
-            .Where(al => !al.IsDeleted && al.PromoCodeId == promoCodeId)
-            .AsSplitQuery()
-            .Include(al => al.Seller)
-                .ThenInclude(s => s.Profile)
-            .Include(al => al.EpicData)
-            .Include(al => al.FortniteData)
-            .Include(al => al.PromoCode)
-                .ThenInclude(pc => pc!.Influencer)
-            .OrderByDescending(al => al.CreatedAt)
-            .AsNoTracking()
-            .ToListAsync();
-    }
-
     public async Task<IEnumerable<AccountListing>> SearchAsync(string query)
     {
         if (string.IsNullOrWhiteSpace(query))
@@ -215,9 +199,6 @@ public class OptimizedAccountListingRepository : BaseRepository<AccountListing>,
                 .ThenInclude(fd => fd!.Items.Where(i => !i.IsDeleted))
             .Include(al => al.Screenshots.Where(s => !s.IsDeleted))
             .Include(al => al.Tags.Where(t => !t.IsDeleted))
-            .Include(al => al.PromoCode)
-                .ThenInclude(pc => pc!.Influencer)
-                    .ThenInclude(i => i.Profile)
             .AsNoTracking()
             .FirstOrDefaultAsync();
     }
