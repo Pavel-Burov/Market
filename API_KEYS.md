@@ -51,8 +51,11 @@ Invoke-RestMethod -Uri "http://localhost:5000/api/accounts" -Method POST -Header
 - **Host**: localhost
 - **Port**: 5432
 - **Database**: EpicGamesMarketplace
-- **Username**: marketplace_user
-- **Password**: hjhbnmkliop
+- **Username**: postgres
+- **Password**: *берется из appsettings.json*
+
+**Важно**: Все настройки подключения автоматически читаются из файла:
+`e:\dubai\production\Market\src\EpicGamesMarketplace.API\appsettings.json`
 
 ### JWT настройки (Development):
 - **SecretKey**: DevelopmentSecretKeyThatIsAtLeast32CharactersLong!

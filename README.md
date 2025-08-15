@@ -31,24 +31,38 @@ cd EpicGamesMarketplace
 
 ### 2. Настройка базы данных
 
-#### Создание базы данных PostgreSQL:
+#### Автоматическая настройка базы данных:
+
+Используйте скрипт для автоматического создания базы данных:
+
+```powershell
+# Быстрое создание базы данных (рекомендуется)
+.\create-database-simple.ps1 -RunMigrations -SeedData
+
+# Или используйте полный скрипт
+.\create-database.ps1 -AdminPassword "your_postgres_password" -RunMigrations -SeedData
+```
+
+#### Ручная настройка базы данных:
+
+Если предпочитаете настроить вручную:
 
 ```sql
-  CREATE DATABASE EpicGamesMarketplace;
-CREATE USER marketplace_user WITH PASSWORD 'your_password';
+CREATE DATABASE EpicGamesMarketplace;
+CREATE USER marketplace_user WITH PASSWORD 'your_secure_password';
 GRANT ALL PRIVILEGES ON DATABASE EpicGamesMarketplace TO marketplace_user;
 ```
 
 #### Настройка конфигурации:
 
-Конфигурация приложения находится в файлах `appsettings.json` и `appsettings.Development.json` в папке `src/EpicGamesMarketplace.API/`.
+Конфигурация приложения находится в файле `src/EpicGamesMarketplace.API/appsettings.json`.
 
-Основные настройки в `appsettings.json`:
+**Важно**: Все настройки подключения к базе данных автоматически берутся из `appsettings.json`. Убедитесь, что файл содержит правильные параметры:
 
 ```json
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Host=localhost;Port=5432;Database=EpicGamesMarketplace;Username=marketplace_user;Password=your_password",
+    "DefaultConnection": "Host=localhost;Port=5432;Database=EpicGamesMarketplace;Username=postgres;Password=your_secure_password",
     "Redis": "localhost:6379"
   },
   "JwtSettings": {
@@ -76,7 +90,7 @@ GRANT ALL PRIVILEGES ON DATABASE EpicGamesMarketplace TO marketplace_user;
 }
 ```
 
-Для разработки используйте `appsettings.Development.json` с отладочными настройками.
+**Примечание**: Скрипты автоматически читают конфигурацию из `appsettings.json`, поэтому нет необходимости в отдельном файле для разработки.
 
 ### 3. Установка зависимостей
 
@@ -84,13 +98,27 @@ GRANT ALL PRIVILEGES ON DATABASE EpicGamesMarketplace TO marketplace_user;
 dotnet restore
 ```
 
-### 4. Применение миграций
+### 4. Быстрый запуск
+
+Используйте скрипт для автоматической настройки и запуска:
+
+```powershell
+# Полная настройка и запуск
+.\start-application.ps1 -SetupDatabase -SeedData
+
+# Только запуск (если база уже настроена)
+.\start-application.ps1
+```
+
+### 5. Ручное применение миграций (опционально)
+
+Если не используете скрипты:
 
 ```bash
 dotnet ef database update --project src/EpicGamesMarketplace.Infrastructure --startup-project src/EpicGamesMarketplace.API
 ```
 
-### 5. Запуск приложения
+### 6. Ручной запуск приложения (опционально)
 
 ```bash
 dotnet run --project src/EpicGamesMarketplace.API
@@ -101,6 +129,74 @@ dotnet run --project src/EpicGamesMarketplace.API
 - HTTP: http://localhost:5001
 - Swagger UI: https://localhost:7001/swagger
 
+## � ️ Скрипты автоматизации
+
+Проект включает PowerShell скрипты для упрощения разработки:
+
+### create-database-simple.ps1 (Рекомендуется)
+Упрощенный скрипт, автоматически использует пароль из appsettings.json:
+
+```powershell
+# Создать базу данных (автоматически найдет пароль)
+.\create-database-simple.ps1
+
+# Создать базу данных и применить миграции
+.\create-database-simple.ps1 -RunMigrations
+
+# Полная настройка с тестовыми данными
+.\create-database-simple.ps1 -RunMigrations -SeedData
+```
+
+### create-database.ps1 (Расширенный)
+Полный скрипт с дополнительными опциями:
+
+```powershell
+# Автоматическое определение способа подключения
+.\create-database.ps1
+
+# С конкретным паролем администратора
+.\create-database.ps1 -AdminPassword "your_postgres_password"
+
+# Использовать конкретного пользователя администратора
+.\create-database.ps1 -AdminUser "postgres" -AdminPassword "your_password"
+
+# Использовать текущего пользователя Windows (trust authentication)
+.\create-database.ps1 -UseCurrentUser
+```
+
+### start-application.ps1
+Запускает приложение с автоматической настройкой:
+
+```powershell
+# Быстрый запуск
+.\start-application.ps1
+
+# Запуск с настройкой базы данных
+.\start-application.ps1 -SetupDatabase
+
+# Полная настройка и запуск
+.\start-application.ps1 -SetupDatabase -SeedData
+
+# Production запуск
+.\start-application.ps1 -Production -Environment "Production"
+```
+
+### run-performance-tests.ps1
+Запускает тесты производительности:
+
+```powershell
+# Запуск всех тестов производительности
+.\run-performance-tests.ps1
+
+# Подробный отчет
+.\run-performance-tests.ps1 -ComprehensiveReport
+
+# Пропустить сборку
+.\run-performance-tests.ps1 -SkipBuild
+```
+
+**Важно**: Все скрипты автоматически читают конфигурацию из `e:\dubai\production\Market\src\EpicGamesMarketplace.API\appsettings.json`
+
 ## 🔧 Конфигурация
 
 ### Настройка для Production
@@ -110,14 +206,16 @@ dotnet run --project src/EpicGamesMarketplace.API
 ```json
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Host=your-production-db-host;Port=5432;Database=EpicGamesMarketplace;Username=marketplace_user;Password=your-secure-password",
+    "DefaultConnection": "Host=your-production-db-host;Port=5432;Database=EpicGamesMarketplace;Username=your_db_user;Password=your_secure_db_password",
     "Redis": "your-redis-connection-string"
   },
   "JwtSettings": {
-    "SecretKey": "your-production-jwt-secret-key-make-it-very-long-and-secure",
+    "SecretKey": "your-production-jwt-secret-key-make-it-very-long-and-secure-at-least-32-characters",
     "Issuer": "EpicGamesMarketplace",
     "Audience": "EpicGamesMarketplace.Users",
-    "ExpiryMinutes": 60
+    "ExpiryMinutes": 60,
+    "AccessTokenExpirationMinutes": 15,
+    "RefreshTokenExpirationDays": 7
   },
   "RedisSettings": {
     "ConnectionString": "your-redis-connection-string",
@@ -130,9 +228,27 @@ dotnet run --project src/EpicGamesMarketplace.API
     "Password": "your-smtp-password",
     "FromEmail": "noreply@yourdomain.com",
     "EnableSsl": true
+  },
+  "CommissionSettings": {
+    "DefaultRate": 0.05,
+    "MinimumAmount": 1.00
+  },
+  "FileUploadSettings": {
+    "MaxFileSizeMB": 10,
+    "AllowedExtensions": [".jpg", ".jpeg", ".png", ".gif"]
+  },
+  "RateLimitSettings": {
+    "RequestsPerMinute": 60,
+    "BurstSize": 10
   }
 }
 ```
+
+**Важно для Production**:
+- Используйте сильные пароли для базы данных
+- JWT SecretKey должен быть минимум 32 символа
+- Настройте правильные SMTP параметры для отправки email
+- Отключите подробное логирование в production
 
 ## 📚 API Документация
 
@@ -483,20 +599,30 @@ GET /health
 
 ## 🔒 Безопасность
 
+### Конфигурация и пароли
+- **Никогда не храните пароли в коде или скриптах**
+- Все настройки подключения читаются из `appsettings.json`
+- Используйте переменные окружения для production
+- JWT SecretKey должен быть минимум 32 символа
+- Регулярно меняйте пароли базы данных
+
 ### Аутентификация и авторизация
 - JWT токены с refresh token механизмом
 - Роли пользователей (buyer, seller, admin)
 - API ключи для внешних интеграций
+- Автоматическое истечение токенов
 
 ### Валидация данных
 - Строгая валидация всех входящих данных
 - Защита от SQL инъекций через Entity Framework
 - XSS защита через кодирование выходных данных
+- Валидация файлов при загрузке
 
 ### Rate Limiting
 - Ограничение количества запросов на пользователя
 - Защита от DDoS атак
 - Настраиваемые лимиты для разных эндпоинтов
+- Автоматическая блокировка при превышении лимитов
 
 ## 🐛 Устранение неполадок
 
@@ -508,9 +634,11 @@ Npgsql.PostgresException: 28P01: пользователь "postgres" не про
 ```
 
 **Решение:**
-- Проверьте настройки в `appsettings.json` файле
+- Проверьте настройки в `appsettings.json` файле по пути `e:\dubai\production\Market\src\EpicGamesMarketplace.API\appsettings.json`
 - Убедитесь, что PostgreSQL запущен
-- Проверьте права пользователя базы данных
+- Используйте скрипт с правильным паролем: `.\create-database.ps1 -AdminPassword "your_postgres_password"`
+- Или попробуйте: `.\create-database.ps1 -UseCurrentUser` для trust authentication
+- Проверьте настройки в файле `pg_hba.conf` PostgreSQL
 
 #### 2. JWT токен недействителен
 ```
@@ -518,9 +646,9 @@ Npgsql.PostgresException: 28P01: пользователь "postgres" не про
 ```
 
 **Решение:**
-- Проверьте настройку `JwtSettings.SecretKey` в `appsettings.json`
+- Проверьте настройку `JwtSettings.SecretKey` в `appsettings.json` (должен быть минимум 32 символа)
 - Убедитесь, что токен не истек
-- Проверьте формат заголовка Authorization
+- Проверьте формат заголовка Authorization: `Bearer <token>`
 
 #### 3. Redis недоступен
 ```
@@ -531,6 +659,7 @@ StackExchange.Redis.RedisConnectionException: No connection is available
 - Установите и запустите Redis
 - Проверьте `RedisSettings.ConnectionString` в `appsettings.json`
 - Или отключите Redis установив `RedisSettings.Enabled: false`
+- Redis не является обязательным для работы приложения
 
 ### Логи приложения
 

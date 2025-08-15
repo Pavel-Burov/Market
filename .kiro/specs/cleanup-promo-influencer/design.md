@@ -74,8 +74,8 @@ The following database fields will need to be removed:
 DB_HOST=localhost
 DB_PORT=5432
 DB_NAME=EpicGamesMarketplace
-DB_USER=marketplace_user
-DB_PASSWORD=hjhbnmkliop
+DB_USER=postgres
+DB_PASSWORD=<from_appsettings_json>
 
 # JWT Configuration
 JWT_SECRET=GVNi0EKKNWUL8ac0VBgIphlcUpkd1huM
@@ -90,7 +90,7 @@ JWT_EXPIRY_MINUTES=60
 ```json
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Host=localhost;Port=5432;Database=EpicGamesMarketplace;Username=marketplace_user;Password=hjhbnmkliop"
+    "DefaultConnection": "Host=localhost;Port=5432;Database=EpicGamesMarketplace;Username=postgres;Password=<secure_password>"
   },
   "JwtSettings": {
     "SecretKey": "GVNi0EKKNWUL8ac0VBgIphlcUpkd1huM",
@@ -134,7 +134,7 @@ JWT_EXPIRY_MINUTES=60
     }
   },
   "ConnectionStrings": {
-    "DefaultConnection": "Host=localhost;Port=5432;Database=EpicGamesMarketplace_Dev;Username=marketplace_user;Password=hjhbnmkliop"
+    "DefaultConnection": "Host=localhost;Port=5432;Database=EpicGamesMarketplace_Dev;Username=postgres;Password=<secure_password>"
   }
 }
 ```
