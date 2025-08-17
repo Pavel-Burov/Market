@@ -20,6 +20,36 @@ builder.Services.AddControllers(options =>
     options.Filters.Add<ValidationFilter>();
 });
 
+// Configure CORS
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("DefaultCorsPolicy", policy =>
+    {
+        var corsSettings = builder.Configuration.GetSection("CorsSettings");
+        var allowedOrigins = corsSettings.GetSection("AllowedOrigins").Get<string[]>() ?? new[] { "*" };
+        var allowedMethods = corsSettings.GetSection("AllowedMethods").Get<string[]>() ?? new[] { "GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS" };
+        var allowedHeaders = corsSettings.GetSection("AllowedHeaders").Get<string[]>() ?? new[] { "*" };
+        var allowCredentials = corsSettings.GetValue<bool>("AllowCredentials");
+
+        if (allowedOrigins.Contains("*"))
+        {
+            policy.AllowAnyOrigin();
+        }
+        else
+        {
+            policy.WithOrigins(allowedOrigins);
+        }
+
+        policy.WithMethods(allowedMethods)
+              .WithHeaders(allowedHeaders);
+
+        if (allowCredentials && !allowedOrigins.Contains("*"))
+        {
+            policy.AllowCredentials();
+        }
+    });
+});
+
 // Configure Swagger with JWT authentication
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
@@ -157,7 +187,8 @@ app.UseMiddleware<GlobalExceptionMiddleware>();
 // HTTPS redirection
 app.UseHttpsRedirection();
 
-
+// CORS (должен быть после UseHttpsRedirection, но до UseAuthentication)
+app.UseCors("DefaultCorsPolicy");
 
 // Authentication and authorization
 app.UseAuthentication();

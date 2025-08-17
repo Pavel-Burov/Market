@@ -52,7 +52,17 @@ if ($RunMigrations -and $SeedData) {
 
 if ($LASTEXITCODE -eq 0) {
     Write-Host "`n🎉 База данных успешно создана!" -ForegroundColor Green
-    Write-Host "Теперь можно запустить приложение: .\start-application.ps1" -ForegroundColor Cyan
+    
+    if ($SeedData) {
+        Write-Host "`n👥 Созданы тестовые пользователи:" -ForegroundColor Yellow
+        Write-Host "• admin@epicmarketplace.com / Admin123!" -ForegroundColor White
+        Write-Host "• seller@epicmarketplace.com / Seller123!" -ForegroundColor White
+        Write-Host "• buyer@epicmarketplace.com / Buyer123! (баланс: 100₽)" -ForegroundColor White
+        Write-Host "• influencer@epicmarketplace.com / Influencer123! (комиссия: 5%)" -ForegroundColor White
+        Write-Host "📋 Подробности в файле SEED_USERS.md" -ForegroundColor Cyan
+    }
+    
+    Write-Host "`nТеперь можно запустить приложение: .\start-application.ps1" -ForegroundColor Cyan
 } else {
     Write-Host "`n❌ Ошибка создания базы данных" -ForegroundColor Red
     exit 1

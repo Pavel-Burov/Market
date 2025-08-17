@@ -454,6 +454,17 @@ Content-Type: application/json
 }
 ```
 
+## 👥 Тестовые пользователи
+
+При первом запуске или с параметром `-SeedData` создаются тестовые пользователи:
+
+- **Администратор**: `admin@epicmarketplace.com` / `Admin123!`
+- **Продавец**: `seller@epicmarketplace.com` / `Seller123!`
+- **Покупатель**: `buyer@epicmarketplace.com` / `Buyer123!` (баланс: 100₽)
+- **Инфлюенсер**: `influencer@epicmarketplace.com` / `Influencer123!` (комиссия: 5%)
+
+**Подробная информация**: См. файл [SEED_USERS.md](SEED_USERS.md)
+
 ## 🧪 Тестирование
 
 ### Запуск всех тестов

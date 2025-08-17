@@ -254,9 +254,16 @@ if ($RunMigrations) {
 # 9. Заполнение тестовыми данными (если указан параметр)
 if ($SeedData) {
     Write-Host "`n🌱 Заполнение базы данных тестовыми данными..." -ForegroundColor Yellow
+    Write-Host "Будут созданы следующие тестовые пользователи:" -ForegroundColor Cyan
+    Write-Host "• admin@epicmarketplace.com / Admin123!" -ForegroundColor White
+    Write-Host "• seller@epicmarketplace.com / Seller123!" -ForegroundColor White
+    Write-Host "• buyer@epicmarketplace.com / Buyer123! (баланс: 100₽)" -ForegroundColor White
+    Write-Host "• influencer@epicmarketplace.com / Influencer123! (комиссия: 5%)" -ForegroundColor White
+    
     dotnet run --project src/EpicGamesMarketplace.API --seed-data
     if ($LASTEXITCODE -eq 0) {
         Write-Host "✅ Тестовые данные добавлены успешно" -ForegroundColor Green
+        Write-Host "📋 Подробная информация в файле SEED_USERS.md" -ForegroundColor Cyan
     } else {
         Write-Host "❌ Ошибка добавления тестовых данных" -ForegroundColor Red
     }
