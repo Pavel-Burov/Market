@@ -55,7 +55,7 @@ Invoke-RestMethod -Uri "http://localhost:5000/api/accounts" -Method POST -Header
 - **Password**: *берется из appsettings.json*
 
 **Важно**: Все настройки подключения автоматически читаются из файла:
-`e:\dubai\production\Market\src\EpicGamesMarketplace.API\appsettings.json`
+`src\EpicGamesMarketplace.API\appsettings.json`
 
 ### JWT настройки (Development):
 - **SecretKey**: DevelopmentSecretKeyThatIsAtLeast32CharactersLong!

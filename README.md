@@ -198,7 +198,7 @@ dotnet run --project src/EpicGamesMarketplace.API
 .\run-performance-tests.ps1 -SkipBuild
 ```
 
-**Важно**: Все скрипты автоматически читают конфигурацию из `e:\dubai\production\Market\src\EpicGamesMarketplace.API\appsettings.json`
+**Важно**: Все скрипты автоматически читают конфигурацию из `src\EpicGamesMarketplace.API\appsettings.json`
 
 ## 🔧 Конфигурация
 
@@ -732,7 +732,7 @@ Npgsql.PostgresException: 28P01: пользователь "postgres" не про
 ```
 
 **Решение:**
-- Проверьте настройки в `appsettings.json` файле по пути `e:\dubai\production\Market\src\EpicGamesMarketplace.API\appsettings.json`
+- Проверьте настройки в `appsettings.json` файле по пути `src\EpicGamesMarketplace.API\appsettings.json`
 - Убедитесь, что PostgreSQL запущен
 - Используйте скрипт с правильным паролем: `.\create-database.ps1 -AdminPassword "your_postgres_password"`
 - Или попробуйте: `.\create-database.ps1 -UseCurrentUser` для trust authentication

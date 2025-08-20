@@ -10,7 +10,7 @@ param(
 )
 
 # Путь к конфигурационному файлу
-$appsettingsPath = "e:\dubai\production\Market\src\EpicGamesMarketplace.API\appsettings.json"
+$appsettingsPath = "src\EpicGamesMarketplace.API\appsettings.json"
 
 # Значения по умолчанию (будут перезаписаны из appsettings.json)
 $DbHost = "localhost"

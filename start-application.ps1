@@ -26,8 +26,8 @@ $dotnetVersion = dotnet --version
 Write-Host "📦 Версия .NET SDK: $dotnetVersion" -ForegroundColor Cyan
 
 # Проверка конфигурации appsettings.json
-$appsettingsPath = "e:\dubai\production\Market\src\EpicGamesMarketplace.API\appsettings.json"
-$appsettingsDevPath = "e:\dubai\production\Market\src\EpicGamesMarketplace.API\appsettings.Development.json"
+$appsettingsPath = "src\EpicGamesMarketplace.API\appsettings.json"
+$appsettingsDevPath = "src\EpicGamesMarketplace.API\appsettings.Development.json"
 
 if (Test-Path $appsettingsPath) {
     Write-Host "✅ Найден файл конфигурации: $appsettingsPath" -ForegroundColor Green

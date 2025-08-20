@@ -10,7 +10,7 @@ Write-Host "🚀 Быстрое создание базы данных Epic Game
 Write-Host "====================================================" -ForegroundColor Green
 
 # Путь к конфигурационному файлу
-$appsettingsPath = "e:\dubai\production\Market\src\EpicGamesMarketplace.API\appsettings.json"
+$appsettingsPath = "src\EpicGamesMarketplace.API\appsettings.json"
 
 # Загрузка конфигурации
 if (Test-Path $appsettingsPath) {
