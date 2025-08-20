@@ -22,12 +22,27 @@ public class AccountsController : BaseController
     }
 
     /// <summary>
-    /// Get account catalog with optional category filtering
+    /// Get account catalog with optional category filtering.
+    /// 
+    /// Возвращает каталог всех доступных аккаунтов. Это публичный эндпоинт, не требующий авторизации.
+    /// Отличается от поиска тем, что возвращает все активные листинги без текстового поиска.
     /// </summary>
-    /// <param name="category">Optional category filter (Fortnite, EpicGames)</param>
-    /// <returns>List of account listings</returns>
+    /// <param name="category">
+    /// Необязательный фильтр по категории аккаунтов:
+    /// - "Fortnite": Только аккаунты Fortnite с косметикой и статистикой
+    /// - "EpicGames": Только аккаунты Epic Games Store с коллекцией игр
+    /// - Если не указано: возвращает все категории аккаунтов
+    /// </param>
+    /// <returns>Список всех доступных листингов аккаунтов, отсортированных по актуальности</returns>
     [HttpGet("catalog")]
-    public async Task<IActionResult> GetCatalog([FromQuery] string? category = null)
+    public async Task<IActionResult> GetCatalog(
+        [FromQuery] string? category = null,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 20,
+        [FromQuery] decimal? minPrice = null,
+        [FromQuery] decimal? maxPrice = null,
+        [FromQuery] string? sortBy = null,
+        [FromQuery] string? sortOrder = null)
     {
         try
         {
@@ -37,8 +52,19 @@ public class AccountsController : BaseController
                 categoryEnum = parsedCategory;
             }
 
-            var accounts = await _accountService.GetCatalogAsync(categoryEnum);
-            return SuccessResponse(accounts);
+            var request = new SearchRequest
+            {
+                Category = categoryEnum,
+                MinPrice = minPrice,
+                MaxPrice = maxPrice,
+                SortBy = sortBy ?? "CreatedAt",
+                SortOrder = sortOrder ?? "desc",
+                Page = page,
+                PageSize = Math.Min(pageSize, 100) // Ограничиваем максимальный размер страницы
+            };
+
+            var result = await _accountService.GetCatalogWithPaginationAsync(request);
+            return SuccessResponse(result);
         }
         catch (Exception ex)
         {
@@ -47,10 +73,23 @@ public class AccountsController : BaseController
     }
 
     /// <summary>
-    /// Get account details by ID
+    /// Get detailed account information by ID.
+    /// 
+    /// Возвращает полную информацию об аккаунте по его уникальному идентификатору.
+    /// Это публичный эндпоинт, не требующий авторизации.
     /// </summary>
-    /// <param name="id">Account listing ID</param>
-    /// <returns>Account listing details</returns>
+    /// <param name="id">
+    /// Уникальный идентификатор листинга аккаунта в формате GUID.
+    /// Пример: 550e8400-e29b-41d4-a716-446655440000
+    /// </param>
+    /// <returns>
+    /// Подробная информация об аккаунте, включая:
+    /// - Основные данные (название, описание, цена, категория)
+    /// - Информация о продавце
+    /// - Детальные игровые данные (для Fortnite: косметика, статистика)
+    /// - Скриншоты и изображения
+    /// - Теги и метки
+    /// </returns>
     [HttpGet("{id:guid}")]
     public async Task<IActionResult> GetAccountById(Guid id)
     {
@@ -71,19 +110,46 @@ public class AccountsController : BaseController
     }
 
     /// <summary>
-    /// Search accounts with query and optional filters
+    /// Search accounts with query and optional filters.
+    /// 
+    /// Выполняет текстовый поиск по аккаунтам. Это публичный эндпоинт, не требующий авторизации.
+    /// Отличается от каталога тем, что выполняет поиск по названию, описанию и тегам аккаунтов.
     /// </summary>
-    /// <param name="query">Search query</param>
-    /// <param name="category">Optional category filter</param>
-    /// <param name="minPrice">Optional minimum price filter</param>
-    /// <param name="maxPrice">Optional maximum price filter</param>
-    /// <returns>Search results</returns>
+    /// <param name="query">
+    /// Обязательная поисковая строка. Ищет совпадения в:
+    /// - Названии листинга (title)
+    /// - Описании аккаунта (description) 
+    /// - Тегах аккаунта (tags)
+    /// - Названиях косметических предметов (для Fortnite аккаунтов)
+    /// Примеры: "Skull Trooper", "Battle Pass", "rare skins", "Rocket League"
+    /// </param>
+    /// <param name="category">
+    /// Необязательный фильтр по категории для сужения результатов поиска:
+    /// - "Fortnite": Поиск только среди Fortnite аккаунтов
+    /// - "EpicGames": Поиск только среди аккаунтов Epic Games Store
+    /// - Если не указано: поиск по всем категориям
+    /// </param>
+    /// <param name="minPrice">
+    /// Необязательная минимальная цена в USD для фильтрации результатов.
+    /// Показывает только аккаунты дороже указанной суммы.
+    /// Примеры: 50.00, 100.00, 250.00
+    /// </param>
+    /// <param name="maxPrice">
+    /// Необязательная максимальная цена в USD для фильтрации результатов.
+    /// Показывает только аккаунты дешевле указанной суммы.
+    /// Примеры: 200.00, 500.00, 1000.00
+    /// </param>
+    /// <returns>Список аккаунтов, соответствующих поисковому запросу и фильтрам</returns>
     [HttpGet("search")]
     public async Task<IActionResult> SearchAccounts(
         [FromQuery] string query,
         [FromQuery] string? category = null,
         [FromQuery] decimal? minPrice = null,
-        [FromQuery] decimal? maxPrice = null)
+        [FromQuery] decimal? maxPrice = null,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 20,
+        [FromQuery] string? sortBy = null,
+        [FromQuery] string? sortOrder = null)
     {
         try
         {
@@ -92,22 +158,26 @@ public class AccountsController : BaseController
                 return ErrorResponse("Search query is required");
             }
 
-            IEnumerable<AccountListingDto> results;
-
-            if (!string.IsNullOrEmpty(category) && Enum.TryParse<AccountCategory>(category, true, out var categoryEnum))
+            AccountCategory? categoryEnum = null;
+            if (!string.IsNullOrEmpty(category) && Enum.TryParse<AccountCategory>(category, true, out var parsedCategory))
             {
-                results = await _accountService.SearchByCategoryAsync(query, categoryEnum);
-            }
-            else if (minPrice.HasValue || maxPrice.HasValue)
-            {
-                results = await _accountService.SearchByPriceRangeAsync(query, minPrice, maxPrice);
-            }
-            else
-            {
-                results = await _accountService.SearchAsync(query);
+                categoryEnum = parsedCategory;
             }
 
-            return SuccessResponse(results);
+            var request = new SearchRequest
+            {
+                Query = query,
+                Category = categoryEnum,
+                MinPrice = minPrice,
+                MaxPrice = maxPrice,
+                SortBy = sortBy ?? "CreatedAt",
+                SortOrder = sortOrder ?? "desc",
+                Page = page,
+                PageSize = Math.Min(pageSize, 100)
+            };
+
+            var result = await _accountService.SearchWithPaginationAsync(request);
+            return SuccessResponse(result);
         }
         catch (Exception ex)
         {
@@ -116,16 +186,49 @@ public class AccountsController : BaseController
     }
 
     /// <summary>
-    /// Get featured accounts
+    /// Get featured/recommended accounts.
+    /// 
+    /// Возвращает список рекомендуемых аккаунтов, отмеченных как "featured".
+    /// Это публичный эндпоинт, не требующий авторизации.
     /// </summary>
-    /// <returns>List of featured account listings</returns>
+    /// <returns>
+    /// Список избранных аккаунтов, которые:
+    /// - Отмечены администратором как рекомендуемые (IsFeatured = true)
+    /// - Имеют высокое качество или особую ценность
+    /// - Подходят для демонстрации возможностей платформы
+    /// - Отсортированы по популярности и актуальности
+    /// </returns>
     [HttpGet("featured")]
-    public async Task<IActionResult> GetFeaturedAccounts()
+    public async Task<IActionResult> GetFeaturedAccounts(
+        [FromQuery] string? category = null,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 20,
+        [FromQuery] decimal? minPrice = null,
+        [FromQuery] decimal? maxPrice = null,
+        [FromQuery] string? sortBy = null,
+        [FromQuery] string? sortOrder = null)
     {
         try
         {
-            var accounts = await _accountService.GetFeaturedAsync();
-            return SuccessResponse(accounts);
+            AccountCategory? categoryEnum = null;
+            if (!string.IsNullOrEmpty(category) && Enum.TryParse<AccountCategory>(category, true, out var parsedCategory))
+            {
+                categoryEnum = parsedCategory;
+            }
+
+            var request = new SearchRequest
+            {
+                Category = categoryEnum,
+                MinPrice = minPrice,
+                MaxPrice = maxPrice,
+                SortBy = sortBy ?? "CreatedAt",
+                SortOrder = sortOrder ?? "desc",
+                Page = page,
+                PageSize = Math.Min(pageSize, 100)
+            };
+
+            var result = await _accountService.GetFeaturedWithPaginationAsync(request);
+            return SuccessResponse(result);
         }
         catch (Exception ex)
         {
@@ -289,6 +392,50 @@ public class AccountsController : BaseController
         catch (Exception ex)
         {
             return ErrorResponse("An error occurred while updating account status", 500);
+        }
+    }
+
+    /// <summary>
+    /// Purchase an account (requires authentication)
+    /// </summary>
+    /// <param name="id">Account listing ID</param>
+    /// <param name="request">Purchase request details</param>
+    /// <returns>Purchase response with account credentials</returns>
+    [HttpPost("{id:guid}/purchase")]
+    [Authorize]
+    public async Task<IActionResult> PurchaseAccount(Guid id, [FromBody] PurchaseRequest request)
+    {
+        try
+        {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
+            if (!CurrentUserId.HasValue)
+            {
+                return ErrorResponse("User not authenticated", 401);
+            }
+
+            var result = await _accountService.PurchaseAccountAsync(id, CurrentUserId.Value, request);
+            
+            if (!result.Success)
+            {
+                return ErrorResponse(result.Error ?? "Purchase failed", 400);
+            }
+
+            return Ok(new
+            {
+                success = true,
+                purchaseId = result.PurchaseId,
+                message = result.Message,
+                accountDetails = result.AccountDetails,
+                transactionId = result.TransactionId
+            });
+        }
+        catch (Exception ex)
+        {
+            return ErrorResponse("An error occurred while processing the purchase", 500);
         }
     }
 }

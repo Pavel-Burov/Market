@@ -16,9 +16,8 @@ public class ApiKeyAuthenticationHandler : AuthenticationHandler<ApiKeyAuthentic
         IOptionsMonitor<ApiKeyAuthenticationSchemeOptions> options,
         ILoggerFactory logger,
         UrlEncoder encoder,
-        Microsoft.AspNetCore.Authentication.ISystemClock clock,
         IApiKeyService apiKeyService)
-        : base(options, logger, encoder, clock)
+        : base(options, logger, encoder)
     {
         _apiKeyService = apiKeyService;
     }

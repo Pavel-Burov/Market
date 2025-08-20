@@ -7,6 +7,7 @@ public interface IAccountService
 {
     Task<CreateAccountListingResponse> CreateListingAsync(CreateAccountListingRequest request);
     Task<IEnumerable<AccountListingDto>> GetCatalogAsync(AccountCategory? category = null);
+    Task<SearchResultDto<AccountListingDto>> GetCatalogWithPaginationAsync(SearchRequest request);
     Task<AccountListingDto?> GetByIdAsync(Guid id);
     Task<IEnumerable<AccountListingDto>> GetBySellerAsync(Guid sellerId);
     Task<IEnumerable<AccountListingDto>> SearchAsync(string query);
@@ -14,5 +15,7 @@ public interface IAccountService
     Task<IEnumerable<AccountListingDto>> SearchByCategoryAsync(string query, AccountCategory category);
     Task<IEnumerable<AccountListingDto>> SearchByPriceRangeAsync(string query, decimal? minPrice, decimal? maxPrice);
     Task<IEnumerable<AccountListingDto>> GetFeaturedAsync();
+    Task<SearchResultDto<AccountListingDto>> GetFeaturedWithPaginationAsync(SearchRequest request);
     Task<bool> UpdateStatusAsync(Guid id, AccountStatus status);
+    Task<PurchaseResponse> PurchaseAccountAsync(Guid accountId, Guid buyerId, PurchaseRequest request);
 }

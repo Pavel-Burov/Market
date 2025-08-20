@@ -4,8 +4,11 @@
 
 ## 🚀 Возможности
 
+- **Публичный каталог аккаунтов**: Просмотр и поиск аккаунтов без авторизации
 - **Управление аккаунтами**: Создание, просмотр и управление листингами аккаунтов
-- **Поиск и фильтрация**: Мощная система поиска по категориям, играм и характеристикам
+- **Мощный поиск**: Текстовый поиск по названию, описанию, тегам и косметическим предметам
+- **Фильтрация**: По категориям (Fortnite/EpicGames), ценовому диапазону
+- **Детальная информация**: Полные данные об аккаунтах с игровой статистикой
 - **Система аутентификации**: JWT токены, регистрация, вход, восстановление пароля
 - **Кошелек и транзакции**: Пополнение баланса, покупки, история транзакций
 - **Комиссионная система**: Автоматический расчет комиссий с продаж
@@ -303,55 +306,96 @@ Content-Type: application/json
 
 ### Управление аккаунтами
 
-#### Получение каталога аккаунтов
+#### Получение каталога аккаунтов (Публичный эндпоинт)
 ```http
-GET /api/accounts/catalog?category=Fortnite&page=1&pageSize=20
-Authorization: Bearer your-jwt-token
+GET /api/accounts/catalog?category=Fortnite&page=1&pageSize=20&minPrice=50&maxPrice=500&sortBy=Price&sortOrder=asc
 ```
 
+**Особенности:**
+- **Не требует авторизации** - публичный доступ к каталогу
+- Показывает все доступные аккаунты с **пагинацией и фильтрацией**
+- Поддерживает **сортировку** и **ценовые фильтры**
+
 **Параметры запроса:**
-- `category` (optional): Fortnite, EpicGames
-- `page` (optional): Номер страницы (по умолчанию 1)
-- `pageSize` (optional): Размер страницы (по умолчанию 20, максимум 100)
-- `minPrice` (optional): Минимальная цена
-- `maxPrice` (optional): Максимальная цена
+- `category` *(необязательно)*: Фильтр по категории (`Fortnite`, `EpicGames`)
+- `page` *(необязательно)*: Номер страницы (по умолчанию 1)
+- `pageSize` *(необязательно)*: Размер страницы (по умолчанию 20, максимум 100)  
+- `minPrice`/`maxPrice` *(необязательно)*: Ценовой диапазон
+- `sortBy` *(необязательно)*: Сортировка (`CreatedAt`, `Price`, `Title`)
+- `sortOrder` *(необязательно)*: Порядок (`asc`, `desc`)
 
 **Ответ:**
 ```json
 {
   "items": [
     {
-      "id": "account-id",
-      "title": "Fortnite Account with Rare Skins",
-      "description": "Account with exclusive skins and V-Bucks",
-      "price": 150.00,
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "title": "Epic Fortnite Account - Skull Trooper & Black Knight", 
+      "description": "Premium Fortnite account featuring legendary skins...",
+      "price": 299.99,
       "category": "Fortnite",
-      "seller": {
-        "id": "seller-id",
-        "username": "seller123",
-        "rating": 4.8
-      },
+      "status": "Active",
+      "isNegotiable": true,
+      "isFeatured": true,
+      "sellerId": "550e8400-e29b-41d4-a716-446655440001",
+      "sellerName": "seller@epicmarketplace.com",
       "fortniteData": {
-        "vBucks": 2500,
-        "level": 85,
-        "battlePassTier": 100,
-        "rareSkins": ["Skull Trooper", "Renegade Raider"]
+        "fortniteValue": 250.00,
+        "totalItems": 87,
+        "outfitCount": 23,
+        "items": [...]
       },
+      "tags": ["Rare Skins", "Battle Pass"],
       "createdAt": "2024-01-01T10:00:00Z"
     }
   ],
-  "totalCount": 150,
+  "totalCount": 5,
   "page": 1,
   "pageSize": 20,
-  "totalPages": 8
+  "totalPages": 1,
+  "hasNextPage": false,
+  "hasPreviousPage": false
 }
 ```
 
-#### Поиск аккаунтов
+#### Поиск аккаунтов (Публичный эндпоинт)
 ```http
-GET /api/accounts/search?query=fortnite&page=1&pageSize=20
-Authorization: Bearer your-jwt-token
+GET /api/accounts/search?query=skull%20trooper&category=Fortnite&minPrice=100&maxPrice=500&page=1&pageSize=20&sortBy=Price&sortOrder=asc
 ```
+
+**Особенности:**
+- **Не требует авторизации** - публичный доступ к поиску
+- Выполняет текстовый поиск по названию, описанию, тегам
+- Для Fortnite аккаунтов: поиск в косметических предметах
+- Поддерживает **все фильтры каталога** + текстовый поиск
+
+**Параметры запроса:**
+- `query` *(обязательно)*: Поисковая строка для текстового поиска
+- `category` *(необязательно)*: Фильтр по категории (`Fortnite`, `EpicGames`)
+- `minPrice`/`maxPrice` *(необязательно)*: Ценовой диапазон
+- `page` *(необязательно)*: Номер страницы с пагинацией
+- `pageSize` *(необязательно)*: Размер страницы (максимум 100)
+- `sortBy`/`sortOrder` *(необязательно)*: Сортировка результатов
+
+#### Получение деталей аккаунта (Публичный эндпоинт)
+```http
+GET /api/accounts/{accountId}
+```
+
+**Особенности:**
+- **Не требует авторизации** - публичный доступ к деталям
+- Возвращает полную информацию об аккаунте
+- Включает игровые данные, скриншоты, информацию о продавце
+
+#### Получение рекомендуемых аккаунтов (Публичный эндпоинт)
+```http
+GET /api/accounts/featured
+```
+
+**Особенности:**
+- **Не требует авторизации** - публичный доступ к рекомендуемым
+- Показывает только избранные аккаунты (IsFeatured = true)
+- Отобраны администратором за качество и ценность
 
 #### Создание листинга аккаунта
 ```http
@@ -375,7 +419,7 @@ Content-Type: application/json
 }
 ```
 
-#### Покупка аккаунта
+#### Покупка аккаунта (Новый эндпоинт)
 ```http
 POST /api/accounts/{accountId}/purchase
 Authorization: Bearer your-jwt-token
@@ -385,6 +429,20 @@ Content-Type: application/json
   "paymentMethod": "wallet"
 }
 ```
+
+**Особенности:**
+- **Требует авторизацию** - только аутентифицированные пользователи
+- **Автоматическая обработка платежа** с баланса кошелька
+- **Мгновенная передача данных** аккаунта после успешной покупки
+- **Комиссия 5%** удерживается с продавца
+- **Защита от покупки собственных** аккаунтов
+
+**Логика покупки:**
+1. Проверка доступности аккаунта и баланса покупателя
+2. Списание средств с баланса покупателя
+3. Зачисление продавцу (с учетом комиссии)
+4. Смена статуса аккаунта на "Sold"
+5. Передача данных доступа покупателю
 
 ### Управление кошельком
 
@@ -454,14 +512,43 @@ Content-Type: application/json
 }
 ```
 
-## 👥 Тестовые пользователи
+## 👥 Тестовые данные
 
-При первом запуске или с параметром `-SeedData` создаются тестовые пользователи:
+При первом запуске или с параметром `-SeedData` создаются:
 
+### Тестовые пользователи
 - **Администратор**: `admin@epicmarketplace.com` / `Admin123!`
 - **Продавец**: `seller@epicmarketplace.com` / `Seller123!`
 - **Покупатель**: `buyer@epicmarketplace.com` / `Buyer123!` (баланс: 100₽)
 - **Инфлюенсер**: `influencer@epicmarketplace.com` / `Influencer123!` (комиссия: 5%)
+
+### Примеры игровых аккаунтов
+Автоматически создается **5 образцовых аккаунтов**:
+
+1. **Epic Fortnite Account - Skull Trooper & Black Knight** ($299.99)
+   - Fortnite аккаунт с легендарными скинами
+   - 87 косметических предметов, включая Skull Trooper и Black Knight
+   - Рекомендуемый аккаунт
+
+2. **Rare Epic Games Collection - 15+ Games** ($189.99)  
+   - Коллекция из 15+ игр Epic Games Store
+   - Включает Rocket League, Control, Metro Exodus
+   - Рекомендуемый аккаунт
+
+3. **High-Level Fortnite Account - Season 1 Player** ($449.99)
+   - Оригинальный аккаунт с 1 сезона
+   - 156 косметических предметов, включая Renegade Raider
+   - Эксклюзивные предметы первого сезона
+
+4. **Fortnite Starter Pack - Good Stats** ($89.99)
+   - Стартовый аккаунт для новичков  
+   - 34 косметических предмета
+   - Хорошая статистика
+
+5. **Epic Games Bundle - AAA Titles Collection** ($249.99)
+   - Премиум коллекция AAA игр
+   - GTA V, Assassin's Creed Valhalla, Borderlands 3
+   - Рекомендуемый аккаунт
 
 **Подробная информация**: См. файл [SEED_USERS.md](SEED_USERS.md)
 

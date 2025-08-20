@@ -12,6 +12,8 @@ public class AccountService : IAccountService
     private readonly IAccountListingRepository _accountListingRepository;
     private readonly IUserRepository _userRepository;
     private readonly ITagRepository _tagRepository;
+    private readonly IPurchaseRepository _purchaseRepository;
+    private readonly ITransactionRepository _transactionRepository;
     private readonly IUnitOfWork _unitOfWork;
     private readonly ILogger<AccountService> _logger;
 
@@ -19,12 +21,16 @@ public class AccountService : IAccountService
         IAccountListingRepository accountListingRepository,
         IUserRepository userRepository,
         ITagRepository tagRepository,
+        IPurchaseRepository purchaseRepository,
+        ITransactionRepository transactionRepository,
         IUnitOfWork unitOfWork,
         ILogger<AccountService> logger)
     {
         _accountListingRepository = accountListingRepository;
         _userRepository = userRepository;
         _tagRepository = tagRepository;
+        _purchaseRepository = purchaseRepository;
+        _transactionRepository = transactionRepository;
         _unitOfWork = unitOfWork;
         _logger = logger;
     }
@@ -436,5 +442,247 @@ public class AccountService : IAccountService
             Screenshots = listing.Screenshots.Select(s => s.Url).ToList(),
             Tags = listing.Tags.Select(t => t.Name).ToList()
         };
+    }
+
+    public async Task<SearchResultDto<AccountListingDto>> GetCatalogWithPaginationAsync(SearchRequest request)
+    {
+        try
+        {
+            var (items, totalCount) = await _accountListingRepository.SearchWithPaginationAsync(
+                null, // No query for catalog - get all
+                request.Category,
+                request.MinPrice,
+                request.MaxPrice,
+                AccountStatus.Active, // Only active listings in catalog
+                request.IsFeatured,
+                request.SortBy ?? "CreatedAt",
+                request.SortOrder ?? "desc",
+                request.Page,
+                request.PageSize);
+
+            return new SearchResultDto<AccountListingDto>
+            {
+                Items = items.Select(MapToDto),
+                TotalCount = totalCount,
+                Page = request.Page,
+                PageSize = request.PageSize
+            };
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error getting catalog with pagination. Page: {Page}", request.Page);
+            return new SearchResultDto<AccountListingDto>
+            {
+                Items = Enumerable.Empty<AccountListingDto>(),
+                TotalCount = 0,
+                Page = request.Page,
+                PageSize = request.PageSize
+            };
+        }
+    }
+
+    public async Task<SearchResultDto<AccountListingDto>> GetFeaturedWithPaginationAsync(SearchRequest request)
+    {
+        try
+        {
+            var (items, totalCount) = await _accountListingRepository.SearchWithPaginationAsync(
+                null, // No query for featured - get all featured
+                request.Category,
+                request.MinPrice,
+                request.MaxPrice,
+                AccountStatus.Active, // Only active listings
+                true, // Only featured listings
+                request.SortBy ?? "CreatedAt",
+                request.SortOrder ?? "desc",
+                request.Page,
+                request.PageSize);
+
+            return new SearchResultDto<AccountListingDto>
+            {
+                Items = items.Select(MapToDto),
+                TotalCount = totalCount,
+                Page = request.Page,
+                PageSize = request.PageSize
+            };
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error getting featured accounts with pagination. Page: {Page}", request.Page);
+            return new SearchResultDto<AccountListingDto>
+            {
+                Items = Enumerable.Empty<AccountListingDto>(),
+                TotalCount = 0,
+                Page = request.Page,
+                PageSize = request.PageSize
+            };
+        }
+    }
+
+    public async Task<PurchaseResponse> PurchaseAccountAsync(Guid accountId, Guid buyerId, PurchaseRequest request)
+    {
+        try
+        {
+            // Получение аккаунта
+            var account = await _accountListingRepository.GetByIdAsync(accountId);
+            if (account == null)
+            {
+                return new PurchaseResponse
+                {
+                    Success = false,
+                    Error = "Account not found"
+                };
+            }
+
+            // Проверка что аккаунт доступен для продажи
+            if (account.Status != AccountStatus.Active)
+            {
+                return new PurchaseResponse
+                {
+                    Success = false,
+                    Error = "Account is not available for purchase"
+                };
+            }
+
+            // Проверка что покупатель не тот же что и продавец
+            if (account.SellerId == buyerId)
+            {
+                return new PurchaseResponse
+                {
+                    Success = false,
+                    Error = "You cannot purchase your own account"
+                };
+            }
+
+            // Получение покупателя
+            var buyer = await _userRepository.GetByIdAsync(buyerId);
+            if (buyer == null)
+            {
+                return new PurchaseResponse
+                {
+                    Success = false,
+                    Error = "Buyer not found"
+                };
+            }
+
+            // Проверка баланса покупателя
+            if (buyer.Balance < account.Price)
+            {
+                return new PurchaseResponse
+                {
+                    Success = false,
+                    Error = $"Insufficient balance. Required: ${account.Price:F2}, Available: ${buyer.Balance:F2}"
+                };
+            }
+
+            // Получение продавца
+            var seller = await _userRepository.GetByIdAsync(account.SellerId);
+            if (seller == null)
+            {
+                return new PurchaseResponse
+                {
+                    Success = false,
+                    Error = "Seller not found"
+                };
+            }
+
+            // Создание покупки
+            var purchase = new Purchase
+            {
+                Id = Guid.NewGuid(),
+                AccountListingId = accountId,
+                BuyerId = buyerId,
+                SellerId = account.SellerId,
+                Amount = account.Price,
+                Price = account.Price,
+                Status = PurchaseStatus.Completed,
+                CreatedAt = DateTime.UtcNow,
+                CompletedAt = DateTime.UtcNow
+            };
+
+            // Создание транзакции для покупателя (списание)
+            var buyerTransaction = new Transaction
+            {
+                Id = Guid.NewGuid(),
+                UserId = buyerId,
+                Type = TransactionType.Purchase,
+                Amount = -account.Price,
+                Description = $"Purchase of account: {account.Title}",
+                Status = TransactionStatus.Completed,
+                RelatedEntityId = accountId,
+                CreatedAt = DateTime.UtcNow
+            };
+
+            // Создание транзакции для продавца (зачисление с учетом комиссии)
+            var commission = account.Price * (seller.IsInfluencer ? seller.CommissionRate : 0.05m); // 5% базовая комиссия
+            var sellerAmount = account.Price - commission;
+
+            var sellerTransaction = new Transaction
+            {
+                Id = Guid.NewGuid(),
+                UserId = account.SellerId,
+                Type = TransactionType.Sale,
+                Amount = sellerAmount,
+                Description = $"Sale of account: {account.Title}",
+                Status = TransactionStatus.Completed,
+                RelatedEntityId = accountId,
+                CreatedAt = DateTime.UtcNow
+            };
+
+            // Обновление балансов
+            buyer.Balance -= account.Price;
+            seller.Balance += sellerAmount;
+
+            // Изменение статуса аккаунта на проданный
+            account.Status = AccountStatus.Sold;
+            account.UpdatedAt = DateTime.UtcNow;
+
+            // Получение данных аккаунта для передачи покупателю
+            var epicData = account.EpicData;
+            AccountCredentials? credentials = null;
+            
+            if (epicData != null)
+            {
+                credentials = new AccountCredentials
+                {
+                    Username = epicData.AccountId,
+                    Email = epicData.Email,
+                    Password = epicData.Password,
+                    EmailPassword = epicData.EmailPassword
+                };
+            }
+
+            // Сохранение всех изменений
+            await _accountListingRepository.UpdateAsync(account);
+            await _userRepository.UpdateAsync(buyer);
+            await _userRepository.UpdateAsync(seller);
+            
+            // Добавляем Purchase и Transaction через репозитории
+            await _purchaseRepository.AddAsync(purchase);
+            await _transactionRepository.AddAsync(buyerTransaction);
+            await _transactionRepository.AddAsync(sellerTransaction);
+            
+            await _unitOfWork.SaveChangesAsync();
+
+            _logger.LogInformation("Account {AccountId} purchased by user {BuyerId} for ${Price}", 
+                accountId, buyerId, account.Price);
+
+            return new PurchaseResponse
+            {
+                Success = true,
+                PurchaseId = purchase.Id,
+                TransactionId = buyerTransaction.Id,
+                Message = "Purchase completed successfully",
+                AccountDetails = credentials
+            };
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error purchasing account {AccountId} by user {BuyerId}", accountId, buyerId);
+            return new PurchaseResponse
+            {
+                Success = false,
+                Error = "An error occurred while processing the purchase"
+            };
+        }
     }
 }

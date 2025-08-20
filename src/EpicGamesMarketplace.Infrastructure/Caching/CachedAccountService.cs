@@ -424,6 +424,113 @@ public class CachedAccountService : IAccountService
         return result;
     }
 
+    public async Task<SearchResultDto<AccountListingDto>> GetCatalogWithPaginationAsync(SearchRequest request)
+    {
+        var cacheKey = GenerateCatalogPaginationCacheKey(request);
+        
+        try
+        {
+            var cachedResult = await _cache.GetStringAsync(cacheKey);
+            if (!string.IsNullOrEmpty(cachedResult))
+            {
+                var deserializedResult = JsonSerializer.Deserialize<SearchResultDto<AccountListingDto>>(cachedResult);
+                if (deserializedResult != null)
+                {
+                    _logger.LogDebug("Cache hit for catalog pagination category {Category} page {Page}", request.Category, request.Page);
+                    return deserializedResult;
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Error reading from cache for catalog pagination category {Category} page {Page}", request.Category, request.Page);
+        }
+
+        // Cache miss - get from service
+        var result = await _accountService.GetCatalogWithPaginationAsync(request);
+        
+        // Cache the result
+        try
+        {
+            var serializedResult = JsonSerializer.Serialize(result);
+            await _cache.SetStringAsync(cacheKey, serializedResult, new DistributedCacheEntryOptions
+            {
+                AbsoluteExpirationRelativeToNow = _catalogCacheDuration
+            });
+            
+            _logger.LogDebug("Cached catalog pagination result for category {Category} page {Page}", request.Category, request.Page);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Error caching catalog pagination result for category {Category} page {Page}", request.Category, request.Page);
+        }
+
+        return result;
+    }
+
+    public async Task<SearchResultDto<AccountListingDto>> GetFeaturedWithPaginationAsync(SearchRequest request)
+    {
+        var cacheKey = GenerateFeaturedPaginationCacheKey(request);
+        
+        try
+        {
+            var cachedResult = await _cache.GetStringAsync(cacheKey);
+            if (!string.IsNullOrEmpty(cachedResult))
+            {
+                var deserializedResult = JsonSerializer.Deserialize<SearchResultDto<AccountListingDto>>(cachedResult);
+                if (deserializedResult != null)
+                {
+                    _logger.LogDebug("Cache hit for featured pagination category {Category} page {Page}", request.Category, request.Page);
+                    return deserializedResult;
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Error reading from cache for featured pagination category {Category} page {Page}", request.Category, request.Page);
+        }
+
+        // Cache miss - get from service
+        var result = await _accountService.GetFeaturedWithPaginationAsync(request);
+        
+        // Cache the result
+        try
+        {
+            var serializedResult = JsonSerializer.Serialize(result);
+            await _cache.SetStringAsync(cacheKey, serializedResult, new DistributedCacheEntryOptions
+            {
+                AbsoluteExpirationRelativeToNow = _featuredCacheDuration
+            });
+            
+            _logger.LogDebug("Cached featured pagination result for category {Category} page {Page}", request.Category, request.Page);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Error caching featured pagination result for category {Category} page {Page}", request.Category, request.Page);
+        }
+
+        return result;
+    }
+
+    public async Task<PurchaseResponse> PurchaseAccountAsync(Guid accountId, Guid buyerId, PurchaseRequest request)
+    {
+        // Purchase operations should not be cached - always go to the service
+        // This is a transactional operation that should be processed fresh each time
+        var result = await _accountService.PurchaseAccountAsync(accountId, buyerId, request);
+        
+        if (result.Success)
+        {
+            // Invalidate relevant caches after successful purchase
+            await InvalidateAccountDetailsCacheAsync(accountId);
+            await InvalidateCatalogCacheAsync();
+            await InvalidateFeaturedCacheAsync();
+            
+            _logger.LogInformation("Cache invalidated after successful purchase of account {AccountId} by buyer {BuyerId}", accountId, buyerId);
+        }
+        
+        return result;
+    }
+
     // Cache key generation methods
     private static string GenerateCatalogCacheKey(AccountCategory? category)
     {
@@ -474,6 +581,42 @@ public class CachedAccountService : IAccountService
     private static string GenerateSellerListingsCacheKey(Guid sellerId)
     {
         return $"{SellerListingsCacheKeyPrefix}:{sellerId}";
+    }
+
+    private static string GenerateCatalogPaginationCacheKey(SearchRequest request)
+    {
+        var keyParts = new List<string>
+        {
+            CatalogCacheKeyPrefix,
+            "paginated",
+            request.Category?.ToString() ?? "all",
+            request.MinPrice?.ToString() ?? "nomin",
+            request.MaxPrice?.ToString() ?? "nomax",
+            request.SortBy ?? "default",
+            request.SortOrder ?? "asc",
+            request.Page.ToString(),
+            request.PageSize.ToString()
+        };
+        
+        return string.Join(":", keyParts);
+    }
+
+    private static string GenerateFeaturedPaginationCacheKey(SearchRequest request)
+    {
+        var keyParts = new List<string>
+        {
+            FeaturedCacheKey,
+            "paginated",
+            request.Category?.ToString() ?? "all",
+            request.MinPrice?.ToString() ?? "nomin",
+            request.MaxPrice?.ToString() ?? "nomax",
+            request.SortBy ?? "default",
+            request.SortOrder ?? "asc",
+            request.Page.ToString(),
+            request.PageSize.ToString()
+        };
+        
+        return string.Join(":", keyParts);
     }
 
     // Cache invalidation methods

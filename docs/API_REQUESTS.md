@@ -198,21 +198,64 @@ Content-Type: application/json
 
 ## 🎮 Управление аккаунтами
 
+### 🔍 Разница между каталогом и поиском аккаунтов
+
+**Каталог аккаунтов** (`/api/accounts/catalog`):
+- Показывает **все доступные** аккаунты без текстового поиска
+- Подходит для **просмотра полного ассортимента** 
+- Можно фильтровать только по **категории** (Fortnite/EpicGames)
+- Результаты отсортированы по **актуальности и популярности**
+- Используется для **главной страницы каталога**
+
+**Поиск аккаунтов** (`/api/accounts/search`):
+- Выполняет **текстовый поиск** по названию, описанию, тегам
+- Требует обязательную **поисковую строку** (query)
+- Дополнительные фильтры: **категория, ценовой диапазон**
+- Ищет в косметических предметах для Fortnite аккаунтов
+- Используется для **поиска конкретных аккаунтов**
+
+---
+
 ### Получение каталога аккаунтов
 
 ```http
-GET https://localhost:7001/api/accounts/catalog?category=Fortnite&page=1&pageSize=20&minPrice=50&maxPrice=500
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+GET https://localhost:7001/api/accounts/catalog?category=Fortnite&page=1&pageSize=20&minPrice=50&maxPrice=500&sortBy=Price&sortOrder=asc
 ```
 
+**Описание:** Возвращает каталог всех доступных аккаунтов с пагинацией и фильтрацией. Публичный эндпоинт, не требует авторизации.
+
 **Параметры запроса:**
-- `category` (optional): `Fortnite`, `EpicGames`
-- `page` (optional): Номер страницы (по умолчанию 1)
-- `pageSize` (optional): Размер страницы (по умолчанию 20, максимум 100)
-- `minPrice` (optional): Минимальная цена
-- `maxPrice` (optional): Максимальная цена
-- `sortBy` (optional): `price`, `createdAt`, `popularity`
-- `sortOrder` (optional): `asc`, `desc`
+- `category` *(необязательно)*: Фильтр по категории аккаунтов
+  - `Fortnite` - только аккаунты Fortnite с косметикой и статистикой
+  - `EpicGames` - только аккаунты Epic Games Store с коллекцией игр  
+  - *Без параметра* - все категории аккаунтов
+
+- `page` *(необязательно)*: Номер страницы (по умолчанию 1)
+  - Минимум: 1
+  - Пример: `page=1`
+
+- `pageSize` *(необязательно)*: Количество элементов на странице (по умолчанию 20, максимум 100)  
+  - Диапазон: 1-100
+  - Пример: `pageSize=20`
+
+- `minPrice` *(необязательно)*: Минимальная цена в USD
+  - Показывает только аккаунты **дороже** указанной суммы
+  - Пример: `minPrice=50.00`
+
+- `maxPrice` *(необязательно)*: Максимальная цена в USD
+  - Показывает только аккаунты **дешевле** указанной суммы  
+  - Пример: `maxPrice=500.00`
+
+- `sortBy` *(необязательно)*: Поле для сортировки (по умолчанию `CreatedAt`)
+  - `CreatedAt` - по дате создания
+  - `Price` - по цене
+  - `Title` - по названию
+  - Пример: `sortBy=Price`
+
+- `sortOrder` *(необязательно)*: Порядок сортировки (по умолчанию `desc`)
+  - `asc` - по возрастанию
+  - `desc` - по убыванию
+  - Пример: `sortOrder=asc`
 
 **Ответ (200 OK):**
 ```json
@@ -220,57 +263,111 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
   "items": [
     {
       "id": "550e8400-e29b-41d4-a716-446655440000",
-      "title": "Fortnite Account with Rare Skins",
-      "description": "Account with exclusive skins and V-Bucks",
-      "price": 150.00,
+      "title": "Epic Fortnite Account - Skull Trooper & Black Knight",
+      "description": "Premium Fortnite account featuring the legendary Skull Trooper and Black Knight outfits...",
+      "price": 299.99,
       "category": "Fortnite",
-      "status": "active",
-      "seller": {
-        "id": "550e8400-e29b-41d4-a716-446655440001",
-        "username": "seller123",
-        "rating": 4.8,
-        "totalSales": 25
-      },
+      "status": "Active",
+      "isNegotiable": true,
+      "isFeatured": true,
+      "sellerId": "550e8400-e29b-41d4-a716-446655440001",
+      "sellerName": "seller@epicmarketplace.com",
       "fortniteData": {
-        "vBucks": 2500,
-        "level": 85,
-        "battlePassTier": 100,
-        "rareSkins": ["Skull Trooper", "Renegade Raider"],
-        "wins": 150,
-        "kills": 1200
+        "fortniteValue": 250.00,
+        "totalItems": 87,
+        "outfitCount": 23,
+        "backpackCount": 15,
+        "pickaxeCount": 12,
+        "gliderCount": 8,
+        "wrapCount": 6,
+        "emoteCount": 23,
+        "typeCounts": {
+          "outfit": 23,
+          "backpack": 15,
+          "pickaxe": 12,
+          "glider": 8,
+          "wrap": 6,
+          "emote": 23
+        },
+        "items": [
+          {
+            "itemId": "cid_028_athena_commando_f",
+            "name": "Skull Trooper",
+            "rarity": "legendary",
+            "type": "outfit",
+            "iconUrl": "https://fortnite-api.com/images/cosmetics/br/cid_028_athena_commando_f/icon.png",
+            "description": "The ultimate Halloween outfit",
+            "value": 15.00
+          }
+        ]
       },
-      "images": [
-        "https://example.com/image1.jpg",
-        "https://example.com/image2.jpg"
-      ],
+      "epicData": null,
+      "screenshots": [],
+      "tags": ["Rare Skins", "Battle Pass", "Full Access"],
       "createdAt": "2024-01-01T10:00:00Z",
       "updatedAt": "2024-01-01T11:00:00Z"
     }
   ],
-  "pagination": {
-    "currentPage": 1,
-    "pageSize": 20,
-    "totalItems": 150,
-    "totalPages": 8,
-    "hasNextPage": true,
-    "hasPreviousPage": false
-  }
+  "totalCount": 5,
+  "page": 1,
+  "pageSize": 20,
+  "totalPages": 1,
+  "hasNextPage": false,
+  "hasPreviousPage": false
 }
 ```
 
 ### Поиск аккаунтов
 
 ```http
-GET https://localhost:7001/api/accounts/search?query=fortnite%20skull%20trooper&page=1&pageSize=20
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+GET https://localhost:7001/api/accounts/search?query=skull%20trooper&category=Fortnite&minPrice=100&maxPrice=500&page=1&pageSize=20&sortBy=Price&sortOrder=asc
 ```
+
+**Описание:** Выполняет текстовый поиск по аккаунтам с фильтрами и пагинацией. Публичный эндпоинт, не требует авторизации.
+
+**Параметры запроса:**
+- `query` *(обязательно)*: Поисковая строка для текстового поиска
+  - Ищет совпадения в **названии**, **описании**, **тегах** аккаунтов
+  - Для Fortnite: также ищет в **названиях косметических предметов**
+  - Примеры: `"Skull Trooper"`, `"Battle Pass"`, `"rare skins"`, `"Rocket League"`
+  
+- `category` *(необязательно)*: Фильтр по категории для сужения результатов
+  - `Fortnite` - поиск только среди Fortnite аккаунтов
+  - `EpicGames` - поиск только среди аккаунтов Epic Games Store
+  - *Без параметра* - поиск по всем категориям
+  
+- `minPrice` *(необязательно)*: Минимальная цена в USD
+  - Показывает только аккаунты **дороже** указанной суммы
+  - Примеры: `50.00`, `100.00`, `250.00`
+  
+- `maxPrice` *(необязательно)*: Максимальная цена в USD  
+  - Показывает только аккаунты **дешевле** указанной суммы
+  - Примеры: `200.00`, `500.00`, `1000.00`
+
+- `page` *(необязательно)*: Номер страницы (по умолчанию 1)
+- `pageSize` *(необязательно)*: Количество элементов на странице (по умолчанию 20, максимум 100)
+- `sortBy` *(необязательно)*: Поле для сортировки (`CreatedAt`, `Price`, `Title`)
+- `sortOrder` *(необязательно)*: Порядок сортировки (`asc`, `desc`)
 
 ### Получение деталей аккаунта
 
 ```http
 GET https://localhost:7001/api/accounts/550e8400-e29b-41d4-a716-446655440000
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 ```
+
+**Описание:** Возвращает подробную информацию об аккаунте по его уникальному идентификатору. Публичный эндпоинт, не требует авторизации.
+
+**Параметры пути:**
+- `id` *(обязательно)*: Уникальный идентификатор аккаунта в формате GUID
+  - Пример: `550e8400-e29b-41d4-a716-446655440000`
+
+**Возвращает:**
+- Полную информацию об аккаунте, включая игровые данные
+- Информацию о продавце (без личных данных)  
+- Скриншоты и изображения
+- Теги и категории
+- Для Fortnite: список косметических предметов, статистика
+- Для Epic Games: список игр в коллекции
 
 ### Создание листинга аккаунта
 
@@ -344,26 +441,84 @@ Content-Type: application/json
 }
 ```
 
+**Описание:** Покупка аккаунта с автоматическим списанием средств с баланса покупателя и зачислением продавцу (с учетом комиссии). Требует авторизации.
+
+**Параметры тела запроса:**
+- `paymentMethod` *(обязательно)*: Способ оплаты
+  - `wallet` - с баланса кошелька (единственный доступный метод)
+  - `card` - банковской картой (пока не реализовано)
+
+- `paymentDetails` *(необязательно)*: Дополнительные данные для оплаты (зарезервировано)
+
+**Логика покупки:**
+1. Проверка доступности аккаунта (статус `Active`)
+2. Проверка что покупатель ≠ продавец  
+3. Проверка достаточности средств на балансе
+4. Списание с баланса покупателя
+5. Зачисление продавцу (с учетом комиссии 5%)
+6. Смена статуса аккаунта на `Sold`
+7. Передача данных доступа к аккаунту
+
 **Ответ (200 OK):**
 ```json
 {
+  "success": true,
   "purchaseId": "550e8400-e29b-41d4-a716-446655440002",
-  "message": "Покупка выполнена успешно",
+  "message": "Purchase completed successfully",
   "accountDetails": {
-    "username": "account_username",
-    "password": "account_password",
-    "email": "account@example.com"
+    "username": "epic_account_12345",
+    "email": "account1@example.com",
+    "password": "SecurePassword123!",
+    "emailPassword": "EmailPass456!"
   },
   "transactionId": "550e8400-e29b-41d4-a716-446655440003"
+}
+```
+
+**Ошибки покупки:**
+```json
+{
+  "success": false,
+  "error": "Insufficient balance. Required: $299.99, Available: $100.00"
+}
+```
+
+```json
+{
+  "success": false,  
+  "error": "Account is not available for purchase"
+}
+```
+
+```json
+{
+  "success": false,
+  "error": "You cannot purchase your own account"
 }
 ```
 
 ### Получение рекомендуемых аккаунтов
 
 ```http
-GET https://localhost:7001/api/accounts/featured
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+GET https://localhost:7001/api/accounts/featured?category=Fortnite&page=1&pageSize=20&minPrice=100&sortBy=Price&sortOrder=asc
 ```
+
+**Описание:** Возвращает список избранных аккаунтов с фильтрацией и пагинацией. Публичный эндпоинт, не требует авторизации.
+
+**Параметры запроса:**
+- `category` *(необязательно)*: Фильтр по категории (`Fortnite`, `EpicGames`)
+- `page` *(необязательно)*: Номер страницы (по умолчанию 1)  
+- `pageSize` *(необязательно)*: Количество элементов (по умолчанию 20, максимум 100)
+- `minPrice` *(необязательно)*: Минимальная цена в USD
+- `maxPrice` *(необязательно)*: Максимальная цена в USD
+- `sortBy` *(необязательно)*: Поле сортировки (`CreatedAt`, `Price`, `Title`)
+- `sortOrder` *(необязательно)*: Порядок сортировки (`asc`, `desc`)
+
+**Особенности:**
+- Показывает только аккаунты с флагом `IsFeatured = true`
+- Аккаунты отобраны за **высокое качество** и **особую ценность**
+- Подходят для **демонстрации возможностей** платформы  
+- Идеально для **главной страницы** и **рекламных материалов**
 
 ## 💰 Управление кошельком
 

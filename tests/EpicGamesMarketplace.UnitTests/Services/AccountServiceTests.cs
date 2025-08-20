@@ -15,6 +15,8 @@ public class AccountServiceTests
     private readonly Mock<IAccountListingRepository> _accountListingRepositoryMock;
     private readonly Mock<IUserRepository> _userRepositoryMock;
     private readonly Mock<ITagRepository> _tagRepositoryMock;
+    private readonly Mock<IPurchaseRepository> _purchaseRepositoryMock;
+    private readonly Mock<ITransactionRepository> _transactionRepositoryMock;
     private readonly Mock<IUnitOfWork> _unitOfWorkMock;
     private readonly Mock<ILogger<AccountService>> _loggerMock;
     private readonly AccountService _accountService;
@@ -24,6 +26,8 @@ public class AccountServiceTests
         _accountListingRepositoryMock = new Mock<IAccountListingRepository>();
         _userRepositoryMock = new Mock<IUserRepository>();
         _tagRepositoryMock = new Mock<ITagRepository>();
+        _purchaseRepositoryMock = new Mock<IPurchaseRepository>();
+        _transactionRepositoryMock = new Mock<ITransactionRepository>();
         _unitOfWorkMock = new Mock<IUnitOfWork>();
         _loggerMock = new Mock<ILogger<AccountService>>();
 
@@ -31,6 +35,8 @@ public class AccountServiceTests
             _accountListingRepositoryMock.Object,
             _userRepositoryMock.Object,
             _tagRepositoryMock.Object,
+            _purchaseRepositoryMock.Object,
+            _transactionRepositoryMock.Object,
             _unitOfWorkMock.Object,
             _loggerMock.Object);
     }

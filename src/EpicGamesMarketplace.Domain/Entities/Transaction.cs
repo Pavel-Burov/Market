@@ -17,6 +17,7 @@ public class Transaction : BaseEntity
     // Related entities
     public Guid? PurchaseId { get; set; }
     public virtual Purchase? Purchase { get; set; }
+    public Guid? RelatedEntityId { get; set; }
     
     // Payment details
     public string? PaymentMethod { get; set; }
