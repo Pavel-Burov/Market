@@ -1,0 +1,63 @@
+{
+  "seller_id": "123e4567-e89b-12d3-a456-426614174000",
+  "title": "Epic Games Account with 23 Fortnite Skins",
+  "description": "Premium account with rare skins including legendary outfits, exclusive items, and multiple Epic Games titles. Perfect for collectors and competitive players.",
+  
+  "account_id": "epic_account_123456",
+  "email": "account@example.com", 
+  "password": "secure_password_123",
+  "email_password": "email_password_456",
+  
+  "price": 1500.0,
+  "category_id": 9,
+  
+  "fortnite_value": 1200.0,
+  "outfit_count": 23,
+  "outfits": [
+    {
+      "id": "cid_029_athena_commando_f_halloween",
+      "name": "Skull Trooper",
+      "rarity": "legendary", 
+      "type": "outfit",
+      "icon_url": "https://fortnite-api.com/images/cosmetics/br/cid_029_athena_commando_f_halloween/icon.png"
+    },
+    {
+      "id": "cid_030_athena_commando_m_halloween",
+      "name": "Ghoul Trooper",
+      "rarity": "epic", 
+      "type": "outfit",
+      "icon_url": "https://fortnite-api.com/images/cosmetics/br/cid_030_athena_commando_m_halloween/icon.png"
+    }
+  ],
+  "backpack_count": 15,
+  "pickaxe_count": 10,
+  "glider_count": 8,
+  "wrap_count": 5,
+  "emote_count": 20,
+  "total_items": 100,
+  "type_counts": {
+    "outfit": 23,
+    "backpack": 15,
+    "pickaxe": 10,
+    "glider": 8,
+    "wrap": 5,
+    "emote": 20
+  },
+  
+  "epic_games_value": 300.0,
+  "total_games": 5,
+  "games": ["Grand Theft Auto V", "Rocket League", "Fall Guys", "Control", "Metro Exodus"],
+  "total_cost_rub": 15000.0,
+  "total_cost_usd": 150.0,
+  "formatted_total_rub": "15,000 RUB",
+  "formatted_total_usd": "$150.00",
+  
+  "screenshots": [
+    "https://example.com/screenshot1.jpg",
+    "https://example.com/screenshot2.jpg",
+    "https://example.com/screenshot3.jpg"
+  ],
+  "tags": ["fortnite", "epic-games", "rare-skins", "skull-trooper"],
+  "is_negotiable": false,
+  "is_featured": false
+}

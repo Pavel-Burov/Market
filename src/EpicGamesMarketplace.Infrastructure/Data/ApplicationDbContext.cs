@@ -34,6 +34,10 @@ public class ApplicationDbContext : DbContext, IApplicationDbContext
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
     public DbSet<ApiKey> ApiKeys => Set<ApiKey>();
     public DbSet<Transaction> Transactions => Set<Transaction>();
+    public DbSet<EpicGame> EpicGames => Set<EpicGame>();
+    public DbSet<AccountProcessingData> AccountProcessingData => Set<AccountProcessingData>();
+    public DbSet<AccountMetadata> AccountMetadata => Set<AccountMetadata>();
+    public DbSet<AccountAnalytics> AccountAnalytics => Set<AccountAnalytics>();
 
     public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {

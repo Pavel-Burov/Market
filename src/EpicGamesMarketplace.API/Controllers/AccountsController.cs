@@ -64,7 +64,7 @@ public class AccountsController : BaseController
             };
 
             var result = await _accountService.GetCatalogWithPaginationAsync(request);
-            return SuccessResponse(result);
+            return Ok(result);
         }
         catch (Exception ex)
         {
@@ -177,7 +177,7 @@ public class AccountsController : BaseController
             };
 
             var result = await _accountService.SearchWithPaginationAsync(request);
-            return SuccessResponse(result);
+            return Ok(result);
         }
         catch (Exception ex)
         {
@@ -228,7 +228,7 @@ public class AccountsController : BaseController
             };
 
             var result = await _accountService.GetFeaturedWithPaginationAsync(request);
-            return SuccessResponse(result);
+            return Ok(result);
         }
         catch (Exception ex)
         {
@@ -277,6 +277,52 @@ public class AccountsController : BaseController
             {
                 Success = false,
                 Error = "An error occurred while creating the account listing",
+                Status = "error"
+            });
+        }
+    }
+
+    /// <summary>
+    /// Create account listing with full marketplace data (API key authentication required)
+    /// </summary>
+    /// <param name="request">Complete marketplace data including analytics, metadata, and processing info</param>
+    /// <returns>Account creation response with processing details</returns>
+    [HttpPost("full-data")]
+    [ServiceFilter(typeof(ApiKeyAuthenticationFilter))]
+    public async Task<IActionResult> CreateAccountWithFullData([FromBody] MarketplaceFullDataRequest request)
+    {
+        try
+        {
+            if (!ModelState.IsValid)
+            {
+                var errors = ModelState.Values
+                    .SelectMany(v => v.Errors)
+                    .Select(e => e.ErrorMessage)
+                    .ToList();
+
+                return BadRequest(new MarketplaceFullDataResponse
+                {
+                    Success = false,
+                    Error = string.Join("; ", errors),
+                    Status = "validation_error"
+                });
+            }
+
+            var result = await _accountService.CreateListingWithFullDataAsync(request);
+            
+            if (!result.Success)
+            {
+                return BadRequest(result);
+            }
+
+            return Ok(result);
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(new MarketplaceFullDataResponse
+            {
+                Success = false,
+                Error = "An error occurred while creating the account listing with full data",
                 Status = "error"
             });
         }
@@ -387,7 +433,7 @@ public class AccountsController : BaseController
                 return ErrorResponse("Failed to update account status");
             }
 
-            return SuccessResponse(message: "Account status updated successfully");
+            return SuccessResponse<object>(message: "Account status updated successfully");
         }
         catch (Exception ex)
         {

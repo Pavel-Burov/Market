@@ -46,9 +46,34 @@ public class CachedAccountService : IAccountService
             // Invalidate relevant caches when new listing is created
             await InvalidateCatalogCacheAsync();
             await InvalidateFeaturedCacheAsync();
-            await InvalidateSellerCacheAsync(request.SellerId);
+            if (Guid.TryParse(request.SellerId, out var sellerId))
+            {
+                await InvalidateSellerCacheAsync(sellerId);
+            }
             
             _logger.LogInformation("Cache invalidated after creating new listing {ListingId}", result.ListingId);
+        }
+        
+        return result;
+    }
+
+    public async Task<MarketplaceFullDataResponse> CreateListingWithFullDataAsync(MarketplaceFullDataRequest request)
+    {
+        // Create the listing with full data - this should not be cached
+        var result = await _accountService.CreateListingWithFullDataAsync(request);
+        
+        if (result.Success)
+        {
+            // Invalidate relevant caches when new listing is created
+            await InvalidateCatalogCacheAsync();
+            await InvalidateFeaturedCacheAsync();
+            
+            if (Guid.TryParse(request.SellerId, out var sellerId))
+            {
+                await InvalidateSellerCacheAsync(sellerId);
+            }
+            
+            _logger.LogInformation("Cache invalidated after creating new listing with full data {ListingId}", result.ListingId);
         }
         
         return result;

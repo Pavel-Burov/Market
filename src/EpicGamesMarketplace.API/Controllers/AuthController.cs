@@ -19,87 +19,76 @@ public class AuthController : BaseController
     /// Register a new user account
     /// </summary>
     /// <param name="request">Registration details</param>
-    /// <returns>Authentication result with tokens</returns>
+    /// <returns>Authentication result with tokens and user data</returns>
     [HttpPost("register")]
     public async Task<IActionResult> Register([FromBody] RegisterRequest request)
     {
         if (!ModelState.IsValid)
         {
-            return BadRequest(ModelState);
+            return BadRequest(CreateValidationErrorResponse(ModelState));
         }
 
         var result = await _authService.RegisterAsync(request);
         
         if (!result.Success)
         {
-            return BadRequest(new { success = false, error = result.Error });
+            return BadRequest(result);
         }
 
-        return Ok(new
-        {
-            success = true,
-            accessToken = result.AccessToken,
-            refreshToken = result.RefreshToken,
-            userId = result.UserId
-        });
+        return Ok(result);
     }
 
     /// <summary>
     /// Login with email and password
     /// </summary>
     /// <param name="request">Login credentials</param>
-    /// <returns>Authentication result with tokens</returns>
+    /// <returns>Authentication result with tokens and user data</returns>
     [HttpPost("login")]
     public async Task<IActionResult> Login([FromBody] LoginRequest request)
     {
         if (!ModelState.IsValid)
         {
-            return BadRequest(ModelState);
+            return BadRequest(CreateValidationErrorResponse(ModelState));
         }
 
         var result = await _authService.LoginAsync(request);
         
         if (!result.Success)
         {
-            return BadRequest(new { success = false, error = result.Error });
+            return BadRequest(result);
         }
 
-        return Ok(new
-        {
-            success = true,
-            accessToken = result.AccessToken,
-            refreshToken = result.RefreshToken,
-            userId = result.UserId
-        });
+        return Ok(result);
     }
 
     /// <summary>
     /// Refresh access token using refresh token
     /// </summary>
     /// <param name="request">Refresh token request</param>
-    /// <returns>New authentication tokens</returns>
+    /// <returns>New authentication tokens with updated user data</returns>
     [HttpPost("refresh")]
     public async Task<IActionResult> RefreshToken([FromBody] RefreshTokenRequest request)
     {
         if (string.IsNullOrEmpty(request.RefreshToken))
         {
-            return BadRequest(new { success = false, error = "Refresh token is required" });
+            return BadRequest(new ApiErrorResponse 
+            { 
+                Error = new ApiError 
+                { 
+                    Code = "INVALID_REQUEST", 
+                    Message = "Refresh token is required" 
+                } 
+            });
         }
 
         var result = await _authService.RefreshTokenAsync(request.RefreshToken);
         
         if (!result.Success)
         {
-            return BadRequest(new { success = false, error = result.Error });
+            return BadRequest(result);
         }
 
-        return Ok(new
-        {
-            success = true,
-            accessToken = result.AccessToken,
-            refreshToken = result.RefreshToken,
-            userId = result.UserId
-        });
+        return Ok(result);
     }
 
     /// <summary>
@@ -115,7 +104,11 @@ public class AuthController : BaseController
             await _authService.RevokeTokenAsync(request.RefreshToken);
         }
 
-        return Ok(new { success = true, message = "Logged out successfully" });
+        return Ok(new ApiResponse<object> 
+        { 
+            Success = true, 
+            Message = "Logged out successfully" 
+        });
     }
 
     /// <summary>
@@ -128,17 +121,21 @@ public class AuthController : BaseController
     {
         if (!ModelState.IsValid)
         {
-            return BadRequest(ModelState);
+            return BadRequest(CreateValidationErrorResponse(ModelState));
         }
 
         var result = await _authService.ForgotPasswordAsync(request);
         
         if (!result.Success)
         {
-            return BadRequest(new { success = false, error = result.Error });
+            return BadRequest(result);
         }
 
-        return Ok(new { success = true, message = "Password reset email sent if account exists" });
+        return Ok(new ApiResponse<object> 
+        { 
+            Success = true, 
+            Message = "Password reset email sent if account exists" 
+        });
     }
 
     /// <summary>
@@ -151,17 +148,21 @@ public class AuthController : BaseController
     {
         if (!ModelState.IsValid)
         {
-            return BadRequest(ModelState);
+            return BadRequest(CreateValidationErrorResponse(ModelState));
         }
 
         var result = await _authService.ResetPasswordAsync(request);
         
         if (!result.Success)
         {
-            return BadRequest(new { success = false, error = result.Error });
+            return BadRequest(result);
         }
 
-        return Ok(new { success = true, message = "Password reset successfully" });
+        return Ok(new ApiResponse<object> 
+        { 
+            Success = true, 
+            Message = "Password reset successfully" 
+        });
     }
 
     /// <summary>
@@ -174,17 +175,21 @@ public class AuthController : BaseController
     {
         if (!ModelState.IsValid)
         {
-            return BadRequest(ModelState);
+            return BadRequest(CreateValidationErrorResponse(ModelState));
         }
 
         var result = await _authService.VerifyEmailAsync(request);
         
         if (!result.Success)
         {
-            return BadRequest(new { success = false, error = result.Error });
+            return BadRequest(result);
         }
 
-        return Ok(new { success = true, message = "Email verified successfully" });
+        return Ok(new ApiResponse<object> 
+        { 
+            Success = true, 
+            Message = "Email verified successfully" 
+        });
     }
 
     /// <summary>
@@ -197,16 +202,45 @@ public class AuthController : BaseController
     {
         if (!ModelState.IsValid)
         {
-            return BadRequest(ModelState);
+            return BadRequest(CreateValidationErrorResponse(ModelState));
         }
 
         var result = await _authService.ResendEmailVerificationAsync(request.Email);
         
         if (!result.Success)
         {
-            return BadRequest(new { success = false, error = result.Error });
+            return BadRequest(result);
         }
 
-        return Ok(new { success = true, message = "Verification email sent if account exists" });
+        return Ok(new ApiResponse<object> 
+        { 
+            Success = true, 
+            Message = "Verification email sent if account exists" 
+        });
+    }
+
+    /// <summary>
+    /// Helper method to create validation error responses
+    /// </summary>
+    private ApiErrorResponse CreateValidationErrorResponse(Microsoft.AspNetCore.Mvc.ModelBinding.ModelStateDictionary modelState)
+    {
+        var errors = modelState
+            .Where(x => x.Value.Errors.Count > 0)
+            .Select(x => new ApiErrorDetail
+            {
+                Field = x.Key,
+                Message = string.Join("; ", x.Value.Errors.Select(e => e.ErrorMessage))
+            }).ToList();
+
+        return new ApiErrorResponse
+        {
+            Error = new ApiError
+            {
+                Code = "VALIDATION_ERROR",
+                Message = "The request contains validation errors",
+                Details = errors,
+                TraceId = HttpContext.TraceIdentifier
+            }
+        };
     }
 }

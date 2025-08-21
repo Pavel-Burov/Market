@@ -1,0 +1,160 @@
+{
+  "success": true,
+  "data": {
+    "items": [
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440000",
+        "title": "Epic Fortnite Account - Skull Trooper & Black Knight",
+        "description": "Premium Fortnite account featuring the legendary Skull Trooper and Black Knight outfits. Account includes Battle Pass completion, rare emotes, and impressive win statistics.",
+        "price": {
+          "amount": 299.99,
+          "currency": "USD",
+          "formatted": "$299.99",
+          "exchange_rates": {
+            "RUB": 27000.0,
+            "EUR": 270.5
+          }
+        },
+        "category": "Fortnite",
+        "status": "Active",
+        "is_negotiable": true,
+        "is_featured": true,
+        "created_at": "2024-01-01T10:00:00Z",
+        "updated_at": "2024-01-01T11:00:00Z",
+        "seller": {
+          "id": "550e8400-e29b-41d4-a716-446655440001",
+          "name": "seller@epicmarketplace.com",
+          "rating": 4.8,
+          "total_sales": 47,
+          "member_since": "2023-06-15T00:00:00Z",
+          "is_verified": true
+        },
+        "account_data": {
+          "type": "fortnite",
+          "fortnite": {
+            "value": {
+              "amount": 250.00,
+              "currency": "USD",
+              "formatted": "$250.00"
+            },
+            "total_items": 87,
+            "item_counts": {
+              "outfit": 23,
+              "backpack": 15,
+              "pickaxe": 12,
+              "glider": 8,
+              "wrap": 6,
+              "emote": 23
+            },
+            "items": [
+              {
+                "id": "cid_028_athena_commando_f",
+                "name": "Skull Trooper",
+                "rarity": "legendary",
+                "type": "outfit",
+                "icon_url": "https://fortnite-api.com/images/cosmetics/br/cid_028_athena_commando_f/icon.png",
+                "description": "The ultimate Halloween outfit",
+                "value": {
+                  "amount": 15.00,
+                  "currency": "USD",
+                  "formatted": "$15.00"
+                }
+              }
+            ],
+            "stats": {
+              "level": 120,
+              "wins": 250,
+              "kills": 1500,
+              "matches_played": 2000,
+              "kd_ratio": 2.1,
+              "win_rate": 15.5
+            },
+            "battle_pass": {
+              "season": 12,
+              "tier": 100,
+              "is_purchased": true,
+              "completed_seasons": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+            },
+            "currencies": {
+              "v_bucks": 2500,
+              "battle_stars": 45,
+              "seasonal_xp": 1250000
+            }
+          }
+        },
+        "media": {
+          "screenshots": [
+            {
+              "url": "https://example.com/screenshots/account_overview.jpg",
+              "title": "Account Overview",
+              "description": "Main account screen showing level and stats",
+              "size": 1024000,
+              "mime_type": "image/jpeg"
+            }
+          ],
+          "videos": [],
+          "thumbnail": "https://example.com/thumbnails/account_thumb.jpg"
+        },
+        "metadata": {
+          "tags": ["Rare Skins", "Battle Pass", "High Level", "Skull Trooper"],
+          "view_count": 156,
+          "favorite_count": 23,
+          "last_updated": "2024-01-01T11:00:00Z",
+          "verification_status": "verified",
+          "quality_score": 9.2
+        }
+      }
+    ],
+    "metadata": {
+      "pagination": {
+        "total_count": 1,
+        "page": 1,
+        "page_size": 20,
+        "total_pages": 1,
+        "has_next_page": false,
+        "has_previous_page": false,
+        "items_from": 1,
+        "items_to": 1
+      },
+      "search_info": {
+        "query": null,
+        "search_type": "catalog",
+        "results_found": true,
+        "suggestions": []
+      },
+      "filters_applied": {
+        "category": "Fortnite"
+      },
+      "sort_info": {
+        "sort_by": "CreatedAt",
+        "sort_order": "desc",
+        "available_sorts": [
+          {
+            "field": "CreatedAt",
+            "label": "Date Added",
+            "directions": ["asc", "desc"]
+          },
+          {
+            "field": "Price",
+            "label": "Price",
+            "directions": ["asc", "desc"]
+          },
+          {
+            "field": "Title",
+            "label": "Title",
+            "directions": ["asc", "desc"]
+          }
+        ]
+      },
+      "performance": {
+        "search_time_ms": 45,
+        "total_time_ms": 52,
+        "cached": false,
+        "index_used": "idx_accounts_category_status"
+      }
+    }
+  },
+  "timestamp": "2024-01-01T12:00:00Z",
+  "version": "v1"
+}
+

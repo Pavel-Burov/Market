@@ -1,0 +1,9 @@
+{
+  "success": true,
+  "message": "Аккаунт успешно добавлен на маркетплейс",
+  "listing_id": "550e8400-e29b-41d4-a716-446655440000",
+  "listing_url": "https://marketplace.example.com/listings/550e8400-e29b-41d4-a716-446655440000",
+  "price": 1500.0,
+  "price_usd": 16.67,
+  "status": "active"
+}

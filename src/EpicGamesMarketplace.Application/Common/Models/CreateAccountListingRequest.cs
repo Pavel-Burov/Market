@@ -5,7 +5,7 @@ namespace EpicGamesMarketplace.Application.Common.Models;
 public class CreateAccountListingRequest
 {
     [JsonPropertyName("seller_id")]
-    public Guid SellerId { get; set; }
+    public string SellerId { get; set; } = string.Empty;
     
     [JsonPropertyName("title")]
     public string Title { get; set; } = string.Empty;
@@ -71,9 +71,6 @@ public class CreateAccountListingRequest
     
     [JsonPropertyName("games")]
     public List<string> Games { get; set; } = new List<string>();
-    
-    [JsonPropertyName("epic_games_titles")]
-    public List<string> EpicGamesTitles { get; set; } = new List<string>();
     
     [JsonPropertyName("total_cost_rub")]
     public decimal TotalCostRub { get; set; }

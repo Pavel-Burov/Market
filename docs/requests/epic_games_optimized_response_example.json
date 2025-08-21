@@ -1,0 +1,114 @@
+{
+  "success": true,
+  "data": {
+    "id": "550e8400-e29b-41d4-a716-446655440002",
+    "title": "Epic Games Bundle - AAA Titles Collection",
+    "description": "Premium Epic Games account featuring AAA titles: Grand Theft Auto V, Assassin's Creed Valhalla, Borderlands 3, Tony Hawk's Pro Skater, and more exclusive content. Perfect for gaming enthusiasts who want instant access to premium games.",
+    "price": {
+      "amount": 249.99,
+      "currency": "USD",
+      "formatted": "$249.99",
+      "exchange_rates": {
+        "RUB": 22500.0,
+        "EUR": 225.5
+      }
+    },
+    "category": "EpicGames",
+    "status": "Active",
+    "is_negotiable": true,
+    "is_featured": true,
+    "created_at": "2024-01-01T10:00:00Z",
+    "updated_at": "2024-01-01T11:00:00Z",
+    "seller": {
+      "id": "550e8400-e29b-41d4-a716-446655440001",
+      "name": "premium.seller@epicmarketplace.com",
+      "rating": 4.9,
+      "total_sales": 123,
+      "member_since": "2022-03-15T00:00:00Z",
+      "is_verified": true
+    },
+    "account_data": {
+      "type": "epic_games",
+      "epic_games": {
+        "account_id": "epic_games_aaa_002",
+        "email": "account2@example.com",
+        "total_games": 12,
+        "games": [
+          {
+            "id": "gta5_premium",
+            "title": "Grand Theft Auto V: Premium Edition",
+            "developer": "Rockstar Games",
+            "genre": "Action/Adventure",
+            "value": {
+              "amount": 29.99,
+              "currency": "USD"
+            },
+            "acquisition_date": "2021-05-15T00:00:00Z"
+          },
+          {
+            "id": "borderlands3",
+            "title": "Borderlands 3",
+            "developer": "Gearbox Software",
+            "genre": "Action/RPG",
+            "value": {
+              "amount": 59.99,
+              "currency": "USD"
+            },
+            "acquisition_date": "2021-09-16T00:00:00Z"
+          },
+          {
+            "id": "ac_valhalla",
+            "title": "Assassin's Creed Valhalla Gold Edition",
+            "developer": "Ubisoft",
+            "genre": "Action/Adventure",
+            "value": {
+              "amount": 99.99,
+              "currency": "USD"
+            },
+            "acquisition_date": "2022-12-15T00:00:00Z"
+          }
+        ],
+        "value": {
+          "amount": 240.00,
+          "currency": "USD",
+          "formatted": "$240.00"
+        },
+        "stats": {
+          "total_achievements": 156,
+          "total_playtime_hours": 847.5,
+          "account_level": 45,
+          "friends_count": 23
+        }
+      }
+    },
+    "media": {
+      "screenshots": [
+        {
+          "url": "https://example.com/screenshots/epic_games_library.jpg",
+          "title": "Games Library",
+          "description": "Complete Epic Games library overview",
+          "size": 2048000,
+          "mime_type": "image/jpeg"
+        },
+        {
+          "url": "https://example.com/screenshots/gta5_progress.jpg",
+          "title": "GTA V Progress",
+          "description": "Character progress and achievements in GTA V"
+        }
+      ],
+      "videos": [],
+      "thumbnail": "https://example.com/thumbnails/epic_account_thumb.jpg"
+    },
+    "metadata": {
+      "tags": ["AAA Games", "Full Collection", "Premium Account", "High Value"],
+      "view_count": 89,
+      "favorite_count": 12,
+      "last_updated": "2024-01-01T11:00:00Z",
+      "verification_status": "verified",
+      "quality_score": 8.7
+    }
+  },
+  "timestamp": "2024-01-01T12:00:00Z",
+  "version": "v1"
+}
+

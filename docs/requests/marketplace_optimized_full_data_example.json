@@ -1,0 +1,129 @@
+{
+  "seller_id": "550e8400-e29b-41d4-a716-446655440000",
+  "title": "Epic Fortnite Account - Skull Trooper & Black Knight",
+  "description": "Premium Fortnite account featuring the legendary Skull Trooper and Black Knight outfits. Account has over 2500 V-Bucks and impressive battle royale statistics. Perfect for collectors and competitive players.",
+  "account_id": "epic_account_12345",
+  "email": "account@example.com",
+  "password": "SecureAccountPassword123!",
+  "email_password": "EmailPassword456!",
+  "price": {
+    "amount": 1500.0,
+    "currency": "USD",
+    "exchange_rates": {
+      "RUB": 135000.0,
+      "EUR": 1350.5
+    }
+  },
+  "category": "Fortnite",
+  "account_data": {
+    "type": "fortnite",
+    "fortnite": {
+      "value": {
+        "amount": 1200.0,
+        "currency": "USD"
+      },
+      "total_items": 100,
+      "item_counts": {
+        "outfit": 23,
+        "backpack": 15,
+        "pickaxe": 10,
+        "glider": 8,
+        "wrap": 5,
+        "emote": 20,
+        "loading_screen": 12,
+        "contrail": 7
+      },
+      "items": [
+        {
+          "id": "cid_028_athena_commando_f",
+          "name": "Skull Trooper",
+          "rarity": "legendary",
+          "type": "outfit",
+          "icon_url": "https://fortnite-api.com/images/cosmetics/br/cid_028_athena_commando_f/icon.png",
+          "description": "The ultimate Halloween outfit",
+          "value": {
+            "amount": 15.00,
+            "currency": "USD"
+          }
+        },
+        {
+          "id": "cid_017_athena_commando_m",
+          "name": "Black Knight",
+          "rarity": "legendary",
+          "type": "outfit",
+          "icon_url": "https://fortnite-api.com/images/cosmetics/br/cid_017_athena_commando_m/icon.png",
+          "description": "Season 2 Battle Pass exclusive",
+          "value": {
+            "amount": 20.00,
+            "currency": "USD"
+          }
+        }
+      ],
+      "stats": {
+        "level": 120,
+        "wins": 250,
+        "kills": 1500,
+        "matches_played": 2000,
+        "kd_ratio": 2.1,
+        "win_rate": 15.5,
+        "season_stats": {
+          "12": {
+            "season": 12,
+            "level": 120,
+            "wins": 45,
+            "kills": 280,
+            "matches": 300
+          }
+        }
+      },
+      "battle_pass": {
+        "season": 12,
+        "tier": 100,
+        "is_purchased": true,
+        "completed_seasons": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      },
+      "currencies": {
+        "v_bucks": 2500,
+        "battle_stars": 45,
+        "seasonal_xp": 1250000
+      }
+    }
+  },
+  "media": {
+    "screenshots": [
+      {
+        "url": "https://example.com/screenshots/account_overview.jpg",
+        "title": "Account Overview",
+        "description": "Main account screen showing level and rare skins"
+      },
+      {
+        "url": "https://example.com/screenshots/rare_skins.jpg", 
+        "title": "Rare Skins Collection",
+        "description": "Showcase of legendary and rare outfit collection"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://example.com/videos/gameplay_highlights.mp4",
+        "title": "Gameplay Highlights",
+        "description": "Best moments and victory royales"
+      }
+    ],
+    "thumbnail": "https://example.com/thumbnails/account_thumb.jpg"
+  },
+  "metadata": {
+    "tags": [
+      "Rare Skins",
+      "High Level", 
+      "Battle Pass",
+      "Skull Trooper",
+      "Black Knight",
+      "OG Account"
+    ],
+    "verification_status": "pending",
+    "quality_score": 9.2
+  },
+  "is_negotiable": false,
+  "is_featured": false
+}
+

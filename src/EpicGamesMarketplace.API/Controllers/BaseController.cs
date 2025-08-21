@@ -1,4 +1,6 @@
+using EpicGamesMarketplace.Application.Common.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace EpicGamesMarketplace.API.Controllers;
 
@@ -38,33 +40,122 @@ public abstract class BaseController : ControllerBase
     /// <summary>
     /// Returns a standardized error response
     /// </summary>
-    protected IActionResult ErrorResponse(string error, int statusCode = 400)
+    protected IActionResult ErrorResponse(string error, int statusCode = 400, string? code = null)
     {
-        return StatusCode(statusCode, new { success = false, error });
+        var errorResponse = new ApiErrorResponse
+        {
+            Error = new ApiError
+            {
+                Code = code ?? GetErrorCodeFromStatus(statusCode),
+                Message = error,
+                TraceId = HttpContext.TraceIdentifier
+            }
+        };
+        
+        return StatusCode(statusCode, errorResponse);
     }
 
     /// <summary>
     /// Returns a standardized success response
     /// </summary>
-    protected IActionResult SuccessResponse(object? data = null, string? message = null)
+    protected IActionResult SuccessResponse<T>(T? data = default, string? message = null)
     {
-        var response = new { success = true };
-        
-        if (data != null && message != null)
+        var response = new ApiResponse<T>
         {
-            return Ok(new { success = true, message, data });
-        }
-        
-        if (data != null)
-        {
-            return Ok(new { success = true, data });
-        }
-        
-        if (message != null)
-        {
-            return Ok(new { success = true, message });
-        }
+            Success = true,
+            Data = data,
+            Message = message
+        };
         
         return Ok(response);
+    }
+
+    /// <summary>
+    /// Creates a validation error response from model state
+    /// </summary>
+    protected ApiErrorResponse CreateValidationErrorResponse(ModelStateDictionary modelState)
+    {
+        var errors = modelState
+            .Where(x => x.Value.Errors.Count > 0)
+            .Select(x => new ApiErrorDetail
+            {
+                Field = x.Key,
+                Message = string.Join("; ", x.Value.Errors.Select(e => e.ErrorMessage)),
+                Code = "FIELD_VALIDATION_ERROR"
+            }).ToList();
+
+        return new ApiErrorResponse
+        {
+            Error = new ApiError
+            {
+                Code = "VALIDATION_ERROR",
+                Message = "The request contains validation errors",
+                Details = errors,
+                TraceId = HttpContext.TraceIdentifier
+            }
+        };
+    }
+
+    /// <summary>
+    /// Creates a paginated response
+    /// </summary>
+    protected SearchResultDto<T> CreatePaginatedResponse<T>(
+        IEnumerable<T> items, 
+        int totalCount, 
+        int page, 
+        int pageSize,
+        string? query = null,
+        Dictionary<string, object>? filtersApplied = null,
+        string sortBy = "CreatedAt",
+        string sortOrder = "desc",
+        int searchTimeMs = 0)
+    {
+        var metadata = new SearchMetadataDto
+        {
+            Pagination = new PaginationInfoDto
+            {
+                TotalCount = totalCount,
+                Page = page,
+                PageSize = pageSize
+            },
+            SearchInfo = new SearchInfoDto
+            {
+                Query = query,
+                SearchType = string.IsNullOrEmpty(query) ? "catalog" : "search",
+                ResultsFound = totalCount > 0
+            },
+            FiltersApplied = filtersApplied ?? new Dictionary<string, object>(),
+            SortInfo = new SortInfoDto
+            {
+                SortBy = sortBy,
+                SortOrder = sortOrder
+            },
+            Performance = new SearchPerformanceDto
+            {
+                SearchTimeMs = searchTimeMs,
+                TotalTimeMs = searchTimeMs
+            }
+        };
+
+        return new SearchResultDto<T>(items, metadata);
+    }
+
+    /// <summary>
+    /// Gets appropriate error code from HTTP status
+    /// </summary>
+    private string GetErrorCodeFromStatus(int statusCode)
+    {
+        return statusCode switch
+        {
+            400 => "BAD_REQUEST",
+            401 => "UNAUTHORIZED",
+            403 => "FORBIDDEN",
+            404 => "NOT_FOUND",
+            409 => "CONFLICT",
+            422 => "VALIDATION_ERROR",
+            429 => "RATE_LIMITED",
+            500 => "INTERNAL_ERROR",
+            _ => "ERROR"
+        };
     }
 }

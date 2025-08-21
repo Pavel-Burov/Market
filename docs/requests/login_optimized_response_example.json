@@ -1,0 +1,47 @@
+{
+  "success": true,
+  "data": {
+    "user": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "email": "user@example.com",
+      "role": "buyer",
+      "is_verified": true,
+      "profile": {
+        "first_name": "John",
+        "last_name": "Doe",
+        "avatar_url": "https://example.com/avatars/john.jpg"
+      },
+      "preferences": {
+        "language": "en",
+        "currency": "USD",
+        "theme": "light",
+        "notifications": {
+          "email_notifications": true,
+          "push_notifications": true,
+          "marketing_emails": false,
+          "price_alerts": true
+        }
+      }
+    },
+    "permissions": [
+      "accounts:view",
+      "accounts:purchase",
+      "wallet:view",
+      "profile:edit"
+    ],
+    "session_info": {
+      "login_time": "2024-01-01T12:00:00Z",
+      "last_activity": "2024-01-01T12:00:00Z",
+      "device_info": "Chrome/120.0 on Windows 10",
+      "ip_address": "192.168.1.1",
+      "location": "San Francisco, CA"
+    }
+  },
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "refresh_token": "550e8400-e29b-41d4-a716-446655440000",
+  "expires_at": "2024-01-01T13:00:00Z",
+  "message": "Login successful",
+  "timestamp": "2024-01-01T12:00:00Z",
+  "version": "v1"
+}
+

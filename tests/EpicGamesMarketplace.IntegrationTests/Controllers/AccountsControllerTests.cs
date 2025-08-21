@@ -45,7 +45,7 @@ public class AccountsControllerTests
         // Arrange
         var request = new CreateAccountListingRequest
         {
-            SellerId = Guid.NewGuid(),
+            SellerId = Guid.NewGuid().ToString(),
             Title = "Test Fortnite Account",
             Description = "Test account with rare skins",
             AccountId = "test-account-123",
@@ -74,7 +74,7 @@ public class AccountsControllerTests
             EpicGamesValue = 100.00m,
             TotalGames = 5,
             Games = new List<string> { "Fortnite", "Rocket League", "Fall Guys" },
-            EpicGamesTitles = new List<string> { "Fortnite", "Rocket League", "Fall Guys" },
+
             TotalCostRub = 15000.00m,
             TotalCostUsd = 150.00m,
             FormattedTotalRub = "15,000 ₽",
@@ -142,7 +142,7 @@ public class AccountsControllerTests
         // Arrange
         var request = new CreateAccountListingRequest
         {
-            SellerId = Guid.NewGuid(),
+            SellerId = Guid.NewGuid().ToString(),
             Title = "Test Account",
             Description = "Test Description",
             AccountId = "test-account",
@@ -173,7 +173,7 @@ public class AccountsControllerTests
         // Arrange
         var request = new CreateAccountListingRequest
         {
-            SellerId = Guid.NewGuid(),
+            SellerId = Guid.NewGuid().ToString(),
             Title = "Test Account",
             Description = "Test Description",
             AccountId = "test-account",
@@ -205,7 +205,7 @@ public class AccountsControllerTests
         // Arrange
         var request = new CreateAccountListingRequest
         {
-            SellerId = Guid.Empty, // Invalid seller ID
+            SellerId = Guid.Empty.ToString(), // Invalid seller ID
             Title = "", // Empty title
             Description = "Test Description",
             AccountId = "test-account",

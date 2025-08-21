@@ -55,7 +55,7 @@ public class AccountServiceTests
 
         var request = new CreateAccountListingRequest
         {
-            SellerId = sellerId,
+            SellerId = sellerId.ToString(),
             Title = "Test Account",
             Description = "Test Description",
             Email = "account@test.com",

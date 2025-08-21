@@ -53,7 +53,7 @@ public class AuthorizationTests
 
         var request = new CreateAccountListingRequest
         {
-            SellerId = Guid.NewGuid(),
+            SellerId = Guid.NewGuid().ToString(),
             Title = "Test Account",
             Description = "Test Description",
             AccountId = "test-account",
@@ -86,7 +86,7 @@ public class AuthorizationTests
 
         var request = new CreateAccountListingRequest
         {
-            SellerId = Guid.NewGuid(),
+            SellerId = Guid.NewGuid().ToString(),
             Title = "Test Account",
             Description = "Test Description",
             AccountId = "test-account",
@@ -120,7 +120,7 @@ public class AuthorizationTests
 
         var request = new CreateAccountListingRequest
         {
-            SellerId = Guid.NewGuid(),
+            SellerId = Guid.NewGuid().ToString(),
             Title = "Test Account",
             Description = "Test Description",
             AccountId = "test-account",

@@ -1,0 +1,25 @@
+{
+  "success": true,
+  "data": {
+    "id": "550e8400-e29b-41d4-a716-446655440001",
+    "title": "Epic Fortnite Account - Skull Trooper & Black Knight",
+    "price": {
+      "amount": 299.99,
+      "currency": "USD",
+      "formatted": "$299.99",
+      "exchange_rates": {
+        "RUB": 27000.0,
+        "EUR": 270.5
+      }
+    },
+    "category": "Fortnite",
+    "status": "pending_review",
+    "listing_url": "https://epicmarketplace.com/accounts/550e8400-e29b-41d4-a716-446655440001",
+    "estimated_approval_time": "24-48 hours",
+    "seller_guidelines_url": "https://epicmarketplace.com/seller-guidelines"
+  },
+  "message": "Account listing created successfully",
+  "timestamp": "2024-01-01T12:00:00Z",
+  "version": "v1"
+}
+

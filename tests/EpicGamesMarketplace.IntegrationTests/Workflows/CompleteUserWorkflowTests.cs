@@ -216,7 +216,7 @@ public class CompleteUserWorkflowTests
             // Step 3: Create Account Listing via API (Requirement 5.1, 5.2)
             var createListingRequest = new CreateAccountListingRequest
             {
-                SellerId = loginResult.UserId.Value,
+                SellerId = loginResult.UserId.Value.ToString(),
                 Title = "Premium Fortnite Account - Seller Workflow Test",
                 Description = "High-value account with rare skins and items",
                 AccountId = $"seller-test-{Guid.NewGuid()}",
@@ -245,7 +245,7 @@ public class CompleteUserWorkflowTests
                 EpicGamesValue = 150.00m,
                 TotalGames = 8,
                 Games = new List<string> { "Fortnite", "Rocket League", "Fall Guys", "Gears 5" },
-                EpicGamesTitles = new List<string> { "Fortnite", "Rocket League", "Fall Guys", "Gears 5" },
+
                 TotalCostRub = 25000.00m,
                 TotalCostUsd = 250.00m,
                 FormattedTotalRub = "25,000 ₽",

@@ -40,7 +40,16 @@ public class AccountService : IAccountService
         try
         {
             // Validate seller exists and has seller role
-            var seller = await _userRepository.GetByIdAsync(request.SellerId);
+            if (!Guid.TryParse(request.SellerId, out var sellerId))
+            {
+                return new CreateAccountListingResponse
+                {
+                    Success = false,
+                    Error = "Invalid seller ID format"
+                };
+            }
+
+            var seller = await _userRepository.GetByIdAsync(sellerId);
             if (seller == null)
             {
                 return new CreateAccountListingResponse
@@ -82,7 +91,7 @@ public class AccountService : IAccountService
                 Status = AccountStatus.Pending,
                 IsNegotiable = request.IsNegotiable,
                 IsFeatured = request.IsFeatured,
-                SellerId = request.SellerId,
+                SellerId = sellerId,
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow
             };
@@ -98,7 +107,7 @@ public class AccountService : IAccountService
                 TotalValue = request.EpicGamesValue,
                 TotalGames = request.TotalGames,
                 Games = request.Games,
-                EpicGamesTitles = request.EpicGamesTitles,
+                EpicGamesTitles = request.Games, // Используем games для backward compatibility
                 TotalCostRub = request.TotalCostRub,
                 TotalCostUsd = request.TotalCostUsd,
                 FormattedTotalRub = request.FormattedTotalRub,
@@ -197,13 +206,19 @@ public class AccountService : IAccountService
 
             _logger.LogInformation("Account listing created successfully: {ListingId}", accountListing.Id);
 
+            // Convert RUB to USD (approximate rate: 1 USD = 90 RUB)
+            const decimal usdRate = 90m;
+            var priceUsd = Math.Round(request.Price / usdRate, 2);
+
             return new CreateAccountListingResponse
             {
                 Success = true,
-                Message = "Account listing created successfully",
-                ListingId = accountListing.Id,
-                ListingUrl = $"/accounts/{accountListing.Id}",
-                Status = accountListing.Status.ToString()
+                Message = "Аккаунт успешно добавлен на маркетплейс",
+                ListingId = accountListing.Id.ToString(),
+                ListingUrl = $"https://marketplace.example.com/listings/{accountListing.Id}",
+                Price = request.Price,
+                PriceUsd = priceUsd,
+                Status = "active"
             };
         }
         catch (Exception ex)
@@ -213,6 +228,292 @@ public class AccountService : IAccountService
             {
                 Success = false,
                 Error = "An error occurred while creating the account listing"
+            };
+        }
+    }
+
+    public async Task<MarketplaceFullDataResponse> CreateListingWithFullDataAsync(MarketplaceFullDataRequest request)
+    {
+        try
+        {
+            // Validate seller exists
+            if (!Guid.TryParse(request.SellerId, out var sellerId))
+            {
+                return new MarketplaceFullDataResponse
+                {
+                    Success = false,
+                    Error = "Invalid seller ID format"
+                };
+            }
+
+            var seller = await _userRepository.GetByIdAsync(sellerId);
+            if (seller == null)
+            {
+                return new MarketplaceFullDataResponse
+                {
+                    Success = false,
+                    Error = "Seller not found"
+                };
+            }
+
+            if (seller.Role != UserRole.Seller && seller.Role != UserRole.Admin)
+            {
+                return new MarketplaceFullDataResponse
+                {
+                    Success = false,
+                    Error = "User does not have seller permissions"
+                };
+            }
+
+            // Validate category
+            if (!Enum.IsDefined(typeof(AccountCategory), request.ListingDetails.CategoryId))
+            {
+                return new MarketplaceFullDataResponse
+                {
+                    Success = false,
+                    Error = "Invalid category"
+                };
+            }
+
+            // Create account listing
+            var accountListing = new AccountListing
+            {
+                Id = Guid.NewGuid(),
+                Title = request.ListingDetails.Title,
+                Description = request.ListingDetails.Description,
+                Price = request.ListingDetails.Price,
+                Category = (AccountCategory)request.ListingDetails.CategoryId,
+                Status = AccountStatus.Pending,
+                IsNegotiable = request.ListingDetails.IsNegotiable,
+                IsFeatured = request.ListingDetails.IsFeatured,
+                SellerId = sellerId,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow
+            };
+
+            // Create Epic account data
+            var epicData = new EpicAccountData
+            {
+                Id = Guid.NewGuid(),
+                AccountId = request.AccountCredentials.AccountId,
+                Email = request.AccountCredentials.Email,
+                Password = request.AccountCredentials.Password,
+                EmailPassword = request.AccountCredentials.EmailPassword,
+                OldEmail = request.AccountCredentials.OldEmail,
+                Token = request.AccountCredentials.Token,
+                Cookies = request.AccountCredentials.Cookies,
+                TotalValue = request.EpicGamesData.TotalValue,
+                TotalGames = request.EpicGamesData.TotalGames,
+                Games = request.EpicGamesData.Games?.Select(g => g.Name).ToList() ?? new List<string>(),
+                EpicGamesTitles = request.EpicGamesData.Games?.Select(g => g.Name).ToList() ?? new List<string>(),
+                TotalCostRub = request.EpicGamesData.TotalCostRub,
+                TotalCostUsd = request.EpicGamesData.TotalCostUsd,
+                FormattedTotalRub = request.EpicGamesData.FormattedTotalRub,
+                FormattedTotalUsd = request.EpicGamesData.FormattedTotalUsd,
+                AccountListingId = accountListing.Id,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow
+            };
+
+            // Add detailed Epic Games
+            foreach (var game in request.EpicGamesData.Games ?? new List<GameInfoDto>())
+            {
+                var epicGame = new EpicGame
+                {
+                    Id = Guid.NewGuid(),
+                    Name = game.Name,
+                    EstimatedValue = game.EstimatedValue,
+                    OriginalPriceRub = game.OriginalPriceRub,
+                    OriginalPriceUsd = game.OriginalPriceUsd,
+                    EpicAccountDataId = epicData.Id,
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                };
+                epicData.EpicGames.Add(epicGame);
+            }
+
+            accountListing.EpicData = epicData;
+
+            // Create Fortnite data if provided
+            if (request.FortniteData != null && (request.FortniteData.TotalItems > 0 || request.FortniteData.TotalValue > 0))
+            {
+                var fortniteData = new FortniteAccountData
+                {
+                    Id = Guid.NewGuid(),
+                    FortniteValue = request.FortniteData.TotalValue,
+                    TotalItems = request.FortniteData.TotalItems,
+                    OutfitCount = request.FortniteData.OutfitCount,
+                    BackpackCount = request.FortniteData.BackpackCount,
+                    PickaxeCount = request.FortniteData.PickaxeCount,
+                    GliderCount = request.FortniteData.GliderCount,
+                    WrapCount = request.FortniteData.WrapCount,
+                    EmoteCount = request.FortniteData.EmoteCount,
+                    TypeCounts = request.FortniteData.TypeCounts,
+                    AccountListingId = accountListing.Id,
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                };
+
+                // Add Fortnite items
+                foreach (var itemDto in request.FortniteData.Outfits ?? new List<FortniteItemDto>())
+                {
+                    var fortniteItem = new FortniteItem
+                    {
+                        Id = Guid.NewGuid(),
+                        ItemId = itemDto.Id,
+                        Name = itemDto.Name,
+                        Rarity = itemDto.Rarity,
+                        Type = itemDto.Type,
+                        IconUrl = itemDto.IconUrl,
+                        Description = itemDto.Description,
+                        Value = itemDto.Value,
+                        FortniteAccountDataId = fortniteData.Id,
+                        CreatedAt = DateTime.UtcNow,
+                        UpdatedAt = DateTime.UtcNow
+                    };
+                    fortniteData.Items.Add(fortniteItem);
+                }
+
+                accountListing.FortniteData = fortniteData;
+            }
+
+            // Create processing data if provided
+            if (request.DatabaseData != null)
+            {
+                var processingData = new AccountProcessingData
+                {
+                    Id = Guid.NewGuid(),
+                    PromoCode = request.DatabaseData.PromoCode,
+                    AccountDomain = request.DatabaseData.AccountDomain,
+                    MarketStatus = request.DatabaseData.MarketStatus,
+                    ItemId = request.DatabaseData.ItemId,
+                    MarketItemId = request.DatabaseData.MarketItemId,
+                    MarketUrl = request.DatabaseData.MarketUrl,
+                    MarketError = request.DatabaseData.MarketError,
+                    ProcessingStarted = request.DatabaseData.ProcessingStarted,
+                    ProcessedAt = request.DatabaseData.ProcessedAt,
+                    Verified = request.DatabaseData.Verified,
+                    VerifiedAt = request.DatabaseData.VerifiedAt,
+                    AccountValue = request.DatabaseData.AccountValue,
+                    TotalValue = request.DatabaseData.TotalValue,
+                    Categories = request.DatabaseData.Categories,
+                    CategoryValues = request.DatabaseData.CategoryValues,
+                    SoldAt = request.DatabaseData.SoldAt,
+                    HoldUntil = request.DatabaseData.HoldUntil,
+                    AccountListingId = accountListing.Id,
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                };
+                accountListing.ProcessingData = processingData;
+            }
+
+            // Create metadata
+            var metadata = new AccountMetadata
+            {
+                Id = Guid.NewGuid(),
+                ProcessingTime = request.Metadata.ProcessingTime,
+                CheckerVersion = request.Metadata.CheckerVersion,
+                ApiVersion = request.Metadata.ApiVersion,
+                Timestamp = request.Metadata.Timestamp,
+                SuccessRate = request.Metadata.SuccessRate,
+                DataCompleteness = request.Metadata.DataCompleteness,
+                AccountListingId = accountListing.Id,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow
+            };
+            accountListing.Metadata = metadata;
+
+            // Create analytics
+            var analytics = new AccountAnalytics
+            {
+                Id = Guid.NewGuid(),
+                EstimatedDemand = request.Analytics.EstimatedDemand,
+                PriceCompetitiveness = request.Analytics.PriceCompetitiveness,
+                RecommendedCategory = request.Analytics.RecommendedCategory,
+                SimilarListingsCount = request.Analytics.SimilarListingsCount,
+                AverageMarketPrice = request.Analytics.AverageMarketPrice,
+                PriceRangeMin = request.Analytics.PriceRange.Min,
+                PriceRangeMax = request.Analytics.PriceRange.Max,
+                AccountListingId = accountListing.Id,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow
+            };
+            accountListing.Analytics = analytics;
+
+            // Add screenshots
+            foreach (var screenshotUrl in request.ListingDetails.Screenshots ?? new List<string>())
+            {
+                var screenshot = new Screenshot
+                {
+                    Id = Guid.NewGuid(),
+                    Url = screenshotUrl,
+                    AccountListingId = accountListing.Id,
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                };
+                accountListing.Screenshots.Add(screenshot);
+            }
+
+            // Add tags (many-to-many relationship)
+            foreach (var tagName in request.ListingDetails.Tags ?? new List<string>())
+            {
+                if (string.IsNullOrWhiteSpace(tagName)) continue;
+                
+                // Find existing tag or create new one
+                var existingTag = await _tagRepository.GetByNameAsync(tagName.Trim());
+                if (existingTag != null)
+                {
+                    accountListing.Tags.Add(existingTag);
+                }
+                else
+                {
+                    var newTag = new Tag
+                    {
+                        Id = Guid.NewGuid(),
+                        Name = tagName.Trim(),
+                        CreatedAt = DateTime.UtcNow,
+                        UpdatedAt = DateTime.UtcNow
+                    };
+                    accountListing.Tags.Add(newTag);
+                }
+            }
+
+            // Save to database
+            await _accountListingRepository.AddAsync(accountListing);
+            await _unitOfWork.SaveChangesAsync();
+
+            _logger.LogInformation("Account listing with full data created successfully: {ListingId}", accountListing.Id);
+
+            return new MarketplaceFullDataResponse
+            {
+                Success = true,
+                Message = "Account listing with full data created successfully",
+                ListingId = accountListing.Id,
+                ListingUrl = $"/accounts/{accountListing.Id}",
+                Status = accountListing.Status.ToString(),
+                ProcessingInfo = new ProcessingInfoDto
+                {
+                    ProcessedAt = DateTime.UtcNow,
+                    ProcessingTime = request.Metadata.ProcessingTime,
+                    DataComplete = request.Metadata.DataCompleteness.Values.All(x => x),
+                    DataCompleteness = request.Metadata.DataCompleteness,
+                    Analytics = new AnalyticsInfoDto
+                    {
+                        EstimatedDemand = request.Analytics.EstimatedDemand,
+                        PriceCompetitiveness = request.Analytics.PriceCompetitiveness,
+                        RecommendedPrice = request.Analytics.AverageMarketPrice,
+                        SimilarListingsCount = request.Analytics.SimilarListingsCount
+                    }
+                }
+            };
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error creating account listing with full data for seller {SellerId}", request.SellerId);
+            return new MarketplaceFullDataResponse
+            {
+                Success = false,
+                Error = "An error occurred while creating the account listing with full data"
             };
         }
     }

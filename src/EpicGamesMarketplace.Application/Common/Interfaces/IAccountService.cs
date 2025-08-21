@@ -6,6 +6,7 @@ namespace EpicGamesMarketplace.Application.Common.Interfaces;
 public interface IAccountService
 {
     Task<CreateAccountListingResponse> CreateListingAsync(CreateAccountListingRequest request);
+    Task<MarketplaceFullDataResponse> CreateListingWithFullDataAsync(MarketplaceFullDataRequest request);
     Task<IEnumerable<AccountListingDto>> GetCatalogAsync(AccountCategory? category = null);
     Task<SearchResultDto<AccountListingDto>> GetCatalogWithPaginationAsync(SearchRequest request);
     Task<AccountListingDto?> GetByIdAsync(Guid id);

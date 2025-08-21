@@ -109,6 +109,20 @@ Content-Type: application/json
 }
 ```
 
+**Ответ (200 OK):**
+```json
+{
+  "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "refreshToken": "550e8400-e29b-41d4-a716-446655440001",
+  "expiresAt": "2024-01-01T13:15:00Z",
+  "user": {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "email": "user@example.com",
+    "role": "buyer"
+  }
+}
+```
+
 ### Восстановление пароля
 
 ```http
@@ -117,6 +131,14 @@ Content-Type: application/json
 
 {
   "email": "user@example.com"
+}
+```
+
+**Ответ (200 OK):**
+```json
+{
+  "success": true,
+  "message": "Password reset email sent if account exists"
 }
 ```
 
@@ -130,6 +152,34 @@ Content-Type: application/json
   "token": "reset-token-here",
   "newPassword": "NewSecurePassword123!",
   "confirmPassword": "NewSecurePassword123!"
+}
+```
+
+**Ответ (200 OK):**
+```json
+{
+  "success": true,
+  "message": "Password reset successfully"
+}
+```
+
+### Выход из системы
+
+```http
+POST https://localhost:7001/api/auth/logout
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "refreshToken": "550e8400-e29b-41d4-a716-446655440000"
+}
+```
+
+**Ответ (200 OK):**
+```json
+{
+  "success": true,
+  "message": "Logged out successfully"
 }
 ```
 
@@ -171,6 +221,25 @@ Content-Type: application/json
 }
 ```
 
+**Ответ (200 OK):**
+```json
+{
+  "success": true,
+  "message": "Profile updated successfully",
+  "data": {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "email": "user@example.com",
+    "firstName": "John",
+    "lastName": "Doe",
+    "phoneNumber": "+1234567890",
+    "role": "buyer",
+    "isEmailVerified": true,
+    "createdAt": "2024-01-01T10:00:00Z",
+    "lastLoginAt": "2024-01-01T12:00:00Z"
+  }
+}
+```
+
 ### Смена пароля
 
 ```http
@@ -185,14 +254,150 @@ Content-Type: application/json
 }
 ```
 
+**Ответ (200 OK):**
+```json
+{
+  "success": true,
+  "message": "Password changed successfully"
+}
+```
+
+### Получение информации о текущем пользователе
+
+```http
+GET https://localhost:7001/api/user/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+**Ответ (200 OK):**
+```json
+{
+  "success": true,
+  "data": {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "email": "user@example.com",
+    "role": "buyer",
+    "balance": 100.00,
+    "isInfluencer": false,
+    "commissionRate": 0.00,
+    "createdAt": "2024-01-01T10:00:00Z",
+    "profile": {
+      "firstName": "John",
+      "lastName": "Doe",
+      "phoneNumber": "+1234567890"
+    }
+  }
+}
+```
+
+### Получение баланса пользователя
+
+```http
+GET https://localhost:7001/api/user/balance
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+**Ответ (200 OK):**
+```json
+{
+  "success": true,
+  "data": {
+    "balance": 500.00,
+    "currency": "USD",
+    "lastUpdated": "2024-01-01T12:00:00Z"
+  }
+}
+```
+
 ### Подтверждение email
 
 ```http
-POST https://localhost:7001/api/user/verify-email
+POST https://localhost:7001/api/auth/verify-email
 Content-Type: application/json
 
 {
   "token": "email-verification-token"
+}
+```
+
+**Ответ (200 OK):**
+```json
+{
+  "success": true,
+  "message": "Email verified successfully"
+}
+```
+
+### Повторная отправка подтверждения email
+
+```http
+POST https://localhost:7001/api/auth/resend-verification
+Content-Type: application/json
+
+{
+  "email": "user@example.com"
+}
+```
+
+**Ответ (200 OK):**
+```json
+{
+  "success": true,
+  "message": "Verification email sent if account exists"
+}
+```
+
+### Обновление роли пользователя (только админ)
+
+```http
+PATCH https://localhost:7001/api/user/550e8400-e29b-41d4-a716-446655440000/role
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "role": "seller"
+}
+```
+
+**Ответ (200 OK):**
+```json
+{
+  "success": true,
+  "message": "User role updated successfully",
+  "data": {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "email": "user@example.com",
+    "role": "seller",
+    "updatedAt": "2024-01-01T12:30:00Z"
+  }
+}
+```
+
+### Получение пользователя по ID (только админ)
+
+```http
+GET https://localhost:7001/api/user/550e8400-e29b-41d4-a716-446655440000
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+**Ответ (200 OK):**
+```json
+{
+  "success": true,
+  "data": {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "email": "user@example.com",
+    "role": "buyer",
+    "balance": 100.00,
+    "isInfluencer": false,
+    "commissionRate": 0.00,
+    "createdAt": "2024-01-01T10:00:00Z",
+    "profile": {
+      "firstName": "John",
+      "lastName": "Doe",
+      "phoneNumber": "+1234567890"
+    }
+  }
 }
 ```
 
@@ -349,6 +554,46 @@ GET https://localhost:7001/api/accounts/search?query=skull%20trooper&category=Fo
 - `sortBy` *(необязательно)*: Поле для сортировки (`CreatedAt`, `Price`, `Title`)
 - `sortOrder` *(необязательно)*: Порядок сортировки (`asc`, `desc`)
 
+**Ответ (200 OK):**
+```json
+{
+  "items": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "title": "Epic Fortnite Account - Skull Trooper & Black Knight",
+      "description": "Premium Fortnite account featuring the legendary Skull Trooper and Black Knight outfits...",
+      "price": 299.99,
+      "category": "Fortnite",
+      "status": "Active",
+      "isNegotiable": true,
+      "isFeatured": true,
+      "sellerId": "550e8400-e29b-41d4-a716-446655440001",
+      "sellerName": "seller@epicmarketplace.com",
+      "fortniteData": {
+        "fortniteValue": 250.00,
+        "totalItems": 87,
+        "items": [
+          {
+            "itemId": "cid_028_athena_commando_f",
+            "name": "Skull Trooper",
+            "rarity": "legendary",
+            "type": "outfit"
+          }
+        ]
+      },
+      "tags": ["Rare Skins", "Battle Pass"],
+      "createdAt": "2024-01-01T10:00:00Z"
+    }
+  ],
+  "totalCount": 1,
+  "page": 1,
+  "pageSize": 20,
+  "totalPages": 1,
+  "hasNextPage": false,
+  "hasPreviousPage": false
+}
+```
+
 ### Получение деталей аккаунта
 
 ```http
@@ -368,6 +613,60 @@ GET https://localhost:7001/api/accounts/550e8400-e29b-41d4-a716-446655440000
 - Теги и категории
 - Для Fortnite: список косметических предметов, статистика
 - Для Epic Games: список игр в коллекции
+
+**Ответ (200 OK):**
+```json
+{
+  "id": "550e8400-e29b-41d4-a716-446655440000",
+  "title": "Epic Fortnite Account - Skull Trooper & Black Knight",
+  "description": "Premium Fortnite account featuring the legendary Skull Trooper and Black Knight outfits. Over 2500 V-Bucks, completed battle passes, and impressive stats. Perfect for collectors!",
+  "price": 299.99,
+  "category": "Fortnite",
+  "status": "Active",
+  "isNegotiable": true,
+  "isFeatured": true,
+  "sellerId": "550e8400-e29b-41d4-a716-446655440001",
+  "sellerName": "seller@epicmarketplace.com",
+  "fortniteData": {
+    "fortniteValue": 250.00,
+    "totalItems": 87,
+    "outfitCount": 23,
+    "backpackCount": 15,
+    "pickaxeCount": 12,
+    "gliderCount": 8,
+    "wrapCount": 6,
+    "emoteCount": 23,
+    "items": [
+      {
+        "itemId": "cid_028_athena_commando_f",
+        "name": "Skull Trooper",
+        "rarity": "legendary",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/cid_028_athena_commando_f/icon.png",
+        "description": "The ultimate Halloween outfit",
+        "value": 15.00
+      },
+      {
+        "itemId": "cid_017_athena_commando_m",
+        "name": "Black Knight",
+        "rarity": "legendary",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/cid_017_athena_commando_m/icon.png",
+        "description": "Season 2 Battle Pass exclusive",
+        "value": 20.00
+      }
+    ]
+  },
+  "epicData": null,
+  "screenshots": [
+    "https://example.com/screenshots/account_overview.jpg",
+    "https://example.com/screenshots/rare_skins.jpg"
+  ],
+  "tags": ["Rare Skins", "Battle Pass", "Full Access"],
+  "createdAt": "2024-01-01T10:00:00Z",
+  "updatedAt": "2024-01-01T11:00:00Z"
+}
+```
 
 ### Создание листинга аккаунта
 
@@ -422,11 +721,87 @@ Content-Type: application/json
 }
 ```
 
+**Ответ (200 OK):**
+```json
+{
+  "success": true,
+  "message": "Account listing updated successfully",
+  "data": {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "title": "Updated Title",
+    "description": "Updated description",
+    "price": 180.00,
+    "updatedAt": "2024-01-01T12:30:00Z"
+  }
+}
+```
+
+### Получение листингов продавца
+
+```http
+GET https://localhost:7001/api/accounts/my-listings
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+**Ответ (200 OK):**
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "title": "Epic Fortnite Account - Skull Trooper & Black Knight",
+      "description": "Premium Fortnite account...",
+      "price": 299.99,
+      "category": "Fortnite",
+      "status": "Active",
+      "isNegotiable": true,
+      "isFeatured": true,
+      "createdAt": "2024-01-01T10:00:00Z",
+      "updatedAt": "2024-01-01T11:00:00Z"
+    }
+  ]
+}
+```
+
+### Обновление статуса листинга
+
+```http
+PATCH https://localhost:7001/api/accounts/550e8400-e29b-41d4-a716-446655440000/status
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "status": "Inactive"
+}
+```
+
+**Ответ (200 OK):**
+```json
+{
+  "success": true,
+  "message": "Account status updated successfully",
+  "data": {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "status": "Inactive",
+    "updatedAt": "2024-01-01T12:45:00Z"
+  }
+}
+```
+
 ### Удаление листинга аккаунта
 
 ```http
 DELETE https://localhost:7001/api/accounts/550e8400-e29b-41d4-a716-446655440000
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+**Ответ (200 OK):**
+```json
+{
+  "success": true,
+  "message": "Account listing deleted successfully"
+}
 ```
 
 ### Покупка аккаунта
@@ -519,6 +894,38 @@ GET https://localhost:7001/api/accounts/featured?category=Fortnite&page=1&pageSi
 - Аккаунты отобраны за **высокое качество** и **особую ценность**
 - Подходят для **демонстрации возможностей** платформы  
 - Идеально для **главной страницы** и **рекламных материалов**
+
+**Ответ (200 OK):**
+```json
+{
+  "items": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "title": "Epic Fortnite Account - Skull Trooper & Black Knight",
+      "description": "Premium Fortnite account featuring legendary skins...",
+      "price": 299.99,
+      "category": "Fortnite",
+      "status": "Active",
+      "isNegotiable": true,
+      "isFeatured": true,
+      "sellerId": "550e8400-e29b-41d4-a716-446655440001",
+      "sellerName": "seller@epicmarketplace.com",
+      "fortniteData": {
+        "fortniteValue": 250.00,
+        "totalItems": 87
+      },
+      "tags": ["Rare Skins", "Battle Pass"],
+      "createdAt": "2024-01-01T10:00:00Z"
+    }
+  ],
+  "totalCount": 1,
+  "page": 1,
+  "pageSize": 20,
+  "totalPages": 1,
+  "hasNextPage": false,
+  "hasPreviousPage": false
+}
+```
 
 ## 💰 Управление кошельком
 
@@ -615,6 +1022,54 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 }
 ```
 
+### Детали транзакции
+
+```http
+GET https://localhost:7001/api/wallet/transactions/550e8400-e29b-41d4-a716-446655440003
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+**Ответ (200 OK):**
+```json
+{
+  "success": true,
+  "data": {
+    "id": "550e8400-e29b-41d4-a716-446655440003",
+    "type": "deposit",
+    "amount": 100.00,
+    "description": "Пополнение баланса",
+    "status": "completed",
+    "createdAt": "2024-01-01T12:00:00Z",
+    "completedAt": "2024-01-01T12:01:00Z",
+    "paymentMethod": "credit_card",
+    "paymentDetails": {
+      "last4": "1111",
+      "cardType": "visa"
+    }
+  }
+}
+```
+
+### Проверка достаточности баланса
+
+```http
+GET https://localhost:7001/api/wallet/check-balance?amount=299.99
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+**Ответ (200 OK):**
+```json
+{
+  "success": true,
+  "data": {
+    "sufficient": true,
+    "currentBalance": 500.00,
+    "requestedAmount": 299.99,
+    "remainingBalance": 200.01
+  }
+}
+```
+
 ### Вывод средств
 
 ```http
@@ -629,6 +1084,20 @@ Content-Type: application/json
     "accountNumber": "1234567890",
     "routingNumber": "123456789",
     "accountHolderName": "John Doe"
+  }
+}
+```
+
+**Ответ (200 OK):**
+```json
+{
+  "success": true,
+  "message": "Withdrawal request submitted successfully",
+  "data": {
+    "transactionId": "550e8400-e29b-41d4-a716-446655440005",
+    "amount": 50.00,
+    "status": "pending",
+    "estimatedProcessingTime": "1-3 business days"
   }
 }
 ```
@@ -674,6 +1143,102 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 }
 ```
 
+### Дашборд продавца
+
+```http
+GET https://localhost:7001/api/dashboard/seller
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+**Ответ (200 OK):**
+```json
+{
+  "success": true,
+  "data": {
+    "user": {
+      "id": "550e8400-e29b-41d4-a716-446655440001",
+      "email": "seller@example.com",
+      "role": "seller",
+      "balance": 1250.00
+    },
+    "totalListings": 15,
+    "activeListings": 8,
+    "soldListings": 7,
+    "pendingListings": 2,
+    "totalEarnings": 2100.50,
+    "pendingEarnings": 450.00,
+    "stats": {
+      "averagePrice": 275.00,
+      "totalViews": 1250,
+      "conversionRate": 12.5
+    }
+  }
+}
+```
+
+### Дашборд покупателя
+
+```http
+GET https://localhost:7001/api/dashboard/buyer
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+**Ответ (200 OK):**
+```json
+{
+  "success": true,
+  "data": {
+    "user": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "email": "buyer@example.com",
+      "role": "buyer",
+      "balance": 500.00
+    },
+    "totalPurchases": 5,
+    "totalSpent": 1250.00,
+    "recentPurchases": [
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440002",
+        "accountTitle": "Epic Fortnite Account",
+        "price": 299.99,
+        "purchaseDate": "2024-01-01T12:00:00Z"
+      }
+    ],
+    "stats": {
+      "averagePurchasePrice": 250.00,
+      "favoriteCategory": "Fortnite"
+    }
+  }
+}
+```
+
+### Дашборд администратора
+
+```http
+GET https://localhost:7001/api/dashboard/admin
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+**Ответ (200 OK):**
+```json
+{
+  "success": true,
+  "data": {
+    "totalUsers": 1250,
+    "totalListings": 450,
+    "totalTransactions": 890,
+    "totalRevenue": 45000.00,
+    "pendingReviews": 15,
+    "reportedListings": 3,
+    "systemStats": {
+      "activeUsers": 125,
+      "newUsersToday": 8,
+      "transactionsToday": 12
+    }
+  }
+}
+```
+
 ### Статистика продаж (для продавцов)
 
 ```http
@@ -683,6 +1248,30 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 
 **Параметры запроса:**
 - `period`: `week`, `month`, `quarter`, `year`
+
+**Ответ (200 OK):**
+```json
+{
+  "success": true,
+  "data": {
+    "period": "month",
+    "totalSales": 12,
+    "totalRevenue": 3600.00,
+    "averagePrice": 300.00,
+    "salesByCategory": {
+      "Fortnite": 8,
+      "EpicGames": 4
+    },
+    "dailyStats": [
+      {
+        "date": "2024-01-01",
+        "sales": 2,
+        "revenue": 599.98
+      }
+    ]
+  }
+}
+```
 
 ## 🔍 Поиск и фильтрация
 
@@ -713,34 +1302,81 @@ Content-Type: application/json
 }
 ```
 
+**Ответ (200 OK):**
+```json
+{
+  "success": true,
+  "data": {
+    "items": [
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440000",
+        "title": "Epic Fortnite Account - Skull Trooper",
+        "price": 299.99,
+        "category": "Fortnite",
+        "fortniteData": {
+          "level": 120,
+          "vBucks": 2500,
+          "wins": 250,
+          "items": [
+            {
+              "name": "Skull Trooper",
+              "rarity": "legendary"
+            }
+          ]
+        }
+      }
+    ],
+    "totalCount": 1,
+    "appliedFilters": {
+      "query": "fortnite",
+      "category": "Fortnite",
+      "priceRange": {"min": 50, "max": 300},
+      "fortniteFilters": {
+        "minLevel": 50,
+        "minVBucks": 1000,
+        "requiredSkins": ["Skull Trooper"],
+        "minWins": 100
+      }
+    }
+  }
+}
+```
+
 ### Получение фильтров
 
 ```http
 GET https://localhost:7001/api/accounts/filters
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 ```
 
 **Ответ (200 OK):**
 ```json
 {
-  "categories": ["Fortnite", "EpicGames"],
-  "priceRanges": [
-    {"label": "До $50", "min": 0, "max": 50},
-    {"label": "$50-$100", "min": 50, "max": 100},
-    {"label": "$100-$200", "min": 100, "max": 200},
-    {"label": "Свыше $200", "min": 200, "max": null}
-  ],
-  "fortniteFilters": {
-    "levelRanges": [
-      {"label": "1-50", "min": 1, "max": 50},
-      {"label": "51-100", "min": 51, "max": 100},
-      {"label": "100+", "min": 100, "max": null}
+  "success": true,
+  "data": {
+    "categories": ["Fortnite", "EpicGames"],
+    "priceRanges": [
+      {"label": "До $50", "min": 0, "max": 50},
+      {"label": "$50-$100", "min": 50, "max": 100},
+      {"label": "$100-$200", "min": 100, "max": 200},
+      {"label": "Свыше $200", "min": 200, "max": null}
     ],
-    "popularSkins": ["Skull Trooper", "Renegade Raider", "Black Knight"],
-    "vBucksRanges": [
-      {"label": "До 1000", "min": 0, "max": 1000},
-      {"label": "1000-5000", "min": 1000, "max": 5000},
-      {"label": "5000+", "min": 5000, "max": null}
+    "fortniteFilters": {
+      "levelRanges": [
+        {"label": "1-50", "min": 1, "max": 50},
+        {"label": "51-100", "min": 51, "max": 100},
+        {"label": "100+", "min": 100, "max": null}
+      ],
+      "popularSkins": ["Skull Trooper", "Renegade Raider", "Black Knight"],
+      "vBucksRanges": [
+        {"label": "До 1000", "min": 0, "max": 1000},
+        {"label": "1000-5000", "min": 1000, "max": 5000},
+        {"label": "5000+", "min": 5000, "max": null}
+      ]
+    },
+    "sortOptions": [
+      {"field": "CreatedAt", "label": "Дата создания", "directions": ["asc", "desc"]},
+      {"field": "Price", "label": "Цена", "directions": ["asc", "desc"]},
+      {"field": "Title", "label": "Название", "directions": ["asc", "desc"]}
     ]
   }
 }
@@ -756,6 +1392,36 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 X-API-Key: your-admin-api-key
 ```
 
+**Ответ (200 OK):**
+```json
+{
+  "success": true,
+  "data": {
+    "users": [
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440000",
+        "email": "user@example.com",
+        "role": "buyer",
+        "balance": 500.00,
+        "isInfluencer": false,
+        "commissionRate": 0.00,
+        "createdAt": "2024-01-01T10:00:00Z",
+        "lastLoginAt": "2024-01-01T12:00:00Z",
+        "status": "active",
+        "totalPurchases": 5,
+        "totalSales": 0
+      }
+    ],
+    "pagination": {
+      "currentPage": 1,
+      "pageSize": 50,
+      "totalItems": 125,
+      "totalPages": 3
+    }
+  }
+}
+```
+
 ### Модерация листингов
 
 ```http
@@ -767,6 +1433,22 @@ Content-Type: application/json
 {
   "action": "approve",
   "reason": "Листинг соответствует требованиям"
+}
+```
+
+**Ответ (200 OK):**
+```json
+{
+  "success": true,
+  "message": "Account listing moderated successfully",
+  "data": {
+    "accountId": "550e8400-e29b-41d4-a716-446655440000",
+    "action": "approve",
+    "reason": "Листинг соответствует требованиям",
+    "moderatedBy": "admin@epicmarketplace.com",
+    "moderatedAt": "2024-01-01T14:30:00Z",
+    "newStatus": "Active"
+  }
 }
 ```
 
@@ -784,6 +1466,22 @@ Content-Type: application/json
 }
 ```
 
+**Ответ (200 OK):**
+```json
+{
+  "success": true,
+  "message": "User blocked successfully",
+  "data": {
+    "userId": "550e8400-e29b-41d4-a716-446655440001",
+    "reason": "Нарушение правил платформы",
+    "duration": "permanent",
+    "blockedBy": "admin@epicmarketplace.com",
+    "blockedAt": "2024-01-01T15:00:00Z",
+    "status": "blocked"
+  }
+}
+```
+
 ## 📈 Аналитика и отчеты
 
 ### Получение аналитики платформы
@@ -794,11 +1492,53 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 X-API-Key: your-admin-api-key
 ```
 
+**Ответ (200 OK):**
+```json
+{
+  "success": true,
+  "data": {
+    "period": "month",
+    "totalUsers": 1250,
+    "newUsers": 85,
+    "totalTransactions": 450,
+    "totalRevenue": 125000.00,
+    "averageTransactionValue": 277.78,
+    "topCategories": [
+      {"category": "Fortnite", "sales": 280, "revenue": 85000.00},
+      {"category": "EpicGames", "sales": 170, "revenue": 40000.00}
+    ],
+    "userGrowth": [
+      {"date": "2024-01-01", "newUsers": 12, "totalUsers": 1165},
+      {"date": "2024-01-02", "newUsers": 8, "totalUsers": 1173}
+    ],
+    "revenueGrowth": [
+      {"date": "2024-01-01", "revenue": 4250.00},
+      {"date": "2024-01-02", "revenue": 3800.00}
+    ]
+  }
+}
+```
+
 ### Экспорт данных
 
 ```http
 GET https://localhost:7001/api/export/transactions?format=csv&startDate=2024-01-01&endDate=2024-01-31
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+**Ответ (200 OK):**
+```json
+{
+  "success": true,
+  "data": {
+    "downloadUrl": "https://localhost:7001/downloads/transactions_2024-01-01_2024-01-31.csv",
+    "filename": "transactions_2024-01-01_2024-01-31.csv",
+    "format": "csv",
+    "recordCount": 450,
+    "generatedAt": "2024-01-01T16:00:00Z",
+    "expiresAt": "2024-01-02T16:00:00Z"
+  }
+}
 ```
 
 ## 🔔 Уведомления
@@ -810,11 +1550,82 @@ GET https://localhost:7001/api/notifications?page=1&pageSize=20&unreadOnly=false
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 ```
 
+**Ответ (200 OK):**
+```json
+{
+  "success": true,
+  "data": {
+    "notifications": [
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440005",
+        "type": "sale",
+        "title": "Аккаунт продан!",
+        "message": "Ваш аккаунт 'Epic Fortnite Account' был успешно продан за $299.99",
+        "isRead": false,
+        "createdAt": "2024-01-01T14:00:00Z",
+        "data": {
+          "accountId": "550e8400-e29b-41d4-a716-446655440000",
+          "amount": 299.99,
+          "buyerId": "550e8400-e29b-41d4-a716-446655440002"
+        }
+      },
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440006",
+        "type": "system",
+        "title": "Добро пожаловать!",
+        "message": "Спасибо за регистрацию в Epic Games Marketplace",
+        "isRead": true,
+        "createdAt": "2024-01-01T10:00:00Z"
+      }
+    ],
+    "pagination": {
+      "currentPage": 1,
+      "pageSize": 20,
+      "totalItems": 15,
+      "totalPages": 1,
+      "unreadCount": 3
+    }
+  }
+}
+```
+
 ### Отметить уведомление как прочитанное
 
 ```http
 PUT https://localhost:7001/api/notifications/550e8400-e29b-41d4-a716-446655440005/read
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+**Ответ (200 OK):**
+```json
+{
+  "success": true,
+  "message": "Notification marked as read",
+  "data": {
+    "notificationId": "550e8400-e29b-41d4-a716-446655440005",
+    "isRead": true,
+    "readAt": "2024-01-01T16:30:00Z"
+  }
+}
+```
+
+### Отметить все уведомления как прочитанные
+
+```http
+PUT https://localhost:7001/api/notifications/mark-all-read
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+**Ответ (200 OK):**
+```json
+{
+  "success": true,
+  "message": "All notifications marked as read",
+  "data": {
+    "markedCount": 3,
+    "readAt": "2024-01-01T16:35:00Z"
+  }
+}
 ```
 
 ## 🏥 Мониторинг системы
@@ -845,6 +1656,37 @@ GET https://localhost:7001/health
 GET https://localhost:7001/metrics
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 X-API-Key: your-admin-api-key
+```
+
+**Ответ (200 OK):**
+```json
+{
+  "success": true,
+  "data": {
+    "system": {
+      "uptime": "5d 12h 30m",
+      "cpuUsage": 25.5,
+      "memoryUsage": 68.2,
+      "diskUsage": 45.8
+    },
+    "api": {
+      "totalRequests": 125000,
+      "requestsPerSecond": 15.2,
+      "averageResponseTime": 245,
+      "errorRate": 0.8
+    },
+    "database": {
+      "connectionCount": 25,
+      "queryTime": 12.5,
+      "cacheHitRate": 92.3
+    },
+    "business": {
+      "activeUsers": 1250,
+      "totalTransactions": 890,
+      "revenue": 245000.00
+    }
+  }
+}
 ```
 
 ## 🚨 Обработка ошибок

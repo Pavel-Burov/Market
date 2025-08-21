@@ -21,11 +21,14 @@ public class AccountListing : BaseEntity
     public virtual EpicAccountData? EpicData { get; set; }
     public virtual FortniteAccountData? FortniteData { get; set; }
     
+    // Processing and analytics data
+    public virtual AccountProcessingData? ProcessingData { get; set; }
+    public virtual AccountMetadata? Metadata { get; set; }
+    public virtual AccountAnalytics? Analytics { get; set; }
+    
     // Media and metadata
     public virtual ICollection<Screenshot> Screenshots { get; set; } = new List<Screenshot>();
     public virtual ICollection<Tag> Tags { get; set; } = new List<Tag>();
-    
-
     
     // Navigation properties
     public virtual ICollection<Purchase> Purchases { get; set; } = new List<Purchase>();

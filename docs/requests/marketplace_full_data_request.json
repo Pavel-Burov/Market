@@ -1,0 +1,147 @@
+{
+  "api_key": "your_marketplace_api_key",
+  "seller_id": "seller_uuid",
+  
+  "account_credentials": {
+    "account_id": "epic_account_id",
+    "email": "account_email@example.com",
+    "password": "account_password",
+    "email_password": "email_password",
+    "old_email": "old_email@example.com",
+    "token": "epic_auth_token",
+    "cookies": "session_cookies_string"
+  },
+  
+  "listing_details": {
+    "title": "Fortnite аккаунт с 23 скинами + 5 игр Epic Games",
+    "description": "Подробное описание аккаунта с перечислением содержимого",
+    "price": 1500.0,
+    "category_id": 9,
+    "is_negotiable": true,
+    "is_featured": false,
+    "tags": ["fortnite", "epic-games", "rare-skins"],
+    "screenshots": ["url1", "url2", "url3"]
+  },
+  
+  "fortnite_data": {
+    "total_value": 1200.0,
+    "outfit_count": 23,
+    "outfits": [
+      {
+        "id": "cid_123",
+        "name": "Название скина",
+        "rarity": "legendary",
+        "type": "outfit",
+        "icon_url": "https://fortnite-api.com/images/cosmetics/br/cid_123/icon.png"
+      }
+    ],
+    "backpack_count": 15,
+    "pickaxe_count": 10,
+    "glider_count": 8,
+    "wrap_count": 5,
+    "emote_count": 20,
+    "total_items": 100,
+    "type_counts": {
+      "outfit": 23,
+      "backpack": 15,
+      "pickaxe": 10,
+      "glider": 8,
+      "wrap": 5,
+      "emote": 20
+    },
+    "rare_items": [
+      {
+        "id": "cid_legendary_123",
+        "name": "Редкий скин",
+        "rarity": "legendary",
+        "estimated_value": 150.0
+      }
+    ]
+  },
+  
+  "epic_games_data": {
+    "total_value": 300.0,
+    "total_games": 5,
+    "games": [
+      {
+        "name": "Grand Theft Auto V",
+        "estimated_value": 100.0,
+        "original_price_rub": 2999.0,
+        "original_price_usd": 29.99
+      }
+    ],
+    "total_cost_rub": 15000.0,
+    "total_cost_usd": 150.0,
+    "formatted_total_rub": "15,000 RUB",
+    "formatted_total_usd": "$150.00"
+  },
+  
+  "database_data": {
+    "id": 123,
+    "account_id": "epic_account_id",
+    "promo_code": "PROMO10",
+    "account_domain": "example.com",
+    "market_status": "pending",
+    "item_id": null,
+    "market_item_id": null,
+    "market_url": null,
+    "market_error": null,
+    "processing_started": "2025-01-19T10:00:00Z",
+    "processed_at": null,
+    "createdAt": "2025-01-19T09:00:00Z",
+    "updatedAt": "2025-01-19T10:00:00Z",
+    "verified": false,
+    "verified_at": null,
+    "account_value": 1200,
+    "total_value": 1500,
+    "categories": {
+      "fortnite": true,
+      "epic_games": true
+    },
+    "category_values": {
+      "fortnite_value": 1200,
+      "epic_games_value": 300
+    },
+    "sold_at": null,
+    "hold_until": null,
+    "user_id": 456
+  },
+  
+  "user_data": {
+    "user_id": 456,
+    "username": "user123",
+    "user_role": "user",
+    "balance": 1250.50,
+    "sales": 5000.0,
+    "status": "active",
+    "email": "user@example.com",
+    "createdAt": "2024-12-01T00:00:00Z",
+    "last_activity": "2025-01-19T09:30:00Z"
+  },
+  
+  "metadata": {
+    "processing_time": "45.2s",
+    "checker_version": "2.1.0",
+    "api_version": "1.0",
+    "timestamp": "2025-01-19T10:15:00Z",
+    "success_rate": 100,
+    "data_completeness": {
+      "fortnite_items": true,
+      "epic_games": true,
+      "account_credentials": true,
+      "pricing_data": true
+    }
+  },
+  
+  "analytics": {
+    "estimated_demand": "high",
+    "price_competitiveness": "average",
+    "recommended_category": 9,
+    "similar_listings_count": 15,
+    "average_market_price": 1400.0,
+    "price_range": {
+      "min": 1000.0,
+      "max": 2000.0
+    }
+  }
+}
