@@ -79,9 +79,9 @@ public class AccountServiceTests
 
         // Assert
         Assert.IsTrue(result.Success);
-        Assert.IsNotNull(result.ListingId);
-        Assert.AreEqual("Account listing created successfully", result.Message);
-        Assert.AreEqual("Pending", result.Status);
+        Assert.IsNotNull(result.Data?.Id);
+        Assert.AreEqual("Аккаунт успешно добавлен на маркетплейс", result.Message);
+        Assert.AreEqual("pending_review", result.Status);
 
         _accountListingRepositoryMock.Verify(r => r.AddAsync(It.IsAny<AccountListing>()), Times.Once);
         _unitOfWorkMock.Verify(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
@@ -142,13 +142,15 @@ public class AccountServiceTests
 
         // Assert
         Assert.IsNotNull(result);
-        Assert.AreEqual(2, result.Items.Count());
-        Assert.AreEqual(25, result.TotalCount);
-        Assert.AreEqual(1, result.Page);
-        Assert.AreEqual(10, result.PageSize);
-        Assert.AreEqual(3, result.TotalPages); // 25 / 10 = 3 pages
-        Assert.IsTrue(result.HasNextPage);
-        Assert.IsFalse(result.HasPreviousPage);
+        Assert.IsTrue(result.Success);
+        Assert.IsNotNull(result.Data);
+        Assert.AreEqual(2, result.Data.Items.Count);
+        Assert.AreEqual(25, result.Data.Metadata.Pagination.TotalCount);
+        Assert.AreEqual(1, result.Data.Metadata.Pagination.Page);
+        Assert.AreEqual(10, result.Data.Metadata.Pagination.PageSize);
+        Assert.AreEqual(3, result.Data.Metadata.Pagination.TotalPages); // 25 / 10 = 3 pages
+        Assert.IsTrue(result.Data.Metadata.Pagination.HasNextPage);
+        Assert.IsFalse(result.Data.Metadata.Pagination.HasPreviousPage);
 
         _accountListingRepositoryMock.Verify(r => r.SearchWithPaginationAsync(
             It.IsAny<string>(),
@@ -193,7 +195,7 @@ public class AccountServiceTests
         Assert.IsNotNull(result);
         Assert.AreEqual(1, result.Count());
         Assert.AreEqual("Fortnite Account with Rare Skins", result.First().Title);
-        Assert.AreEqual(AccountCategory.Fortnite, result.First().Category);
+        Assert.AreEqual("Fortnite", result.First().Category);
 
         _accountListingRepositoryMock.Verify(r => r.SearchByCategoryAsync(query, category), Times.Once);
     }

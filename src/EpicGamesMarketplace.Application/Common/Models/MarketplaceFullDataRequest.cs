@@ -35,30 +35,6 @@ public class MarketplaceFullDataRequest
     public AnalyticsDto Analytics { get; set; } = new();
 }
 
-public class AccountCredentialsDto
-{
-    [JsonPropertyName("account_id")]
-    public string AccountId { get; set; } = string.Empty;
-    
-    [JsonPropertyName("email")]
-    public string Email { get; set; } = string.Empty;
-    
-    [JsonPropertyName("password")]
-    public string Password { get; set; } = string.Empty;
-    
-    [JsonPropertyName("email_password")]
-    public string? EmailPassword { get; set; }
-    
-    [JsonPropertyName("old_email")]
-    public string? OldEmail { get; set; }
-    
-    [JsonPropertyName("token")]
-    public string? Token { get; set; }
-    
-    [JsonPropertyName("cookies")]
-    public string? Cookies { get; set; }
-}
-
 public class ListingDetailsDto
 {
     [JsonPropertyName("title")]

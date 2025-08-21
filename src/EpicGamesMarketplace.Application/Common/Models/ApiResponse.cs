@@ -30,7 +30,7 @@ public class ApiResponse<T>
 public class ApiErrorResponse : ApiResponse<object>
 {
     [JsonPropertyName("error")]
-    public ApiError Error { get; set; } = null!;
+    public ApiError Error { get; set; } = new();
     
     public ApiErrorResponse()
     {
@@ -44,10 +44,10 @@ public class ApiErrorResponse : ApiResponse<object>
 public class ApiError
 {
     [JsonPropertyName("code")]
-    public string Code { get; set; } = string.Empty;
+    public string Code { get; set; } = "UNKNOWN_ERROR";
     
     [JsonPropertyName("message")]
-    public string Message { get; set; } = string.Empty;
+    public string Message { get; set; } = "An unexpected error occurred.";
     
     [JsonPropertyName("details")]
     public List<ApiErrorDetail>? Details { get; set; }

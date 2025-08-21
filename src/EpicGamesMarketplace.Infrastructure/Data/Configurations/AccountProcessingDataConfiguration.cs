@@ -47,13 +47,13 @@ public class AccountProcessingDataConfiguration : IEntityTypeConfiguration<Accou
             .HasConversion(
                 v => JsonSerializer.Serialize(v, (JsonSerializerOptions)null!),
                 v => JsonSerializer.Deserialize<Dictionary<string, bool>>(v, (JsonSerializerOptions)null!) ?? new Dictionary<string, bool>())
-            .HasColumnType("nvarchar(max)");
+            .HasColumnType("text");
 
         builder.Property(x => x.CategoryValues)
             .HasConversion(
                 v => JsonSerializer.Serialize(v, (JsonSerializerOptions)null!),
                 v => JsonSerializer.Deserialize<Dictionary<string, decimal>>(v, (JsonSerializerOptions)null!) ?? new Dictionary<string, decimal>())
-            .HasColumnType("nvarchar(max)");
+            .HasColumnType("text");
 
         // Relationship with AccountListing (one-to-one)
         builder.HasOne(x => x.AccountListing)

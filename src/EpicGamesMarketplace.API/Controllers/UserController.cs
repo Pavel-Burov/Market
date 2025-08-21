@@ -120,7 +120,7 @@ public class UserController : BaseController
                 return ErrorResponse("Failed to change password. Please check your current password.");
             }
 
-            return SuccessResponse(message: "Password changed successfully");
+            return SuccessResponse<object>(null, "Password changed successfully");
         }
         catch (ArgumentException ex)
         {
@@ -174,7 +174,7 @@ public class UserController : BaseController
                 return ErrorResponse("Failed to update user role");
             }
 
-            return SuccessResponse(message: "User role updated successfully");
+            return SuccessResponse<object>(null, "User role updated successfully");
         }
         catch (ArgumentException ex)
         {

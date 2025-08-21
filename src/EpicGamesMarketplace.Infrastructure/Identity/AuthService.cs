@@ -75,7 +75,23 @@ public class AuthService : IAuthService
                 Success = true,
                 AccessToken = accessToken,
                 RefreshToken = refreshToken,
-                UserId = user.Id
+                ExpiresAt = DateTime.UtcNow.AddMinutes(_jwtSettings.AccessTokenExpirationMinutes),
+                Data = new AuthDataDto
+                {
+                    User = new AuthUserDto
+                    {
+                        Id = user.Id,
+                        Email = user.Email,
+                        Role = user.Role.ToString()
+                    },
+                    Permissions = new List<string>(), // TODO: Add real permissions
+                    SessionInfo = new SessionInfoDto
+                    {
+                        LoginTime = DateTime.UtcNow,
+                        IpAddress = "", // TODO: Get from request
+                        DeviceInfo = ""  // TODO: Get from request
+                    }
+                }
             };
         }
         catch (Exception ex)
@@ -155,7 +171,23 @@ public class AuthService : IAuthService
                 Success = true,
                 AccessToken = accessToken,
                 RefreshToken = refreshToken,
-                UserId = user.Id
+                ExpiresAt = DateTime.UtcNow.AddMinutes(_jwtSettings.AccessTokenExpirationMinutes),
+                Data = new AuthDataDto
+                {
+                    User = new AuthUserDto
+                    {
+                        Id = user.Id,
+                        Email = user.Email,
+                        Role = user.Role.ToString()
+                    },
+                    Permissions = new List<string>(), // TODO: Add real permissions
+                    SessionInfo = new SessionInfoDto
+                    {
+                        LoginTime = DateTime.UtcNow,
+                        IpAddress = "", // TODO: Get from request
+                        DeviceInfo = ""  // TODO: Get from request
+                    }
+                }
             };
         }
         catch (Exception ex)
@@ -218,7 +250,23 @@ public class AuthService : IAuthService
                 Success = true,
                 AccessToken = newAccessToken,
                 RefreshToken = newRefreshToken,
-                UserId = user.Id
+                ExpiresAt = DateTime.UtcNow.AddMinutes(_jwtSettings.AccessTokenExpirationMinutes),
+                Data = new AuthDataDto
+                {
+                    User = new AuthUserDto
+                    {
+                        Id = user.Id,
+                        Email = user.Email,
+                        Role = user.Role.ToString()
+                    },
+                    Permissions = new List<string>(), // TODO: Add real permissions
+                    SessionInfo = new SessionInfoDto
+                    {
+                        LoginTime = DateTime.UtcNow,
+                        IpAddress = "", // TODO: Get from request
+                        DeviceInfo = ""  // TODO: Get from request
+                    }
+                }
             };
         }
         catch (Exception ex)

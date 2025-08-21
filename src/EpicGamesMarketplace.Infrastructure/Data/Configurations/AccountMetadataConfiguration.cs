@@ -36,7 +36,7 @@ public class AccountMetadataConfiguration : IEntityTypeConfiguration<AccountMeta
             .HasConversion(
                 v => JsonSerializer.Serialize(v, (JsonSerializerOptions)null!),
                 v => JsonSerializer.Deserialize<Dictionary<string, bool>>(v, (JsonSerializerOptions)null!) ?? new Dictionary<string, bool>())
-            .HasColumnType("nvarchar(max)");
+            .HasColumnType("text");
 
         // Relationship with AccountListing (one-to-one)
         builder.HasOne(x => x.AccountListing)

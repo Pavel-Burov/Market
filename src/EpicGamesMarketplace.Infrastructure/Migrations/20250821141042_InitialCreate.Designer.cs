@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace EpicGamesMarketplace.Infrastructure.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250719204218_InitialCreate")]
+    [Migration("20250821141042_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -38,6 +38,67 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
                     b.HasIndex("TagsId");
 
                     b.ToTable("AccountListingTags");
+                });
+
+            modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.AccountAnalytics", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("AccountListingId")
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("AverageMarketPrice")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("EstimatedDemand")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("PriceCompetitiveness")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<decimal>("PriceRangeMax")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("PriceRangeMin")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("RecommendedCategory")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SimilarListingsCount")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0);
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AccountListingId")
+                        .IsUnique();
+
+                    b.HasIndex("AverageMarketPrice");
+
+                    b.HasIndex("EstimatedDemand");
+
+                    b.HasIndex("PriceCompetitiveness");
+
+                    b.HasIndex("RecommendedCategory");
+
+                    b.ToTable("AccountAnalytics", (string)null);
                 });
 
             modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.AccountListing", b =>
@@ -75,14 +136,6 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
                         .HasPrecision(18, 2)
                         .HasColumnType("numeric(18,2)");
 
-                    b.Property<Guid?>("PromoCodeId")
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("SearchVector")
-                        .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("text")
-                        .HasComputedColumnSql("to_tsvector('english', coalesce(\"Title\", '') || ' ' || coalesce(\"Description\", ''))", true);
-
                     b.Property<Guid>("SellerId")
                         .HasColumnType("uuid");
 
@@ -110,25 +163,233 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
 
                     b.HasIndex("Price");
 
-                    b.HasIndex("PromoCodeId");
-
-                    b.HasIndex("SearchVector")
-                        .HasDatabaseName("IX_AccountListings_SearchVector");
-
-                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex("SearchVector"), "GIN");
-
                     b.HasIndex("SellerId");
 
                     b.HasIndex("Status");
 
-                    b.HasIndex("Title", "Description")
-                        .HasDatabaseName("IX_AccountListings_FullTextSearch");
-
-                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex("Title", "Description"), "GIN");
-
                     b.HasIndex("Category", "Status", "Price");
 
                     b.ToTable("AccountListings");
+                });
+
+            modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.AccountMetadata", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("AccountListingId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("ApiVersion")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("CheckerVersion")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("DataCompleteness")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("ProcessingTime")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<int>("SuccessRate")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0);
+
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AccountListingId")
+                        .IsUnique();
+
+                    b.HasIndex("ApiVersion");
+
+                    b.HasIndex("CheckerVersion");
+
+                    b.HasIndex("Timestamp");
+
+                    b.ToTable("AccountMetadata", (string)null);
+                });
+
+            modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.AccountProcessingData", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("AccountDomain")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<Guid>("AccountListingId")
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("AccountValue")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("Categories")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("CategoryValues")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("HoldUntil")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("ItemId")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("MarketError")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<string>("MarketItemId")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("MarketStatus")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasDefaultValue("pending");
+
+                    b.Property<string>("MarketUrl")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<DateTime?>("ProcessedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("ProcessingStarted")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("PromoCode")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<DateTime?>("SoldAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<decimal>("TotalValue")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("Verified")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime?>("VerifiedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AccountListingId")
+                        .IsUnique();
+
+                    b.HasIndex("MarketStatus");
+
+                    b.HasIndex("ProcessedAt");
+
+                    b.HasIndex("ProcessingStarted");
+
+                    b.HasIndex("Verified");
+
+                    b.ToTable("AccountProcessingData", (string)null);
+                });
+
+            modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.ApiKey", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true);
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Key")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<DateTime?>("LastUsedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("LastUsedIpAddress")
+                        .HasMaxLength(45)
+                        .HasColumnType("character varying(45)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("UsageCount")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0);
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ExpiresAt");
+
+                    b.HasIndex("IsActive");
+
+                    b.HasIndex("Key")
+                        .IsUnique();
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("UserId", "IsActive");
+
+                    b.ToTable("ApiKeys");
                 });
 
             modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.EpicAccountData", b =>
@@ -144,6 +405,9 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
 
                     b.Property<Guid>("AccountListingId")
                         .HasColumnType("uuid");
+
+                    b.Property<string>("Cookies")
+                        .HasColumnType("text");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -186,10 +450,16 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
 
+                    b.Property<string>("OldEmail")
+                        .HasColumnType("text");
+
                     b.Property<string>("Password")
                         .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("character varying(255)");
+
+                    b.Property<string>("Token")
+                        .HasColumnType("text");
 
                     b.Property<decimal>("TotalCostRub")
                         .ValueGeneratedOnAdd()
@@ -223,6 +493,47 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
                         .IsUnique();
 
                     b.ToTable("EpicAccountData");
+                });
+
+            modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.EpicGame", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("EpicAccountDataId")
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("EstimatedValue")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<decimal>("OriginalPriceRub")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("OriginalPriceUsd")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EpicAccountDataId");
+
+                    b.HasIndex("Name");
+
+                    b.ToTable("EpicGames", (string)null);
                 });
 
             modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.FortniteAccountData", b =>
@@ -363,64 +674,6 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
                     b.ToTable("FortniteItems");
                 });
 
-            modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.PromoCode", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("Code")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTime?>("ExpiresAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid>("InfluencerId")
-                        .HasColumnType("uuid");
-
-                    b.Property<bool>("IsActive")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("boolean")
-                        .HasDefaultValue(true);
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<decimal>("TotalCommissionEarned")
-                        .ValueGeneratedOnAdd()
-                        .HasPrecision(18, 2)
-                        .HasColumnType("numeric(18,2)")
-                        .HasDefaultValue(0m);
-
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<int>("UsageCount")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
-                        .HasDefaultValue(0);
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("Code")
-                        .IsUnique();
-
-                    b.HasIndex("ExpiresAt");
-
-                    b.HasIndex("InfluencerId");
-
-                    b.HasIndex("IsActive");
-
-                    b.HasIndex("InfluencerId", "IsActive");
-
-                    b.ToTable("PromoCodes");
-                });
-
             modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.Purchase", b =>
                 {
                     b.Property<Guid>("Id")
@@ -466,7 +719,10 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)");
 
-                    b.Property<Guid?>("ReferralSourceId")
+                    b.Property<decimal>("Price")
+                        .HasColumnType("numeric");
+
+                    b.Property<Guid>("SellerId")
                         .HasColumnType("uuid");
 
                     b.Property<string>("Status")
@@ -492,14 +748,14 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
 
                     b.HasIndex("CreatedAt");
 
-                    b.HasIndex("ReferralSourceId");
+                    b.HasIndex("SellerId");
 
                     b.HasIndex("Status");
 
                     b.ToTable("Purchases");
                 });
 
-            modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.ReferralSource", b =>
+            modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.RefreshToken", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -508,67 +764,43 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<Guid>("InfluencerId")
-                        .HasColumnType("uuid");
-
-                    b.Property<bool>("IsActive")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("boolean")
-                        .HasDefaultValue(true);
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
 
-                    b.Property<Guid?>("PromoCodeId")
-                        .HasColumnType("uuid");
+                    b.Property<bool>("IsRevoked")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
 
-                    b.Property<string>("SourceValue")
+                    b.Property<DateTime?>("RevokedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Token")
                         .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("character varying(255)");
-
-                    b.Property<int>("TotalClicks")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
-                        .HasDefaultValue(0);
-
-                    b.Property<decimal>("TotalCommissionEarned")
-                        .ValueGeneratedOnAdd()
-                        .HasPrecision(18, 2)
-                        .HasColumnType("numeric(18,2)")
-                        .HasDefaultValue(0m);
-
-                    b.Property<int>("TotalConversions")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
-                        .HasDefaultValue(0);
-
-                    b.Property<Guid?>("TrackedDomainId")
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid?>("TrackedDomainId1")
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("Type")
-                        .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
                     b.HasKey("Id");
 
-                    b.HasIndex("InfluencerId");
+                    b.HasIndex("ExpiresAt");
 
-                    b.HasIndex("PromoCodeId");
+                    b.HasIndex("Token")
+                        .IsUnique();
 
-                    b.HasIndex("TrackedDomainId");
+                    b.HasIndex("UserId");
 
-                    b.HasIndex("TrackedDomainId1");
+                    b.HasIndex("UserId", "IsRevoked");
 
-                    b.HasIndex("Type", "SourceValue");
-
-                    b.ToTable("ReferralSources");
+                    b.ToTable("RefreshTokens");
                 });
 
             modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.Screenshot", b =>
@@ -692,6 +924,85 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
                     b.ToTable("TrackedDomains");
                 });
 
+            modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.Transaction", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)");
+
+                    b.Property<decimal>("BalanceAfter")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)");
+
+                    b.Property<decimal>("BalanceBefore")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("PaymentMethod")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("PaymentReference")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<DateTime?>("ProcessedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("PurchaseId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Reference")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<Guid?>("RelatedEntityId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedAt");
+
+                    b.HasIndex("PurchaseId");
+
+                    b.HasIndex("Status");
+
+                    b.HasIndex("Type");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("UserId", "CreatedAt");
+
+                    b.ToTable("Transactions");
+                });
+
             modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.User", b =>
                 {
                     b.Property<Guid>("Id")
@@ -752,6 +1063,69 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.UserProfile", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("AvatarUrl")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("City")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Country")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DateOfBirth")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("DisplayName")
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<bool>("EmailVerified")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("FirstName")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("LastName")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("PhoneNumber")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<bool>("PhoneVerified")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("UserProfiles");
+                });
+
             modelBuilder.Entity("AccountListingTags", b =>
                 {
                     b.HasOne("EpicGamesMarketplace.Domain.Entities.AccountListing", null)
@@ -767,22 +1141,59 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.AccountAnalytics", b =>
+                {
+                    b.HasOne("EpicGamesMarketplace.Domain.Entities.AccountListing", "AccountListing")
+                        .WithOne("Analytics")
+                        .HasForeignKey("EpicGamesMarketplace.Domain.Entities.AccountAnalytics", "AccountListingId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("AccountListing");
+                });
+
             modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.AccountListing", b =>
                 {
-                    b.HasOne("EpicGamesMarketplace.Domain.Entities.PromoCode", "PromoCode")
-                        .WithMany("AccountListings")
-                        .HasForeignKey("PromoCodeId")
-                        .OnDelete(DeleteBehavior.SetNull);
-
                     b.HasOne("EpicGamesMarketplace.Domain.Entities.User", "Seller")
                         .WithMany("AccountListings")
                         .HasForeignKey("SellerId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("PromoCode");
-
                     b.Navigation("Seller");
+                });
+
+            modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.AccountMetadata", b =>
+                {
+                    b.HasOne("EpicGamesMarketplace.Domain.Entities.AccountListing", "AccountListing")
+                        .WithOne("Metadata")
+                        .HasForeignKey("EpicGamesMarketplace.Domain.Entities.AccountMetadata", "AccountListingId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("AccountListing");
+                });
+
+            modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.AccountProcessingData", b =>
+                {
+                    b.HasOne("EpicGamesMarketplace.Domain.Entities.AccountListing", "AccountListing")
+                        .WithOne("ProcessingData")
+                        .HasForeignKey("EpicGamesMarketplace.Domain.Entities.AccountProcessingData", "AccountListingId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("AccountListing");
+                });
+
+            modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.ApiKey", b =>
+                {
+                    b.HasOne("EpicGamesMarketplace.Domain.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.EpicAccountData", b =>
@@ -794,6 +1205,17 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("AccountListing");
+                });
+
+            modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.EpicGame", b =>
+                {
+                    b.HasOne("EpicGamesMarketplace.Domain.Entities.EpicAccountData", "EpicAccountData")
+                        .WithMany("EpicGames")
+                        .HasForeignKey("EpicAccountDataId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("EpicAccountData");
                 });
 
             modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.FortniteAccountData", b =>
@@ -818,17 +1240,6 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
                     b.Navigation("FortniteAccountData");
                 });
 
-            modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.PromoCode", b =>
-                {
-                    b.HasOne("EpicGamesMarketplace.Domain.Entities.User", "Influencer")
-                        .WithMany("PromoCodes")
-                        .HasForeignKey("InfluencerId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Influencer");
-                });
-
             modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.Purchase", b =>
                 {
                     b.HasOne("EpicGamesMarketplace.Domain.Entities.AccountListing", "AccountListing")
@@ -843,45 +1254,28 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("EpicGamesMarketplace.Domain.Entities.ReferralSource", "ReferralSource")
-                        .WithMany("Purchases")
-                        .HasForeignKey("ReferralSourceId")
-                        .OnDelete(DeleteBehavior.SetNull);
+                    b.HasOne("EpicGamesMarketplace.Domain.Entities.User", "Seller")
+                        .WithMany()
+                        .HasForeignKey("SellerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("AccountListing");
 
                     b.Navigation("Buyer");
 
-                    b.Navigation("ReferralSource");
+                    b.Navigation("Seller");
                 });
 
-            modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.ReferralSource", b =>
+            modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.RefreshToken", b =>
                 {
-                    b.HasOne("EpicGamesMarketplace.Domain.Entities.User", "Influencer")
+                    b.HasOne("EpicGamesMarketplace.Domain.Entities.User", "User")
                         .WithMany()
-                        .HasForeignKey("InfluencerId")
+                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("EpicGamesMarketplace.Domain.Entities.PromoCode", "PromoCode")
-                        .WithMany("ReferralSources")
-                        .HasForeignKey("PromoCodeId")
-                        .OnDelete(DeleteBehavior.Cascade);
-
-                    b.HasOne("EpicGamesMarketplace.Domain.Entities.TrackedDomain", null)
-                        .WithMany("ReferralSources")
-                        .HasForeignKey("TrackedDomainId")
-                        .OnDelete(DeleteBehavior.Cascade);
-
-                    b.HasOne("EpicGamesMarketplace.Domain.Entities.TrackedDomain", "TrackedDomain")
-                        .WithMany()
-                        .HasForeignKey("TrackedDomainId1");
-
-                    b.Navigation("Influencer");
-
-                    b.Navigation("PromoCode");
-
-                    b.Navigation("TrackedDomain");
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.Screenshot", b =>
@@ -906,15 +1300,55 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
                     b.Navigation("Influencer");
                 });
 
+            modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.Transaction", b =>
+                {
+                    b.HasOne("EpicGamesMarketplace.Domain.Entities.Purchase", "Purchase")
+                        .WithMany()
+                        .HasForeignKey("PurchaseId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("EpicGamesMarketplace.Domain.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Purchase");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.UserProfile", b =>
+                {
+                    b.HasOne("EpicGamesMarketplace.Domain.Entities.User", "User")
+                        .WithOne("Profile")
+                        .HasForeignKey("EpicGamesMarketplace.Domain.Entities.UserProfile", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.AccountListing", b =>
                 {
+                    b.Navigation("Analytics");
+
                     b.Navigation("EpicData");
 
                     b.Navigation("FortniteData");
 
+                    b.Navigation("Metadata");
+
+                    b.Navigation("ProcessingData");
+
                     b.Navigation("Purchases");
 
                     b.Navigation("Screenshots");
+                });
+
+            modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.EpicAccountData", b =>
+                {
+                    b.Navigation("EpicGames");
                 });
 
             modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.FortniteAccountData", b =>
@@ -922,28 +1356,11 @@ namespace EpicGamesMarketplace.Infrastructure.Migrations
                     b.Navigation("Items");
                 });
 
-            modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.PromoCode", b =>
-                {
-                    b.Navigation("AccountListings");
-
-                    b.Navigation("ReferralSources");
-                });
-
-            modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.ReferralSource", b =>
-                {
-                    b.Navigation("Purchases");
-                });
-
-            modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.TrackedDomain", b =>
-                {
-                    b.Navigation("ReferralSources");
-                });
-
             modelBuilder.Entity("EpicGamesMarketplace.Domain.Entities.User", b =>
                 {
                     b.Navigation("AccountListings");
 
-                    b.Navigation("PromoCodes");
+                    b.Navigation("Profile");
 
                     b.Navigation("Purchases");
 

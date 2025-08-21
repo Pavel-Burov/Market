@@ -422,7 +422,7 @@ public class AccountsController : BaseController
                 return ErrorResponse("Account not found", 404);
             }
 
-            if (CurrentUserRole != "Admin" && account.SellerId != CurrentUserId.Value)
+            if (CurrentUserRole != "Admin" && account.Seller.Id != CurrentUserId.Value)
             {
                 return ErrorResponse("You don't have permission to update this listing", 403);
             }

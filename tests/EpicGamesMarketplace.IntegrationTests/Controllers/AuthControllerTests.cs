@@ -54,7 +54,7 @@ public class AuthControllerTests
             Assert.IsTrue(result.Success);
             Assert.IsNotNull(result.AccessToken);
             Assert.IsNotNull(result.RefreshToken);
-            Assert.IsNotNull(result.UserId);
+            Assert.IsNotNull(result.Data?.User.Id);
         }
         else
         {
@@ -158,7 +158,7 @@ public class AuthControllerTests
             Assert.IsTrue(result.Success);
             Assert.IsNotNull(result.AccessToken);
             Assert.IsNotNull(result.RefreshToken);
-            Assert.IsNotNull(result.UserId);
+            Assert.IsNotNull(result.Data?.User.Id);
         }
     }
 

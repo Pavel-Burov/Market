@@ -51,7 +51,7 @@ public class CachedAccountService : IAccountService
                 await InvalidateSellerCacheAsync(sellerId);
             }
             
-            _logger.LogInformation("Cache invalidated after creating new listing {ListingId}", result.ListingId);
+            _logger.LogInformation("Cache invalidated after creating new listing {ListingId}", result.Data?.Id);
         }
         
         return result;

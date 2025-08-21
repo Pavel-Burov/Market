@@ -214,11 +214,21 @@ public class AccountService : IAccountService
             {
                 Success = true,
                 Message = "Аккаунт успешно добавлен на маркетплейс",
-                ListingId = accountListing.Id.ToString(),
-                ListingUrl = $"https://marketplace.example.com/listings/{accountListing.Id}",
-                Price = request.Price,
-                PriceUsd = priceUsd,
-                Status = "active"
+                Data = new AccountListingCreatedDto
+                {
+                    Id = accountListing.Id,
+                    Title = request.Title,
+                    Price = new MoneyDto(request.Price, "RUB")
+                    {
+                        ExchangeRates = new Dictionary<string, decimal> { { "USD", priceUsd } }
+                    },
+                    Category = ((AccountCategory)request.CategoryId).ToString(),
+                    Status = "pending_review",
+                    ListingUrl = $"https://marketplace.example.com/listings/{accountListing.Id}",
+                    EstimatedApprovalTime = "1-2 business days",
+                    SellerGuidelinesUrl = "https://marketplace.example.com/guidelines"
+                },
+                Status = "pending_review"
             };
         }
         catch (Exception ex)
@@ -295,13 +305,10 @@ public class AccountService : IAccountService
             var epicData = new EpicAccountData
             {
                 Id = Guid.NewGuid(),
-                AccountId = request.AccountCredentials.AccountId,
+                AccountId = request.AccountCredentials.Username ?? request.AccountCredentials.Email ?? "unknown",
                 Email = request.AccountCredentials.Email,
                 Password = request.AccountCredentials.Password,
                 EmailPassword = request.AccountCredentials.EmailPassword,
-                OldEmail = request.AccountCredentials.OldEmail,
-                Token = request.AccountCredentials.Token,
-                Cookies = request.AccountCredentials.Cookies,
                 TotalValue = request.EpicGamesData.TotalValue,
                 TotalGames = request.EpicGamesData.TotalGames,
                 Games = request.EpicGamesData.Games?.Select(g => g.Name).ToList() ?? new List<string>(),
@@ -600,24 +607,64 @@ public class AccountService : IAccountService
                 request.Page,
                 request.PageSize);
 
-            return new SearchResultDto<AccountListingDto>
-            {
-                Items = items.Select(MapToDto),
-                TotalCount = totalCount,
-                Page = request.Page,
-                PageSize = request.PageSize
-            };
+            return new SearchResultDto<AccountListingDto>(
+                items.Select(MapToDto),
+                new SearchMetadataDto
+                {
+                    Pagination = new PaginationInfoDto
+                    {
+                        TotalCount = totalCount,
+                        Page = request.Page,
+                        PageSize = request.PageSize
+                    },
+                    SearchInfo = new SearchInfoDto
+                    {
+                        SearchType = "search",
+                        ResultsFound = totalCount > 0
+                    },
+                    FiltersApplied = new Dictionary<string, object?>
+                    {
+                        ["query"] = request.Query,
+                        ["category"] = request.Category,
+                        ["minPrice"] = request.MinPrice,
+                        ["maxPrice"] = request.MaxPrice,
+                        ["status"] = request.Status,
+                        ["isFeatured"] = request.IsFeatured
+                    },
+                    SortInfo = new SortInfoDto
+                    {
+                        SortBy = request.SortBy ?? "CreatedAt",
+                        SortOrder = request.SortOrder ?? "desc"
+                    },
+                    Performance = new SearchPerformanceDto
+                    {
+                        SearchTimeMs = 0,
+                        TotalTimeMs = 0,
+                        Cached = false
+                    }
+                }
+            );
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Error searching listings with pagination. Query: {Query}, Page: {Page}", request.Query, request.Page);
-            return new SearchResultDto<AccountListingDto>
-            {
-                Items = Enumerable.Empty<AccountListingDto>(),
-                TotalCount = 0,
-                Page = request.Page,
-                PageSize = request.PageSize
-            };
+            return new SearchResultDto<AccountListingDto>(
+                Enumerable.Empty<AccountListingDto>(),
+                new SearchMetadataDto
+                {
+                    Pagination = new PaginationInfoDto
+                    {
+                        TotalCount = 0,
+                        Page = request.Page,
+                        PageSize = request.PageSize
+                    },
+                    SearchInfo = new SearchInfoDto
+                    {
+                        SearchType = "search",
+                        ResultsFound = false
+                    }
+                }
+            );
         }
     }
 
@@ -691,57 +738,121 @@ public class AccountService : IAccountService
 
     private static AccountListingDto MapToDto(AccountListing listing)
     {
+        const decimal usdRate = 90m; // Approximate conversion rate
+        var priceUsd = Math.Round(listing.Price / usdRate, 2);
+        
         return new AccountListingDto
         {
             Id = listing.Id,
             Title = listing.Title,
             Description = listing.Description,
-            Price = listing.Price,
-            Category = listing.Category,
-            Status = listing.Status,
+            Price = new MoneyDto(listing.Price, "RUB")
+            {
+                ExchangeRates = new Dictionary<string, decimal>
+                {
+                    { "USD", priceUsd }
+                }
+            },
+            Category = listing.Category.ToString(),
+            Status = listing.Status.ToString(),
             IsNegotiable = listing.IsNegotiable,
             IsFeatured = listing.IsFeatured,
             CreatedAt = listing.CreatedAt,
             UpdatedAt = listing.UpdatedAt,
-            SellerId = listing.SellerId,
-            SellerName = listing.Seller?.Profile?.FirstName ?? "Unknown",
-            EpicData = listing.EpicData != null ? new EpicAccountDataDto
+            Seller = new SellerInfoDto
             {
-                AccountId = listing.EpicData.AccountId,
-                Email = listing.EpicData.Email,
-                TotalValue = listing.EpicData.TotalValue,
-                TotalGames = listing.EpicData.TotalGames,
-                Games = listing.EpicData.Games,
-                EpicGamesTitles = listing.EpicData.EpicGamesTitles,
-                TotalCostRub = listing.EpicData.TotalCostRub,
-                TotalCostUsd = listing.EpicData.TotalCostUsd,
-                FormattedTotalRub = listing.EpicData.FormattedTotalRub,
-                FormattedTotalUsd = listing.EpicData.FormattedTotalUsd
-            } : null,
-            FortniteData = listing.FortniteData != null ? new FortniteAccountDataDto
+                Id = listing.SellerId,
+                Name = listing.Seller?.Profile?.FirstName ?? listing.Seller?.Email ?? "Unknown",
+                Rating = 4.5m, // TODO: Calculate real rating
+                TotalSales = 10, // TODO: Get real sales count
+                MemberSince = listing.Seller?.CreatedAt ?? DateTime.UtcNow,
+                IsVerified = true // TODO: Check real verification status
+            },
+            AccountData = new AccountDataDto
             {
-                FortniteValue = listing.FortniteData.FortniteValue,
-                TotalItems = listing.FortniteData.TotalItems,
-                OutfitCount = listing.FortniteData.OutfitCount,
-                BackpackCount = listing.FortniteData.BackpackCount,
-                PickaxeCount = listing.FortniteData.PickaxeCount,
-                GliderCount = listing.FortniteData.GliderCount,
-                WrapCount = listing.FortniteData.WrapCount,
-                EmoteCount = listing.FortniteData.EmoteCount,
-                TypeCounts = listing.FortniteData.TypeCounts,
-                Items = listing.FortniteData.Items.Select(item => new FortniteItemDto
+                Type = listing.Category == AccountCategory.Fortnite ? "fortnite" : "epic_games",
+                Credentials = new AccountCredentialsDto
                 {
-                    ItemId = item.ItemId,
-                    Name = item.Name,
-                    Rarity = item.Rarity,
-                    Type = item.Type,
-                    IconUrl = item.IconUrl,
-                    Description = item.Description,
-                    Value = item.Value
-                }).ToList()
-            } : null,
-            Screenshots = listing.Screenshots.Select(s => s.Url).ToList(),
-            Tags = listing.Tags.Select(t => t.Name).ToList()
+                    Username = listing.EpicData?.AccountId,
+                    Email = listing.EpicData?.Email,
+                    // Note: Don't expose passwords in DTO
+                    TwoFactorEnabled = false // TODO: Get real 2FA status
+                },
+                Fortnite = listing.FortniteData != null ? new FortniteAccountDataDto
+                {
+                    Value = new MoneyDto(listing.FortniteData.FortniteValue, "USD"),
+                    TotalItems = listing.FortniteData.TotalItems,
+                    ItemCounts = listing.FortniteData.TypeCounts ?? new Dictionary<string, int>(),
+                    Items = listing.FortniteData.Items?.Select(item => new FortniteItemDto
+                    {
+                        ItemId = item.ItemId,
+                        Name = item.Name,
+                        Rarity = item.Rarity,
+                        Type = item.Type,
+                        IconUrl = item.IconUrl,
+                        Description = item.Description,
+                        Value = item.Value
+                    }).ToList() ?? new List<FortniteItemDto>(),
+                    Stats = new FortniteAccountStats
+                    {
+                        Level = 0, // TODO: Store in database
+                        Wins = 0, // TODO: Store in database
+                        Kills = 0, // TODO: Store in database
+                        MatchesPlayed = 0, // TODO: Store in database
+                        KdRatio = 0, // TODO: Store in database
+                        WinRate = 0 // TODO: Store in database
+                    },
+                    BattlePass = new FortniteBattlePassDto
+                    {
+                        Season = 0, // TODO: Store in database
+                        Tier = 0, // TODO: Store in database
+                        IsPurchased = false, // TODO: Store in database
+                        CompletedSeasons = new List<int>()
+                    },
+                    Currencies = new FortniteCurrenciesDto
+                    {
+                        VBucks = 0, // TODO: Store in database
+                        BattleStars = 0,
+                        SeasonalXp = 0
+                    }
+                } : null,
+                EpicGames = listing.EpicData != null ? new EpicAccountDataDto
+                {
+                    Value = new MoneyDto(listing.EpicData.TotalValue, "USD"),
+                    TotalGames = listing.EpicData.TotalGames,
+                    Games = listing.EpicData.Games?.Select(game => new EpicGameDto
+                    {
+                        Title = game,
+                        Value = new MoneyDto(0, "USD") // TODO: Calculate individual game values
+                    }).ToList() ?? new List<EpicGameDto>(),
+                    Stats = new EpicAccountStats
+                    {
+                        TotalAchievements = 0, // TODO: Store in database
+                        TotalPlaytimeHours = 0, // TODO: Store in database
+                        AccountLevel = 1, // TODO: Store in database
+                        FriendsCount = 0 // TODO: Store in database
+                    }
+                } : null
+            },
+            Media = new AccountMediaDto
+            {
+                Screenshots = listing.Screenshots?.Select(s => new MediaFileDto
+                {
+                    Url = s.Url,
+                    Title = "Screenshot",
+                    Description = s.Description
+                }).ToList() ?? new List<MediaFileDto>(),
+                Videos = new List<MediaFileDto>(),
+                Thumbnail = listing.Screenshots?.FirstOrDefault()?.Url
+            },
+            Metadata = new AccountMetadataDto
+            {
+                Tags = listing.Tags?.Select(t => t.Name).ToList() ?? new List<string>(),
+                ViewCount = 0, // TODO: Implement view tracking
+                FavoriteCount = 0, // TODO: Implement favorites
+                VerificationStatus = "verified", // TODO: Real verification
+                QualityScore = 8.5m // TODO: Calculate quality score
+            }
         };
     }
 
@@ -761,24 +872,62 @@ public class AccountService : IAccountService
                 request.Page,
                 request.PageSize);
 
-            return new SearchResultDto<AccountListingDto>
-            {
-                Items = items.Select(MapToDto),
-                TotalCount = totalCount,
-                Page = request.Page,
-                PageSize = request.PageSize
-            };
+            return new SearchResultDto<AccountListingDto>(
+                items.Select(MapToDto),
+                new SearchMetadataDto
+                {
+                    Pagination = new PaginationInfoDto
+                    {
+                        TotalCount = totalCount,
+                        Page = request.Page,
+                        PageSize = request.PageSize
+                    },
+                    SearchInfo = new SearchInfoDto
+                    {
+                        SearchType = "catalog",
+                        ResultsFound = totalCount > 0
+                    },
+                    FiltersApplied = new Dictionary<string, object?>
+                    {
+                        ["category"] = request.Category,
+                        ["minPrice"] = request.MinPrice,
+                        ["maxPrice"] = request.MaxPrice,
+                        ["isFeatured"] = request.IsFeatured
+                    },
+                    SortInfo = new SortInfoDto
+                    {
+                        SortBy = request.SortBy ?? "CreatedAt",
+                        SortOrder = request.SortOrder ?? "desc"
+                    },
+                    Performance = new SearchPerformanceDto
+                    {
+                        SearchTimeMs = 0,
+                        TotalTimeMs = 0,
+                        Cached = false
+                    }
+                }
+            );
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Error getting catalog with pagination. Page: {Page}", request.Page);
-            return new SearchResultDto<AccountListingDto>
-            {
-                Items = Enumerable.Empty<AccountListingDto>(),
-                TotalCount = 0,
-                Page = request.Page,
-                PageSize = request.PageSize
-            };
+            return new SearchResultDto<AccountListingDto>(
+                Enumerable.Empty<AccountListingDto>(),
+                new SearchMetadataDto
+                {
+                    Pagination = new PaginationInfoDto
+                    {
+                        TotalCount = 0,
+                        Page = request.Page,
+                        PageSize = request.PageSize
+                    },
+                    SearchInfo = new SearchInfoDto
+                    {
+                        SearchType = "catalog",
+                        ResultsFound = false
+                    }
+                }
+            );
         }
     }
 
@@ -798,24 +947,62 @@ public class AccountService : IAccountService
                 request.Page,
                 request.PageSize);
 
-            return new SearchResultDto<AccountListingDto>
-            {
-                Items = items.Select(MapToDto),
-                TotalCount = totalCount,
-                Page = request.Page,
-                PageSize = request.PageSize
-            };
+            return new SearchResultDto<AccountListingDto>(
+                items.Select(MapToDto),
+                new SearchMetadataDto
+                {
+                    Pagination = new PaginationInfoDto
+                    {
+                        TotalCount = totalCount,
+                        Page = request.Page,
+                        PageSize = request.PageSize
+                    },
+                    SearchInfo = new SearchInfoDto
+                    {
+                        SearchType = "featured",
+                        ResultsFound = totalCount > 0
+                    },
+                    FiltersApplied = new Dictionary<string, object?>
+                    {
+                        ["category"] = request.Category,
+                        ["minPrice"] = request.MinPrice,
+                        ["maxPrice"] = request.MaxPrice,
+                        ["isFeatured"] = true
+                    },
+                    SortInfo = new SortInfoDto
+                    {
+                        SortBy = request.SortBy ?? "CreatedAt",
+                        SortOrder = request.SortOrder ?? "desc"
+                    },
+                    Performance = new SearchPerformanceDto
+                    {
+                        SearchTimeMs = 0,
+                        TotalTimeMs = 0,
+                        Cached = false
+                    }
+                }
+            );
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Error getting featured accounts with pagination. Page: {Page}", request.Page);
-            return new SearchResultDto<AccountListingDto>
-            {
-                Items = Enumerable.Empty<AccountListingDto>(),
-                TotalCount = 0,
-                Page = request.Page,
-                PageSize = request.PageSize
-            };
+            return new SearchResultDto<AccountListingDto>(
+                Enumerable.Empty<AccountListingDto>(),
+                new SearchMetadataDto
+                {
+                    Pagination = new PaginationInfoDto
+                    {
+                        TotalCount = 0,
+                        Page = request.Page,
+                        PageSize = request.PageSize
+                    },
+                    SearchInfo = new SearchInfoDto
+                    {
+                        SearchType = "featured",
+                        ResultsFound = false
+                    }
+                }
+            );
         }
     }
 

@@ -121,10 +121,10 @@ public class AccountsControllerTests
         {
             // If successful, verify the response structure
             Assert.IsTrue(result.Success);
-            Assert.IsNotNull(result.ListingId);
-            Assert.IsNotNull(result.ListingUrl);
-            Assert.AreEqual("Pending", result.Status);
-            Assert.AreEqual("Account listing created successfully", result.Message);
+            Assert.IsNotNull(result.Data?.Id);
+            Assert.IsNotNull(result.Data?.ListingUrl);
+            Assert.AreEqual("pending_review", result.Status);
+            Assert.AreEqual("Аккаунт успешно добавлен на маркетплейс", result.Message);
         }
         else
         {
@@ -298,10 +298,10 @@ public class AccountsControllerTests
             var result = JsonConvert.DeserializeObject<SearchResultDto<AccountListingDto>>(responseContent);
 
             Assert.IsNotNull(result);
-            Assert.IsNotNull(result.Items);
-            Assert.IsTrue(result.Page >= 1);
-            Assert.IsTrue(result.PageSize > 0);
-            Assert.IsTrue(result.TotalCount >= 0);
+            Assert.IsNotNull(result.Data?.Items);
+            Assert.IsTrue(result.Data?.Metadata.Pagination.Page >= 1);
+            Assert.IsTrue(result.Data?.Metadata.Pagination.PageSize > 0);
+            Assert.IsTrue(result.Data?.Metadata.Pagination.TotalCount >= 0);
         }
     }
 

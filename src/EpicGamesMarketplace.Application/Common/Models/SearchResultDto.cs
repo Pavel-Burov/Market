@@ -83,7 +83,7 @@ public class PaginationInfoDto
     public bool HasPreviousPage => Page > 1;
     
     [JsonPropertyName("items_from")]
-    public int ItemsFrom => PageSize > 0 ? (Page - 1) * PageSize + 1 : 0;
+    public int ItemsFrom => TotalCount > 0 && PageSize > 0 ? (Page - 1) * PageSize + 1 : 0;
     
     [JsonPropertyName("items_to")]
     public int ItemsTo => Math.Min(Page * PageSize, TotalCount);

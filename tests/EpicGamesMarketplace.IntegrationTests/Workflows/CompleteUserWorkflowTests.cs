@@ -84,7 +84,7 @@ public class CompleteUserWorkflowTests
             Assert.IsTrue(authResult.Success, "Registration should succeed");
             Assert.IsNotNull(authResult.AccessToken, "Should receive access token");
             Assert.IsNotNull(authResult.RefreshToken, "Should receive refresh token");
-            Assert.IsNotNull(authResult.UserId, "Should receive user ID");
+            Assert.IsNotNull(authResult.Data?.User.Id, "Should receive user ID");
 
             // Step 2: User Login (Requirement 2.1)
             var loginRequest = new LoginRequest
@@ -216,7 +216,7 @@ public class CompleteUserWorkflowTests
             // Step 3: Create Account Listing via API (Requirement 5.1, 5.2)
             var createListingRequest = new CreateAccountListingRequest
             {
-                SellerId = loginResult.UserId.Value.ToString(),
+                SellerId = loginResult.Data?.User.Id.ToString() ?? "",
                 Title = "Premium Fortnite Account - Seller Workflow Test",
                 Description = "High-value account with rare skins and items",
                 AccountId = $"seller-test-{Guid.NewGuid()}",
@@ -300,8 +300,8 @@ public class CompleteUserWorkflowTests
 
                 Assert.IsNotNull(listingResult, "Should receive listing response");
                 Assert.IsTrue(listingResult.Success, "Listing creation should succeed");
-                Assert.IsNotNull(listingResult.ListingId, "Should receive listing ID");
-                Assert.IsNotNull(listingResult.ListingUrl, "Should receive listing URL");
+                Assert.IsNotNull(listingResult.Data?.Id, "Should receive listing ID");
+                Assert.IsNotNull(listingResult.Data?.ListingUrl, "Should receive listing URL");
                 Assert.AreEqual("Pending", listingResult.Status, "New listing should be pending");
             }
 

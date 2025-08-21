@@ -87,7 +87,7 @@ public class AuthServiceTests
         Assert.IsTrue(result.Success);
         Assert.AreEqual("access-token", result.AccessToken);
         Assert.AreEqual("refresh-token", result.RefreshToken);
-        Assert.IsNotNull(result.UserId);
+        Assert.IsNotNull(result.Data?.User.Id);
 
         // Verify user was created with correct properties (Requirements 1.1, 1.2, 7.1)
         _userRepositoryMock.Verify(r => r.AddAsync(It.Is<User>(u => 
@@ -190,7 +190,7 @@ public class AuthServiceTests
         Assert.IsTrue(result.Success);
         Assert.AreEqual("access-token", result.AccessToken);
         Assert.AreEqual("refresh-token", result.RefreshToken);
-        Assert.AreEqual(user.Id, result.UserId);
+        Assert.AreEqual(user.Id, result.Data?.User.Id);
 
         _refreshTokenRepositoryMock.Verify(r => r.AddAsync(It.IsAny<RefreshToken>()), Times.Once);
     }
@@ -294,7 +294,7 @@ public class AuthServiceTests
         Assert.IsTrue(result.Success);
         Assert.AreEqual("new-access-token", result.AccessToken);
         Assert.AreEqual("new-refresh-token", result.RefreshToken);
-        Assert.AreEqual(user.Id, result.UserId);
+        Assert.AreEqual(user.Id, result.Data?.User.Id);
 
         // Verify old token was revoked
         _refreshTokenRepositoryMock.Verify(r => r.UpdateAsync(It.Is<RefreshToken>(t => 
