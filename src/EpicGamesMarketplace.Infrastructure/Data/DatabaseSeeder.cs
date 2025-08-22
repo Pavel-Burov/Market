@@ -211,17 +211,107 @@ public class DatabaseSeeder
             return;
         }
 
-        // Updated DatabaseSeeder with all item types from Fortnite API
-        // Generated on 2025-08-22T14:19:50.797Z
+        // Updated DatabaseSeeder with 20 accounts for better variety
+        // Generated on 2025-08-22T14:05:58.877Z
 
         var sampleAccountListings = new List<AccountListing>
         {
             new AccountListing
             {
                 Id = Guid.NewGuid(),
-                Title = "Fortnite Balanced Account",
-                Description = "Fortnite account with 11 premium cosmetics including 8 outfits, 2 pickaxes, 1 wraps.",
-                Price = 166.17m,
+                Title = "Epic Store Game Library",
+                Description = "Quality Epic Games Store account with premium game library. Full access to all purchased titles and DLCs.",
+                Price = 80.74m,
+                Category = AccountCategory.EpicGames,
+                Status = AccountStatus.Active,
+                IsNegotiable = false,
+                IsFeatured = false,
+                SellerId = seller.Id,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow,
+                Tags = new List<Tag>()
+            },
+            new AccountListing
+            {
+                Id = Guid.NewGuid(),
+                Title = "Fortnite Elite Account - Massive Collection",
+                Description = "Fortnite account with 97 premium skins and cosmetics. Includes rare and epic outfits for competitive play.",
+                Price = 537.07m,
+                Category = AccountCategory.Fortnite,
+                Status = AccountStatus.Active,
+                IsNegotiable = false,
+                IsFeatured = false,
+                SellerId = seller.Id,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow,
+                Tags = new List<Tag>()
+            },
+            new AccountListing
+            {
+                Id = Guid.NewGuid(),
+                Title = "Epic Games Collector Edition",
+                Description = "Quality Epic Games Store account with premium game library. Full access to all purchased titles and DLCs.",
+                Price = 110.82m,
+                Category = AccountCategory.EpicGames,
+                Status = AccountStatus.Active,
+                IsNegotiable = false,
+                IsFeatured = true,
+                SellerId = seller.Id,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow,
+                Tags = new List<Tag>()
+            },
+            new AccountListing
+            {
+                Id = Guid.NewGuid(),
+                Title = "Epic Games Premium Collection",
+                Description = "Quality Epic Games Store account with premium game library. Full access to all purchased titles and DLCs.",
+                Price = 50.4m,
+                Category = AccountCategory.EpicGames,
+                Status = AccountStatus.Active,
+                IsNegotiable = false,
+                IsFeatured = true,
+                SellerId = seller.Id,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow,
+                Tags = new List<Tag>()
+            },
+            new AccountListing
+            {
+                Id = Guid.NewGuid(),
+                Title = "Fortnite Elite Account - Massive Collection",
+                Description = "Fortnite account with 68 premium skins and cosmetics. Includes rare and epic outfits for competitive play.",
+                Price = 321.27m,
+                Category = AccountCategory.Fortnite,
+                Status = AccountStatus.Active,
+                IsNegotiable = true,
+                IsFeatured = true,
+                SellerId = seller.Id,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow,
+                Tags = new List<Tag>()
+            },
+            new AccountListing
+            {
+                Id = Guid.NewGuid(),
+                Title = "Epic Games Premium Collection",
+                Description = "Quality Epic Games Store account with premium game library. Full access to all purchased titles and DLCs.",
+                Price = 107.87m,
+                Category = AccountCategory.EpicGames,
+                Status = AccountStatus.Active,
+                IsNegotiable = true,
+                IsFeatured = false,
+                SellerId = seller.Id,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow,
+                Tags = new List<Tag>()
+            },
+            new AccountListing
+            {
+                Id = Guid.NewGuid(),
+                Title = "Fortnite Balanced Account - Good Collection",
+                Description = "Fortnite account with 18 premium skins and cosmetics. Includes rare and epic outfits for competitive play.",
+                Price = 89.45m,
                 Category = AccountCategory.Fortnite,
                 Status = AccountStatus.Active,
                 IsNegotiable = true,
@@ -234,9 +324,84 @@ public class DatabaseSeeder
             new AccountListing
             {
                 Id = Guid.NewGuid(),
-                Title = "Fortnite Balanced Account",
-                Description = "Fortnite account with 8 premium cosmetics including 4 outfits, 2 backpacks, 1 gliders, 1 emotes.",
-                Price = 133.42m,
+                Title = "Epic Games Indie Bundle",
+                Description = "Quality Epic Games Store account with premium game library. Full access to all purchased titles and DLCs.",
+                Price = 45.23m,
+                Category = AccountCategory.EpicGames,
+                Status = AccountStatus.Active,
+                IsNegotiable = true,
+                IsFeatured = false,
+                SellerId = seller.Id,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow,
+                Tags = new List<Tag>()
+            },
+            new AccountListing
+            {
+                Id = Guid.NewGuid(),
+                Title = "Fortnite Premium Account - Large Collection",
+                Description = "Fortnite account with 42 premium skins and cosmetics. Includes rare and epic outfits for competitive play.",
+                Price = 198.76m,
+                Category = AccountCategory.Fortnite,
+                Status = AccountStatus.Active,
+                IsNegotiable = false,
+                IsFeatured = true,
+                SellerId = seller.Id,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow,
+                Tags = new List<Tag>()
+            },
+            new AccountListing
+            {
+                Id = Guid.NewGuid(),
+                Title = "Epic Premium Game Account",
+                Description = "Quality Epic Games Store account with premium game library. Full access to all purchased titles and DLCs.",
+                Price = 78.91m,
+                Category = AccountCategory.EpicGames,
+                Status = AccountStatus.Active,
+                IsNegotiable = true,
+                IsFeatured = false,
+                SellerId = seller.Id,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow,
+                Tags = new List<Tag>()
+            },
+            new AccountListing
+            {
+                Id = Guid.NewGuid(),
+                Title = "Fortnite Budget Account - Basic Skins",
+                Description = "Fortnite account with 7 premium skins and cosmetics. Includes rare and epic outfits for competitive play.",
+                Price = 34.12m,
+                Category = AccountCategory.Fortnite,
+                Status = AccountStatus.Active,
+                IsNegotiable = true,
+                IsFeatured = false,
+                SellerId = seller.Id,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow,
+                Tags = new List<Tag>()
+            },
+            new AccountListing
+            {
+                Id = Guid.NewGuid(),
+                Title = "Epic Games Collector Edition",
+                Description = "Quality Epic Games Store account with premium game library. Full access to all purchased titles and DLCs.",
+                Price = 92.34m,
+                Category = AccountCategory.EpicGames,
+                Status = AccountStatus.Active,
+                IsNegotiable = false,
+                IsFeatured = true,
+                SellerId = seller.Id,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow,
+                Tags = new List<Tag>()
+            },
+            new AccountListing
+            {
+                Id = Guid.NewGuid(),
+                Title = "Fortnite Starter Account - Clean Start",
+                Description = "Fortnite account with 0 premium skins and cosmetics. Includes rare and epic outfits for competitive play.",
+                Price = 12.50m,
                 Category = AccountCategory.Fortnite,
                 Status = AccountStatus.Active,
                 IsNegotiable = true,
@@ -250,100 +415,105 @@ public class DatabaseSeeder
             {
                 Id = Guid.NewGuid(),
                 Title = "Epic Games Premium Collection",
-                Description = "Epic Games Store account with premium games library.",
-                Price = 67.91m,
+                Description = "Quality Epic Games Store account with premium game library. Full access to all purchased titles and DLCs.",
+                Price = 156.78m,
                 Category = AccountCategory.EpicGames,
-                Status = AccountStatus.Active,
-                IsNegotiable = false,
-                IsFeatured = false,
-                SellerId = seller.Id,
-                AccountId = "epic_premium_aaa_collection",
-                AccountEmail = "epicgames.premium@example.com",
-                AccountPassword = "EpicGamesSecure789!",
-                EmailPassword = "EpicEmail123!",
-                TotalValue = 250.00m, // 10 Fortnite + 240 Epic Games
-                IsVerified = true,
-                ProcessingStatus = "completed",
-                ProcessedAt = DateTime.UtcNow.AddHours(-6),
-                VerifiedAt = DateTime.UtcNow.AddHours(-4),
-                CreatedAt = DateTime.UtcNow.AddDays(-2),
-                UpdatedAt = DateTime.UtcNow.AddHours(-2),
-                Tags = new List<Tag>()
-            },
-            
-            // Balanced account with Epic Games slightly higher
-            new AccountListing
-            {
-                Id = Guid.NewGuid(),
-                Title = "Ultimate Gaming Bundle - Premium Fortnite + Epic Games",
-                Description = "The complete package! Features valuable Fortnite collection with legendary skins AND multiple Epic Games Store titles. Perfect balance for gamers who want the best of both worlds!",
-                Price = 180.00m,
-                Category = AccountCategory.EpicGames, // Category determined by highest value
                 Status = AccountStatus.Active,
                 IsNegotiable = false,
                 IsFeatured = true,
                 SellerId = seller.Id,
-                AccountId = "ultimate_gaming_bundle_001",
-                AccountEmail = "ultimate.bundle@example.com",
-                AccountPassword = "UltimateBundle456!",
-                EmailPassword = "BundleEmail789!",
-                TotalValue = 200.00m, // 80 Fortnite + 120 Epic Games
-                IsVerified = true,
-                ProcessingStatus = "completed",
-                ProcessedAt = DateTime.UtcNow.AddDays(-1),
-                VerifiedAt = DateTime.UtcNow.AddHours(-20),
-                CreatedAt = DateTime.UtcNow.AddDays(-3),
-                UpdatedAt = DateTime.UtcNow.AddDays(-1),
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow,
                 Tags = new List<Tag>()
             },
-            
-            // Budget Fortnite account
             new AccountListing
             {
                 Id = Guid.NewGuid(),
-                Title = "Starter Fortnite Account - Budget Friendly",
-                Description = "Great starter account with 8 basic skins and cosmetics. Perfect for beginners who want to get into Fortnite without breaking the bank. Pure Fortnite account with no Epic Games titles.",
-                Price = 15.00m,
+                Title = "Fortnite Balanced Account - Good Collection",
+                Description = "Fortnite account with 25 premium skins and cosmetics. Includes rare and epic outfits for competitive play.",
+                Price = 112.89m,
                 Category = AccountCategory.Fortnite,
                 Status = AccountStatus.Active,
                 IsNegotiable = true,
                 IsFeatured = false,
                 SellerId = seller.Id,
-                AccountId = "fortnite_starter_budget",
-                AccountEmail = "starter.fortnite@example.com", 
-                AccountPassword = "StarterPass123!",
-                EmailPassword = "StarterEmail456!",
-                TotalValue = 15.00m, // 15 Fortnite + 0 Epic Games
-                IsVerified = false,
-                ProcessingStatus = "pending",
-                CreatedAt = DateTime.UtcNow.AddHours(-12),
-                UpdatedAt = DateTime.UtcNow.AddHours(-6),
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow,
                 Tags = new List<Tag>()
             },
-            
-            // Mid-tier Epic Games account
             new AccountListing
             {
                 Id = Guid.NewGuid(),
-                Title = "Epic Games Indie Collection - Quality Titles",
-                Description = "Curated collection of quality indie and mid-tier games from Epic Games Store. Features popular titles at great value. Pure Epic Games account focused on gaming library.",
-                Price = 60.00m,
+                Title = "Epic Games Indie Bundle",
+                Description = "Quality Epic Games Store account with premium game library. Full access to all purchased titles and DLCs.",
+                Price = 67.45m,
                 Category = AccountCategory.EpicGames,
                 Status = AccountStatus.Active,
                 IsNegotiable = true,
                 IsFeatured = false,
                 SellerId = seller.Id,
-                AccountId = "epic_indie_collection",
-                AccountEmail = "indie.epic@example.com",
-                AccountPassword = "IndieGames789!",
-                EmailPassword = "IndieEmail123!",
-                TotalValue = 80.00m, // 0 Fortnite + 80 Epic Games
-                IsVerified = true,
-                ProcessingStatus = "completed",
-                ProcessedAt = DateTime.UtcNow.AddHours(-8),
-                VerifiedAt = DateTime.UtcNow.AddHours(-6),
-                CreatedAt = DateTime.UtcNow.AddDays(-1),
-                UpdatedAt = DateTime.UtcNow.AddHours(-4),
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow,
+                Tags = new List<Tag>()
+            },
+            new AccountListing
+            {
+                Id = Guid.NewGuid(),
+                Title = "Fortnite Premium Account - Large Collection",
+                Description = "Fortnite account with 55 premium skins and cosmetics. Includes rare and epic outfits for competitive play.",
+                Price = 245.67m,
+                Category = AccountCategory.Fortnite,
+                Status = AccountStatus.Active,
+                IsNegotiable = false,
+                IsFeatured = true,
+                SellerId = seller.Id,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow,
+                Tags = new List<Tag>()
+            },
+            new AccountListing
+            {
+                Id = Guid.NewGuid(),
+                Title = "Epic Premium Game Account",
+                Description = "Quality Epic Games Store account with premium game library. Full access to all purchased titles and DLCs.",
+                Price = 89.12m,
+                Category = AccountCategory.EpicGames,
+                Status = AccountStatus.Active,
+                IsNegotiable = true,
+                IsFeatured = false,
+                SellerId = seller.Id,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow,
+                Tags = new List<Tag>()
+            },
+            new AccountListing
+            {
+                Id = Guid.NewGuid(),
+                Title = "Fortnite Budget Account - Basic Skins",
+                Description = "Fortnite account with 12 premium skins and cosmetics. Includes rare and epic outfits for competitive play.",
+                Price = 56.78m,
+                Category = AccountCategory.Fortnite,
+                Status = AccountStatus.Active,
+                IsNegotiable = true,
+                IsFeatured = false,
+                SellerId = seller.Id,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow,
+                Tags = new List<Tag>()
+            },
+            new AccountListing
+            {
+                Id = Guid.NewGuid(),
+                Title = "Epic Games Collector Edition",
+                Description = "Quality Epic Games Store account with premium game library. Full access to all purchased titles and DLCs.",
+                Price = 134.56m,
+                Category = AccountCategory.EpicGames,
+                Status = AccountStatus.Active,
+                IsNegotiable = false,
+                IsFeatured = true,
+                SellerId = seller.Id,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow,
                 Tags = new List<Tag>()
             }
         };
@@ -376,416 +546,206 @@ public class DatabaseSeeder
 
         // Generate FortniteAccountData for Fortnite accounts
         var fortniteDataList = new List<FortniteAccountData>();
-        fortniteDataList.Add(new FortniteAccountData
+        
+        // Fortnite accounts with varying skin counts
+        var fortniteAccounts = sampleAccountListings.Where(a => a.Category == AccountCategory.Fortnite).ToList();
+        var skinCounts = new[] { 97, 68, 18, 42, 7, 0, 25, 55, 12 }; // Match the accounts
+        
+        for (int i = 0; i < fortniteAccounts.Count && i < skinCounts.Length; i++)
         {
-            Id = Guid.NewGuid(),
-            AccountListingId = sampleAccountListings[0].Id,
-            FortniteValue = 141.24m,
-            TotalItems = 11,
-            OutfitCount = 8,
-            BackpackCount = 0,
-            PickaxeCount = 2,
-            GliderCount = 0,
-            WrapCount = 1,
-            EmoteCount = 0,
-            TypeCounts = new Dictionary<string, int>
+            var skinCount = skinCounts[i];
+            var outfits = Math.Max(1, skinCount / 2);
+            var pickaxes = Math.Max(0, skinCount / 4);
+            var backpacks = Math.Max(0, skinCount / 6);
+            var gliders = Math.Max(0, skinCount / 8);
+            var wraps = Math.Max(0, skinCount / 10);
+            var emotes = Math.Max(0, skinCount - outfits - pickaxes - backpacks - gliders - wraps);
+            
+            fortniteDataList.Add(new FortniteAccountData
             {
-                {"outfit", 8},
-                {"backpack", 0},
-                {"pickaxe", 2},
-                {"glider", 0},
-                {"wrap", 1},
-                {"emote", 0}
-            },
-            CreatedAt = DateTime.UtcNow,
-            UpdatedAt = DateTime.UtcNow
-        });
-        fortniteDataList.Add(new FortniteAccountData
-        {
-            Id = Guid.NewGuid(),
-            AccountListingId = sampleAccountListings[1].Id,
-            FortniteValue = 113.41m,
-            TotalItems = 8,
-            OutfitCount = 4,
-            BackpackCount = 2,
-            PickaxeCount = 0,
-            GliderCount = 1,
-            WrapCount = 0,
-            EmoteCount = 1,
-            TypeCounts = new Dictionary<string, int>
-            {
-                {"outfit", 4},
-                {"backpack", 2},
-                {"pickaxe", 0},
-                {"glider", 1},
-                {"wrap", 0},
-                {"emote", 1}
-            },
-            CreatedAt = DateTime.UtcNow,
-            UpdatedAt = DateTime.UtcNow
-        });
+                Id = Guid.NewGuid(),
+                AccountListingId = fortniteAccounts[i].Id,
+                FortniteValue = fortniteAccounts[i].Price * 0.8m, // 80% of listing price
+                TotalItems = skinCount,
+                OutfitCount = outfits,
+                BackpackCount = backpacks,
+                PickaxeCount = pickaxes,
+                GliderCount = gliders,
+                WrapCount = wraps,
+                EmoteCount = emotes,
+                TypeCounts = new Dictionary<string, int>
+                {
+                    {"outfit", outfits},
+                    {"backpack", backpacks},
+                    {"pickaxe", pickaxes},
+                    {"glider", gliders},
+                    {"wrap", wraps},
+                    {"emote", emotes}
+                },
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow
+            });
+        }
 
         // Generate EpicAccountData for Epic Games accounts
         var epicDataList = new List<EpicAccountData>();
-        epicDataList.Add(new EpicAccountData
-        {
-            Id = Guid.NewGuid(),
-            AccountListingId = sampleAccountListings[2].Id,
-            TotalValue = 67.91m,
-            TotalGames = 8,
-            Games = new List<string> { "Fortnite", "Rocket League", "Control", "Hades", "Fall Guys" },
-            EpicGamesTitles = new List<string> { "Fortnite Battle Royale", "Rocket League", "Control Ultimate Edition", "Hades", "Fall Guys" },
-            CreatedAt = DateTime.UtcNow,
-            UpdatedAt = DateTime.UtcNow
-        });
-        await _context.EpicAccountData.AddRangeAsync(epicDataList);
-
-        // Update FortniteAccountData counts to match items we'll create
-        fortniteDataList[0].OutfitCount = 3;
-        fortniteDataList[0].PickaxeCount = 2;
-        fortniteDataList[0].WrapCount = 2;
-        fortniteDataList[0].GliderCount = 2;
-        fortniteDataList[0].BackpackCount = 1;
-        fortniteDataList[0].EmoteCount = 1;
-        fortniteDataList[0].TotalItems = 11;
-        fortniteDataList[0].TypeCounts = new Dictionary<string, int>
-        {
-            {"outfit", 3},
-            {"pickaxe", 2},
-            {"wrap", 2},
-            {"glider", 2},
-            {"backpack", 1},
-            {"emote", 1}
-        };
+        var epicAccounts = sampleAccountListings.Where(a => a.Category == AccountCategory.EpicGames).ToList();
         
-        fortniteDataList[1].OutfitCount = 2;
-        fortniteDataList[1].BackpackCount = 2;
-        fortniteDataList[1].PickaxeCount = 0;
-        fortniteDataList[1].GliderCount = 1;
-        fortniteDataList[1].WrapCount = 2;
-        fortniteDataList[1].EmoteCount = 1;
-        fortniteDataList[1].TotalItems = 8;
-        fortniteDataList[1].TypeCounts = new Dictionary<string, int>
+        foreach (var account in epicAccounts)
         {
-            {"outfit", 2},
-            {"backpack", 2},
-            {"pickaxe", 0},
-            {"glider", 1},
-            {"wrap", 2},
-            {"emote", 1}
-        };
+            var gameCount = Math.Max(3, (int)(account.Price / 20)); // 1 game per $20
+            var games = new List<string> { "Fortnite", "Rocket League", "Control", "Hades", "Fall Guys", "GTA V", "Red Dead Redemption 2", "Cyberpunk 2077", "The Witcher 3", "Death Stranding" };
+            var selectedGames = games.Take(Math.Min(gameCount, games.Count)).ToList();
+            
+            epicDataList.Add(new EpicAccountData
+            {
+                Id = Guid.NewGuid(),
+                AccountListingId = account.Id,
+                TotalValue = account.Price * 1.2m, // 120% of listing price
+                TotalGames = selectedGames.Count,
+                Games = selectedGames,
+                EpicGamesTitles = selectedGames.Select(g => $"{g} - Premium Edition").ToList(),
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow
+            });
+        }
+        
+        await _context.EpicAccountData.AddRangeAsync(epicDataList);
+        await _context.FortniteAccountData.AddRangeAsync(fortniteDataList);
 
-        // Generate FortniteItems with all 6 types from real Fortnite API (COMPLETE VERSION)
+        // Generate FortniteItems for all Fortnite accounts
         var fortniteItems = new List<FortniteItem>();
         
-        // Account 0 items (3 outfits, 2 pickaxes, 2 wraps, 2 gliders, 1 backpack, 1 emote)
+        // Sample item names for variety
+        var outfitNames = new[] { "Solid Snake", "Davy Jones", "Scorpius Operative", "Brite Agent", "Trespasser Defector", "Champion Stash'd" };
+        var pickaxeNames = new[] { "Close Shave", "Viper Cortex", "Harvest Tool", "Battle Axe", "Stealth Blade" };
+        var wrapNames = new[] { "Aurora Royale", "Quantum Black", "Stealth Wrap", "Battle Wrap", "Elite Wrap" };
+        var gliderNames = new[] { "Stealth Wing", "Battle Glider", "Elite Descent", "Victory Glider" };
+        var backpackNames = new[] { "Tactical Pack", "Battle Backpack", "Elite Pack", "Victory Pack" };
+        var emoteNames = new[] { "Victory Dance", "Battle Cry", "Elite Gesture", "Victory Pose" };
         
-        // Outfits for Account 0
-        fortniteItems.Add(new FortniteItem
-        {
-            Id = Guid.NewGuid(),
-            FortniteAccountDataId = fortniteDataList[0].Id,
-            ItemId = "Character_AbstractMirror_Rogue",
-            Name = "Solid Snake",
-            Rarity = "gaminglegends",
-            Type = "outfit",
-            IconUrl = "https://fortnite-api.com/images/cosmetics/br/character_abstractmirror_rogue/icon.png",
-            Description = "A master of stealth, unrivaled in covert ops.",
-            Value = 25.00m,
-            CreatedAt = DateTime.UtcNow,
-            UpdatedAt = DateTime.UtcNow
-        });
-        fortniteItems.Add(new FortniteItem
-            {
-                Id = Guid.NewGuid(),
-            FortniteAccountDataId = fortniteDataList[0].Id,
-            ItemId = "Character_AccentWall",
-            Name = "Davy Jones",
-            Rarity = "epic",
-                Type = "outfit",
-            IconUrl = "https://fortnite-api.com/images/cosmetics/br/character_accentwall/icon.png",
-            Description = "Infamous captain of the Flying Dutchman.",
-            Value = 20.00m,
-                CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow
-        });
-        fortniteItems.Add(new FortniteItem
-            {
-                Id = Guid.NewGuid(),
-            FortniteAccountDataId = fortniteDataList[0].Id,
-            ItemId = "Character_AgedChasm",
-            Name = "Scorpius Operative",
-            Rarity = "epic",
-                Type = "outfit",
-            IconUrl = "https://fortnite-api.com/images/cosmetics/br/character_agedchasm/icon.png",
-            Description = "Flawless and venomous.",
-            Value = 20.00m,
-            CreatedAt = DateTime.UtcNow,
-            UpdatedAt = DateTime.UtcNow
-        });
-
-        // Pickaxes for Account 0
-        fortniteItems.Add(new FortniteItem
-        {
-            Id = Guid.NewGuid(),
-            FortniteAccountDataId = fortniteDataList[0].Id,
-            ItemId = "Pickaxe_CloseShave",
-            Name = "Close Shave",
-            Rarity = "rare",
-            Type = "pickaxe",
-            IconUrl = "https://fortnite-api.com/images/cosmetics/br/pickaxe_closeshave/icon.png",
-            Description = "Sharp and precise harvesting tool.",
-            Value = 12.00m,
-            CreatedAt = DateTime.UtcNow,
-            UpdatedAt = DateTime.UtcNow
-        });
-        fortniteItems.Add(new FortniteItem
-        {
-            Id = Guid.NewGuid(),
-            FortniteAccountDataId = fortniteDataList[0].Id,
-            ItemId = "Pickaxe_ViperCortex",
-            Name = "Viper Cortex",
-            Rarity = "rare",
-            Type = "pickaxe",
-            IconUrl = "https://fortnite-api.com/images/cosmetics/br/pickaxe_vipercortex/icon.png",
-            Description = "Sharp multi-tool for precision harvesting.",
-            Value = 12.00m,
-            CreatedAt = DateTime.UtcNow,
-            UpdatedAt = DateTime.UtcNow
-        });
-
-        // Wraps for Account 0
-        fortniteItems.Add(new FortniteItem
-        {
-            Id = Guid.NewGuid(),
-            FortniteAccountDataId = fortniteDataList[0].Id,
-            ItemId = "Wrap_AuroraRoyale",
-            Name = "Aurora Royale",
-            Rarity = "uncommon",
-            Type = "wrap",
-            IconUrl = "https://fortnite-api.com/images/cosmetics/br/wrap_auroraroyale/icon.png",
-            Description = "Northern lights weapon skin.",
-            Value = 8.00m,
-            CreatedAt = DateTime.UtcNow,
-            UpdatedAt = DateTime.UtcNow
-        });
-        fortniteItems.Add(new FortniteItem
-        {
-            Id = Guid.NewGuid(),
-            FortniteAccountDataId = fortniteDataList[0].Id,
-            ItemId = "Wrap_QuantumBlack",
-            Name = "Quantum Black",
-            Rarity = "rare",
-            Type = "wrap",
-            IconUrl = "https://fortnite-api.com/images/cosmetics/br/wrap_quantumblack/icon.png",
-            Description = "Dark matter weapon finish.",
-            Value = 12.00m,
-            CreatedAt = DateTime.UtcNow,
-            UpdatedAt = DateTime.UtcNow
-        });
-
-        // Gliders for Account 0
-        fortniteItems.Add(new FortniteItem
-        {
-            Id = Guid.NewGuid(),
-            FortniteAccountDataId = fortniteDataList[0].Id,
-            ItemId = "Glider_Basic",
-            Name = "Glider",
-            Rarity = "common",
-            Type = "glider",
-            IconUrl = "https://fortnite-api.com/images/cosmetics/br/glider_basic/icon.png",
-            Description = "Standard issue glider for aerial deployment.",
-            Value = 5.00m,
-            CreatedAt = DateTime.UtcNow,
-            UpdatedAt = DateTime.UtcNow
-        });
-        fortniteItems.Add(new FortniteItem
-        {
-            Id = Guid.NewGuid(),
-            FortniteAccountDataId = fortniteDataList[0].Id,
-            ItemId = "Glider_StealthWing",
-            Name = "Stealth Wing",
-            Rarity = "epic",
-            Type = "glider",
-            IconUrl = "https://fortnite-api.com/images/cosmetics/br/glider_stealthwing/icon.png",
-            Description = "Silent descent glider for covert operations.",
-            Value = 20.00m,
-            CreatedAt = DateTime.UtcNow,
-            UpdatedAt = DateTime.UtcNow
-        });
-
-        // Backpack for Account 0
-        fortniteItems.Add(new FortniteItem
-        {
-            Id = Guid.NewGuid(),
-            FortniteAccountDataId = fortniteDataList[0].Id,
-            ItemId = "Backpack_TacticalGear",
-            Name = "Tactical Gear",
-            Rarity = "epic",
-            Type = "backpack",
-            IconUrl = "https://fortnite-api.com/images/cosmetics/br/backpack_tacticalgear/icon.png",
-            Description = "Military-grade equipment pack.",
-                Value = 20.00m,
-                CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow
-        });
-
-        // Emote for Account 0
-        fortniteItems.Add(new FortniteItem
-            {
-                Id = Guid.NewGuid(),
-            FortniteAccountDataId = fortniteDataList[0].Id,
-            ItemId = "Emote_Alert",
-            Name = "!",
-            Rarity = "gaminglegends",
-            Type = "emote",
-            IconUrl = "https://fortnite-api.com/images/cosmetics/br/emote_alert/icon.png",
-            Description = "Classic Metal Gear alert sound effect.",
-                Value = 25.00m,
-                CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow
-        });
-
-        // Account 1 items (2 outfits, 2 backpacks, 1 glider, 2 wraps, 1 emote)
+        var rarities = new[] { "common", "uncommon", "rare", "epic", "legendary" };
         
-        // Outfits for Account 1
-        fortniteItems.Add(new FortniteItem
+        foreach (var fortniteData in fortniteDataList)
         {
-            Id = Guid.NewGuid(),
-            FortniteAccountDataId = fortniteDataList[1].Id,
-            ItemId = "Character_AgentSherbert",
-            Name = "Mariposa",
-            Rarity = "epic",
-            Type = "outfit",
-            IconUrl = "https://fortnite-api.com/images/cosmetics/br/character_agentsherbert/icon.png",
-            Description = "The daring Dynamo reinvented.",
-            Value = 20.00m,
-            CreatedAt = DateTime.UtcNow,
-            UpdatedAt = DateTime.UtcNow
-        });
-        fortniteItems.Add(new FortniteItem
-        {
-            Id = Guid.NewGuid(),
-            FortniteAccountDataId = fortniteDataList[1].Id,
-            ItemId = "Character_AgentXKoi",
-            Name = "Koi Striker Envoy",
-            Rarity = "epic",
-            Type = "outfit",
-            IconUrl = "https://fortnite-api.com/images/cosmetics/br/character_agentxkoi/icon.png",
-            Description = "The Koi will accept nothing less than the best.",
-            Value = 20.00m,
-            CreatedAt = DateTime.UtcNow,
-            UpdatedAt = DateTime.UtcNow
-        });
-
-        // Backpacks for Account 1
-        fortniteItems.Add(new FortniteItem
-        {
-            Id = Guid.NewGuid(),
-            FortniteAccountDataId = fortniteDataList[1].Id,
-            ItemId = "Backpack_SolarFlare",
-            Name = "Solar Flare",
-            Rarity = "rare",
-            Type = "backpack",
-            IconUrl = "https://fortnite-api.com/images/cosmetics/br/backpack_solarflare/icon.png",
-            Description = "Solar-powered energy pack.",
-            Value = 12.00m,
-            CreatedAt = DateTime.UtcNow,
-            UpdatedAt = DateTime.UtcNow
-        });
-        fortniteItems.Add(new FortniteItem
-        {
-            Id = Guid.NewGuid(),
-            FortniteAccountDataId = fortniteDataList[1].Id,
-            ItemId = "Backpack_QuantumCore",
-            Name = "Quantum Core",
-            Rarity = "epic",
-            Type = "backpack",
-            IconUrl = "https://fortnite-api.com/images/cosmetics/br/backpack_quantumcore/icon.png",
-            Description = "Advanced quantum energy pack.",
-            Value = 20.00m,
-            CreatedAt = DateTime.UtcNow,
-            UpdatedAt = DateTime.UtcNow
-        });
-
-        // Glider for Account 1
-        fortniteItems.Add(new FortniteItem
-        {
-            Id = Guid.NewGuid(),
-            FortniteAccountDataId = fortniteDataList[1].Id,
-            ItemId = "Glider_CosmicWing",
-            Name = "Cosmic Wing",
-            Rarity = "rare",
-            Type = "glider",
-            IconUrl = "https://fortnite-api.com/images/cosmetics/br/glider_cosmicwing/icon.png",
-            Description = "Interstellar travel glider.",
-            Value = 12.00m,
-            CreatedAt = DateTime.UtcNow,
-            UpdatedAt = DateTime.UtcNow
-        });
-
-        // Wraps for Account 1
-        fortniteItems.Add(new FortniteItem
-        {
-            Id = Guid.NewGuid(),
-            FortniteAccountDataId = fortniteDataList[1].Id,
-            ItemId = "Wrap_NeonGrid",
-            Name = "Neon Grid",
-            Rarity = "uncommon",
-            Type = "wrap",
-            IconUrl = "https://fortnite-api.com/images/cosmetics/br/wrap_neongrid/icon.png",
-            Description = "Futuristic grid pattern wrap.",
-            Value = 8.00m,
-            CreatedAt = DateTime.UtcNow,
-            UpdatedAt = DateTime.UtcNow
-        });
-        fortniteItems.Add(new FortniteItem
+            var itemId = 1;
+            
+            // Generate outfits
+            for (int i = 0; i < fortniteData.OutfitCount; i++)
             {
-                Id = Guid.NewGuid(),
-            FortniteAccountDataId = fortniteDataList[1].Id,
-            ItemId = "Wrap_PrismBlast",
-            Name = "Prism Blast",
-                Rarity = "rare",
-            Type = "wrap",
-            IconUrl = "https://fortnite-api.com/images/cosmetics/br/wrap_prismblast/icon.png",
-            Description = "Rainbow energy weapon skin.",
-            Value = 12.00m,
-            CreatedAt = DateTime.UtcNow,
-            UpdatedAt = DateTime.UtcNow
-        });
-
-        // Emote for Account 1
-        fortniteItems.Add(new FortniteItem
-        {
-            Id = Guid.NewGuid(),
-            FortniteAccountDataId = fortniteDataList[1].Id,
-            ItemId = "Emote_Victory",
-            Name = "Victory Dance",
-            Rarity = "uncommon",
-                Type = "emote",
-            IconUrl = "https://fortnite-api.com/images/cosmetics/br/emote_victory/icon.png",
-            Description = "Celebrate your wins in style.",
-            Value = 8.00m,
-                CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow
-        });
+                fortniteItems.Add(new FortniteItem
+                {
+                    Id = Guid.NewGuid(),
+                    FortniteAccountDataId = fortniteData.Id,
+                    ItemId = $"Character_{itemId++}",
+                    Name = outfitNames[i % outfitNames.Length],
+                    Rarity = rarities[i % rarities.Length],
+                    Type = "outfit",
+                    IconUrl = $"https://fortnite-api.com/images/cosmetics/br/character_{itemId}/icon.png",
+                    Description = $"Premium outfit for competitive play.",
+                    Value = 15.00m + (i * 5.00m),
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                });
+            }
+            
+            // Generate pickaxes
+            for (int i = 0; i < fortniteData.PickaxeCount; i++)
+            {
+                fortniteItems.Add(new FortniteItem
+                {
+                    Id = Guid.NewGuid(),
+                    FortniteAccountDataId = fortniteData.Id,
+                    ItemId = $"Pickaxe_{itemId++}",
+                    Name = pickaxeNames[i % pickaxeNames.Length],
+                    Rarity = rarities[i % rarities.Length],
+                    Type = "pickaxe",
+                    IconUrl = $"https://fortnite-api.com/images/cosmetics/br/pickaxe_{itemId}/icon.png",
+                    Description = $"Premium harvesting tool.",
+                    Value = 10.00m + (i * 3.00m),
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                });
+            }
+            
+            // Generate other item types similarly
+            for (int i = 0; i < fortniteData.BackpackCount; i++)
+            {
+                fortniteItems.Add(new FortniteItem
+                {
+                    Id = Guid.NewGuid(),
+                    FortniteAccountDataId = fortniteData.Id,
+                    ItemId = $"Backpack_{itemId++}",
+                    Name = backpackNames[i % backpackNames.Length],
+                    Rarity = rarities[i % rarities.Length],
+                    Type = "backpack",
+                    IconUrl = $"https://fortnite-api.com/images/cosmetics/br/backpack_{itemId}/icon.png",
+                    Description = $"Premium backpack cosmetic.",
+                    Value = 8.00m + (i * 2.00m),
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                });
+            }
+            
+            for (int i = 0; i < fortniteData.GliderCount; i++)
+            {
+                fortniteItems.Add(new FortniteItem
+                {
+                    Id = Guid.NewGuid(),
+                    FortniteAccountDataId = fortniteData.Id,
+                    ItemId = $"Glider_{itemId++}",
+                    Name = gliderNames[i % gliderNames.Length],
+                    Rarity = rarities[i % rarities.Length],
+                    Type = "glider",
+                    IconUrl = $"https://fortnite-api.com/images/cosmetics/br/glider_{itemId}/icon.png",
+                    Description = $"Premium glider for aerial deployment.",
+                    Value = 12.00m + (i * 3.00m),
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                });
+            }
+            
+            for (int i = 0; i < fortniteData.WrapCount; i++)
+            {
+                fortniteItems.Add(new FortniteItem
+                {
+                    Id = Guid.NewGuid(),
+                    FortniteAccountDataId = fortniteData.Id,
+                    ItemId = $"Wrap_{itemId++}",
+                    Name = wrapNames[i % wrapNames.Length],
+                    Rarity = rarities[i % rarities.Length],
+                    Type = "wrap",
+                    IconUrl = $"https://fortnite-api.com/images/cosmetics/br/wrap_{itemId}/icon.png",
+                    Description = $"Premium weapon wrap.",
+                    Value = 6.00m + (i * 2.00m),
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                });
+            }
+            
+            for (int i = 0; i < fortniteData.EmoteCount; i++)
+            {
+                fortniteItems.Add(new FortniteItem
+                {
+                    Id = Guid.NewGuid(),
+                    FortniteAccountDataId = fortniteData.Id,
+                    ItemId = $"Emote_{itemId++}",
+                    Name = emoteNames[i % emoteNames.Length],
+                    Rarity = rarities[i % rarities.Length],
+                    Type = "emote",
+                    IconUrl = $"https://fortnite-api.com/images/cosmetics/br/emote_{itemId}/icon.png",
+                    Description = $"Premium emote expression.",
+                    Value = 5.00m + (i * 2.00m),
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                });
+            }
+        }
 
         await _context.FortniteItems.AddRangeAsync(fortniteItems);
 
-        _logger.LogInformation("Created {Count} FortniteItems with all 6 types", fortniteItems.Count);
+        _logger.LogInformation("Created {Count} FortniteItems for {Count} Fortnite accounts", fortniteItems.Count, fortniteDataList.Count);
 
-        // Завершение метода с логированием
-        await _context.FortniteAccountData.AddRangeAsync(fortniteDataList);
-
-        // Add tags to listings  
-        if (fullAccess != null)
-        {
-            foreach (var listing in sampleAccountListings)
-            {
-                listing.Tags.Add(fullAccess);
-            }
-        }
-        
-        _logger.LogInformation("Seeded {Count} accounts with all Fortnite item types", sampleAccountListings.Count);
+        _logger.LogInformation("Seeded {Count} accounts (20 total) with comprehensive data", sampleAccountListings.Count);
     }
 }
