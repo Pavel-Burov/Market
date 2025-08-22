@@ -3,6 +3,7 @@ using EpicGamesMarketplace.Domain.Entities;
 using EpicGamesMarketplace.Domain.Enums;
 using Microsoft.Extensions.Caching.Distributed;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace EpicGamesMarketplace.Infrastructure.Data.Repositories;
 
@@ -12,6 +13,12 @@ public class CachedAccountListingRepository : IAccountListingRepository
     private readonly IDistributedCache _cache;
     private readonly TimeSpan _cacheDuration = TimeSpan.FromMinutes(15);
     private readonly TimeSpan _searchCacheDuration = TimeSpan.FromMinutes(5);
+    
+    private static readonly JsonSerializerOptions JsonOptions = new()
+    {
+        ReferenceHandler = ReferenceHandler.IgnoreCycles,
+        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
+    };
 
     public CachedAccountListingRepository(
         IAccountListingRepository repository, 
@@ -33,12 +40,12 @@ public class CachedAccountListingRepository : IAccountListingRepository
 
         if (!string.IsNullOrEmpty(cachedResult))
         {
-            var cached = JsonSerializer.Deserialize<List<AccountListing>>(cachedResult);
+            var cached = JsonSerializer.Deserialize<List<AccountListing>>(cachedResult, JsonOptions);
             return cached ?? new List<AccountListing>();
         }
 
         var result = await _repository.SearchAsync(query);
-        var serializedResult = JsonSerializer.Serialize(result);
+        var serializedResult = JsonSerializer.Serialize(result, JsonOptions);
         
         await _cache.SetStringAsync(cacheKey, serializedResult, new DistributedCacheEntryOptions
         {
@@ -60,12 +67,12 @@ public class CachedAccountListingRepository : IAccountListingRepository
 
         if (!string.IsNullOrEmpty(cachedResult))
         {
-            var cached = JsonSerializer.Deserialize<List<AccountListing>>(cachedResult);
+            var cached = JsonSerializer.Deserialize<List<AccountListing>>(cachedResult, JsonOptions);
             return cached ?? new List<AccountListing>();
         }
 
         var result = await _repository.SearchWithRankingAsync(query, limit);
-        var serializedResult = JsonSerializer.Serialize(result);
+        var serializedResult = JsonSerializer.Serialize(result, JsonOptions);
         
         await _cache.SetStringAsync(cacheKey, serializedResult, new DistributedCacheEntryOptions
         {
@@ -82,12 +89,12 @@ public class CachedAccountListingRepository : IAccountListingRepository
 
         if (!string.IsNullOrEmpty(cachedResult))
         {
-            var cached = JsonSerializer.Deserialize<List<AccountListing>>(cachedResult);
+            var cached = JsonSerializer.Deserialize<List<AccountListing>>(cachedResult, JsonOptions);
             return cached ?? new List<AccountListing>();
         }
 
         var result = await _repository.SearchByCategoryAsync(query ?? string.Empty, category);
-        var serializedResult = JsonSerializer.Serialize(result);
+        var serializedResult = JsonSerializer.Serialize(result, JsonOptions);
         
         await _cache.SetStringAsync(cacheKey, serializedResult, new DistributedCacheEntryOptions
         {
@@ -104,12 +111,12 @@ public class CachedAccountListingRepository : IAccountListingRepository
 
         if (!string.IsNullOrEmpty(cachedResult))
         {
-            var cached = JsonSerializer.Deserialize<List<AccountListing>>(cachedResult);
+            var cached = JsonSerializer.Deserialize<List<AccountListing>>(cachedResult, JsonOptions);
             return cached ?? new List<AccountListing>();
         }
 
         var result = await _repository.SearchByPriceRangeAsync(query ?? string.Empty, minPrice, maxPrice);
-        var serializedResult = JsonSerializer.Serialize(result);
+        var serializedResult = JsonSerializer.Serialize(result, JsonOptions);
         
         await _cache.SetStringAsync(cacheKey, serializedResult, new DistributedCacheEntryOptions
         {
@@ -126,12 +133,12 @@ public class CachedAccountListingRepository : IAccountListingRepository
 
         if (!string.IsNullOrEmpty(cachedResult))
         {
-            var cached = JsonSerializer.Deserialize<List<AccountListing>>(cachedResult);
+            var cached = JsonSerializer.Deserialize<List<AccountListing>>(cachedResult, JsonOptions);
             return cached ?? new List<AccountListing>();
         }
 
         var result = await _repository.GetByCategoryAsync(category);
-        var serializedResult = JsonSerializer.Serialize(result);
+        var serializedResult = JsonSerializer.Serialize(result, JsonOptions);
         
         await _cache.SetStringAsync(cacheKey, serializedResult, new DistributedCacheEntryOptions
         {
@@ -148,12 +155,12 @@ public class CachedAccountListingRepository : IAccountListingRepository
 
         if (!string.IsNullOrEmpty(cachedResult))
         {
-            var cached = JsonSerializer.Deserialize<List<AccountListing>>(cachedResult);
+            var cached = JsonSerializer.Deserialize<List<AccountListing>>(cachedResult, JsonOptions);
             return cached ?? new List<AccountListing>();
         }
 
         var result = await _repository.GetAvailableAsync();
-        var serializedResult = JsonSerializer.Serialize(result);
+        var serializedResult = JsonSerializer.Serialize(result, JsonOptions);
         
         await _cache.SetStringAsync(cacheKey, serializedResult, new DistributedCacheEntryOptions
         {
@@ -170,12 +177,12 @@ public class CachedAccountListingRepository : IAccountListingRepository
 
         if (!string.IsNullOrEmpty(cachedResult))
         {
-            var cached = JsonSerializer.Deserialize<List<AccountListing>>(cachedResult);
+            var cached = JsonSerializer.Deserialize<List<AccountListing>>(cachedResult, JsonOptions);
             return cached ?? new List<AccountListing>();
         }
 
         var result = await _repository.GetFeaturedAsync();
-        var serializedResult = JsonSerializer.Serialize(result);
+        var serializedResult = JsonSerializer.Serialize(result, JsonOptions);
         
         await _cache.SetStringAsync(cacheKey, serializedResult, new DistributedCacheEntryOptions
         {

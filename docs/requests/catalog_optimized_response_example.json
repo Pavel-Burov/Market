@@ -7,12 +7,12 @@
         "title": "Epic Fortnite Account - Skull Trooper & Black Knight",
         "description": "Premium Fortnite account featuring the legendary Skull Trooper and Black Knight outfits. Account includes Battle Pass completion, rare emotes, and impressive win statistics.",
         "price": {
-          "amount": 299.99,
+          "amount": 50.00,
           "currency": "USD",
-          "formatted": "$299.99",
+          "formatted": "$50.00",
           "exchange_rates": {
-            "RUB": 27000.0,
-            "EUR": 270.5
+            "RUB": 4500.0,
+            "EUR": 45.0
           }
         },
         "category": "Fortnite",
@@ -33,31 +33,114 @@
           "type": "fortnite",
           "fortnite": {
             "value": {
-              "amount": 250.00,
+              "amount": 50.00,
               "currency": "USD",
-              "formatted": "$250.00"
+              "formatted": "$50.00"
             },
-            "total_items": 87,
+            "total_items": 23,
             "item_counts": {
               "outfit": 23,
-              "backpack": 15,
-              "pickaxe": 12,
-              "glider": 8,
-              "wrap": 6,
-              "emote": 23
+              "backpack": 0,
+              "pickaxe": 0,
+              "glider": 0,
+              "wrap": 0,
+              "emote": 0
             },
             "items": [
               {
-                "id": "cid_028_athena_commando_f",
-                "name": "Skull Trooper",
-                "rarity": "legendary",
+                "id": "character_graffititon",
+                "name": "Graffititon",
+                "rarity": "common",
                 "type": "outfit",
-                "icon_url": "https://fortnite-api.com/images/cosmetics/br/cid_028_athena_commando_f/icon.png",
-                "description": "The ultimate Halloween outfit",
+                "icon_url": "https://fortnite-api.com/images/cosmetics/br/character_graffititon/icon.png",
                 "value": {
-                  "amount": 15.00,
+                  "amount": 2.00,
                   "currency": "USD",
-                  "formatted": "$15.00"
+                  "formatted": "$2.00"
+                }
+              },
+              {
+                "id": "character_sunnysquawk",
+                "name": "Paulie Featherface",
+                "rarity": "epic",
+                "type": "outfit",
+                "icon_url": "https://fortnite-api.com/images/cosmetics/br/character_sunnysquawk/icon.png",
+                "value": {
+                  "amount": 8.00,
+                  "currency": "USD",
+                  "formatted": "$8.00"
+                }
+              },
+              {
+                "id": "character_flamingocountry",
+                "name": "Tex Flamingo",
+                "rarity": "rare",
+                "type": "outfit",
+                "icon_url": "https://fortnite-api.com/images/cosmetics/br/character_flamingocountry/icon.png",
+                "value": {
+                  "amount": 5.00,
+                  "currency": "USD",
+                  "formatted": "$5.00"
+                }
+              },
+              {
+                "id": "character_mallardvantage",
+                "name": "Sgt. Drake",
+                "rarity": "rare",
+                "type": "outfit",
+                "icon_url": "https://fortnite-api.com/images/cosmetics/br/character_mallardvantage/icon.png",
+                "value": {
+                  "amount": 5.00,
+                  "currency": "USD",
+                  "formatted": "$5.00"
+                }
+              },
+              {
+                "id": "character_clawedraven",
+                "name": "Corvus",
+                "rarity": "epic",
+                "type": "outfit",
+                "icon_url": "https://fortnite-api.com/images/cosmetics/br/character_clawedraven/icon.png",
+                "value": {
+                  "amount": 8.00,
+                  "currency": "USD",
+                  "formatted": "$8.00"
+                }
+              },
+              {
+                "id": "character_cosmicsquatter",
+                "name": "Budge",
+                "rarity": "rare",
+                "type": "outfit",
+                "icon_url": "https://fortnite-api.com/images/cosmetics/br/character_cosmicsquatter/icon.png",
+                "value": {
+                  "amount": 5.00,
+                  "currency": "USD",
+                  "formatted": "$5.00"
+                }
+              },
+              {
+                "id": "character_buffbeak",
+                "name": "Captain Talon",
+                "rarity": "epic",
+                "type": "outfit",
+                "icon_url": "https://fortnite-api.com/images/cosmetics/br/character_buffbeak/icon.png",
+                "value": {
+                  "amount": 8.00,
+                  "currency": "USD",
+                  "formatted": "$8.00"
+                }
+              },
+              {
+                "id": "character_feudallord",
+                "name": "Feudallord",
+                "rarity": "common",
+                "type": "outfit",
+                "icon_url": "https://fortnite-api.com/images/cosmetics/br/cid_npc_athena_commando_f_cloakedassassin/icon.png",
+                "value": {
+                  "amount": 2.00,
+                  "currency": "USD",
+                  "formatted": "$2.00"
                 }
               }
             ],

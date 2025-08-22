@@ -1,0 +1,2179 @@
+{
+  "totalItems": 120,
+  "itemsByType": {
+    "outfit": [
+      {
+        "id": "Character_AbstractMirror_Rogue",
+        "name": "Solid Snake",
+        "rarity": "gaminglegends",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_abstractmirror_rogue/icon.png",
+        "description": "A master of stealth, unrivaled in covert ops.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_AccentWall",
+        "name": "Davy Jones",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_accentwall/icon.png",
+        "description": "Infamous captain of the Flying Dutchman.",
+        "setValue": 20
+      },
+      {
+        "id": "Character_AgedChasm",
+        "name": "Scorpius Operative",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_agedchasm/icon.png",
+        "description": "Flawless and venomous.",
+        "setValue": 20
+      },
+      {
+        "id": "Character_AgentSherbert",
+        "name": "Mariposa",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_agentsherbert/icon.png",
+        "description": "The daring Dynamo reinvented.",
+        "setValue": 20
+      },
+      {
+        "id": "Character_AgentXKoi",
+        "name": "Koi Striker Envoy",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_agentxkoi/icon.png",
+        "description": "The Koi will accept nothing less than the best.",
+        "setValue": 20
+      },
+      {
+        "id": "Character_AgileRug",
+        "name": "Iron Man",
+        "rarity": "marvel",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_agilerug/icon.png",
+        "description": "I am Iron Man.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_AirKringle",
+        "name": "Flakey the Snowbird",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_airkringle/icon.png",
+        "description": "He's flying home for the holidays.",
+        "setValue": 20
+      },
+      {
+        "id": "Character_AkimboEnvoy",
+        "name": "Brite Agent",
+        "rarity": "uncommon",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_akimboenvoy/icon.png",
+        "description": "Bold, brite, and ready for recon.",
+        "setValue": 8
+      },
+      {
+        "id": "Character_Alien_Robot",
+        "name": "Trespasser Defector",
+        "rarity": "uncommon",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_alien_robot/icon.png",
+        "description": "Invader no more.",
+        "setValue": 8
+      },
+      {
+        "id": "Character_AllKnowing",
+        "name": "Sinister Glare",
+        "rarity": "rare",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_allknowing/icon.png",
+        "description": "He holds your fate in his hand.",
+        "setValue": 12
+      },
+      {
+        "id": "Character_AlmondSplash",
+        "name": "Santa Dogg",
+        "rarity": "icon",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_almondsplash/icon.png",
+        "description": "Get ready for Snoop on the Stoop.",
+        "setValue": 15
+      },
+      {
+        "id": "Character_Amour",
+        "name": "Folly",
+        "rarity": "rare",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_amour/icon.png",
+        "description": "Fool for love.",
+        "setValue": 12
+      },
+      {
+        "id": "Character_AnglePatch_Lodge",
+        "name": "Doom",
+        "rarity": "marvel",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_anglepatch_lodge/icon.png",
+        "description": "DOOM above all!",
+        "setValue": 25
+      },
+      {
+        "id": "Character_AnglePatch_Royal_NPC",
+        "name": "TBD",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_anglepatch_royal_npc/icon.png",
+        "description": "TBD",
+        "setValue": 20
+      },
+      {
+        "id": "Character_AnodizedMetal",
+        "name": "Haruka of the Masks",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_anodizedmetal/icon.png",
+        "description": "Never reveal your true face.",
+        "setValue": 20
+      },
+      {
+        "id": "Character_AntiPesto",
+        "name": "Agent Weaver",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_antipesto/icon.png",
+        "description": "Draw them into your web.",
+        "setValue": 20
+      },
+      {
+        "id": "Character_AntiZappo",
+        "name": "Agent Webb",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_antizappo/icon.png",
+        "description": "Weave a dangerous game.",
+        "setValue": 20
+      },
+      {
+        "id": "Character_ApplePound",
+        "name": "Toji Fushiguro",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_applepound/icon.png",
+        "description": "The infamous Sorcerer Killer.",
+        "setValue": 20
+      },
+      {
+        "id": "Character_Apprentice",
+        "name": "Nezumi",
+        "rarity": "legendary",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_apprentice/icon.png",
+        "description": "Master your power, before it masters you.",
+        "setValue": 35
+      },
+      {
+        "id": "Character_AquaPeony",
+        "name": "Tide Strider",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_aquapeony/icon.png",
+        "description": "Ride the tides to victory.",
+        "setValue": 20
+      }
+    ],
+    "backpack": [
+      {
+        "id": "Backpack_1ChaosClothBaseSKM",
+        "name": "PanelCloth_NoChaosCloth",
+        "rarity": "rare",
+        "type": "backpack",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_1chaosclothbaseskm/smallicon.png",
+        "description": "null",
+        "setValue": 12
+      },
+      {
+        "id": "Backpack_2ChaosClothEmpty",
+        "name": "PanelCloth_EmptyChaosCloth",
+        "rarity": "rare",
+        "type": "backpack",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_2chaosclothempty/smallicon.png",
+        "description": "null",
+        "setValue": 12
+      },
+      {
+        "id": "Backpack_3ChaosClothTest",
+        "name": "Chaos Cloth Test Cape",
+        "rarity": "rare",
+        "type": "backpack",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_3chaosclothtest/icon.png",
+        "description": "Based on Hela's Cape",
+        "setValue": 12
+      },
+      {
+        "id": "Backpack_AbstractMirror",
+        "name": "Metal Gear Mk. II",
+        "rarity": "gaminglegends",
+        "type": "backpack",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_abstractmirror/icon.png",
+        "description": "Backs you up on the battlefield.",
+        "setValue": 25
+      },
+      {
+        "id": "Backpack_AccentWall",
+        "name": "Lil Kraken",
+        "rarity": "rare",
+        "type": "backpack",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_accentwall/icon.png",
+        "description": "Awww, he just woke up!",
+        "setValue": 12
+      },
+      {
+        "id": "Backpack_AgedChasm",
+        "name": "Scorpius Ops Pack",
+        "rarity": "rare",
+        "type": "backpack",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_agedchasm/icon.png",
+        "description": "Ready for the perfect sting operation.",
+        "setValue": 12
+      },
+      {
+        "id": "Backpack_AgentAceHeart",
+        "name": "Tekk Pack",
+        "rarity": "rare",
+        "type": "backpack",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_agentaceheart/icon.png",
+        "description": "Always ready for a comeback.",
+        "setValue": 12
+      },
+      {
+        "id": "Backpack_AgentSherbert",
+        "name": "Cazadora Wings",
+        "rarity": "epic",
+        "type": "backpack",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_agentsherbert/icon.png",
+        "description": "The hunt is always with you.",
+        "setValue": 20
+      },
+      {
+        "id": "Backpack_AgentXKoi",
+        "name": "Undertow",
+        "rarity": "epic",
+        "type": "backpack",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_agentxkoi/icon.png",
+        "description": "The sea hungers for those who dare cross it.",
+        "setValue": 20
+      },
+      {
+        "id": "Backpack_AgileRug",
+        "name": "Arc Counter",
+        "rarity": "marvel",
+        "type": "backpack",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_agilerug/icon.png",
+        "description": "Proof that Tony Stark has a backbling.",
+        "setValue": 25
+      },
+      {
+        "id": "Backpack_AirKringle",
+        "name": "Flakey's Snowbag",
+        "rarity": "rare",
+        "type": "backpack",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_airkringle/icon.png",
+        "description": "It's full of snow! And... nope, just snow.",
+        "setValue": 12
+      },
+      {
+        "id": "Backpack_AkimboEnvoy",
+        "name": "Starbrite Pack",
+        "rarity": "uncommon",
+        "type": "backpack",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_akimboenvoy/icon.png",
+        "description": "Stay brite.",
+        "setValue": 8
+      },
+      {
+        "id": "Backpack_Alchemy_Bass",
+        "name": "Serpent's Eye",
+        "rarity": "rare",
+        "type": "backpack",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_alchemy_bass/icon.png",
+        "description": "Serpentine style with a venomous bite.",
+        "setValue": 12
+      },
+      {
+        "id": "Backpack_Alchemy_Drum",
+        "name": "Potion Master",
+        "rarity": "rare",
+        "type": "backpack",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_alchemy_drum/icon.png",
+        "description": "Concoct a potent potion of mystical groves.",
+        "setValue": 12
+      },
+      {
+        "id": "Backpack_Alchemy_Guitar",
+        "name": "Astral Eye",
+        "rarity": "rare",
+        "type": "backpack",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_alchemy_guitar/icon.png",
+        "description": "A shimmering transcendent harbinger of tone.",
+        "setValue": 12
+      },
+      {
+        "id": "Backpack_Alchemy_Keytar",
+        "name": "Jade Dragon Blade",
+        "rarity": "rare",
+        "type": "backpack",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_alchemy_keytar/icon.png",
+        "description": "Hit a lucky streak.",
+        "setValue": 12
+      },
+      {
+        "id": "Backpack_Alchemy_Mic",
+        "name": "Elix Vox",
+        "rarity": "rare",
+        "type": "backpack",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_alchemy_mic/icon.png",
+        "description": "Dominate with the ultimate vocal tonic.",
+        "setValue": 12
+      },
+      {
+        "id": "Backpack_AllKnowing",
+        "name": "Dark Grasp",
+        "rarity": "rare",
+        "type": "backpack",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_allknowing/icon.png",
+        "description": "Clutching at a grave power.",
+        "setValue": 12
+      },
+      {
+        "id": "Backpack_AlmondSplash",
+        "name": "That's Cold Jac!",
+        "rarity": "icon",
+        "type": "backpack",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_almondsplash/icon.png",
+        "description": "The chillest hound in the pound.",
+        "setValue": 15
+      },
+      {
+        "id": "Backpack_AlmondSplash_Bass",
+        "name": "Snoop's Holladizzle Bass",
+        "rarity": "icon",
+        "type": "backpack",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_almondsplash_bass/icon.png",
+        "description": "Play the rhythm of the season.",
+        "setValue": 15
+      }
+    ],
+    "pickaxe": [
+      {
+        "id": "BoltonPickaxe",
+        "name": "Close Shave",
+        "rarity": "rare",
+        "type": "pickaxe",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/boltonpickaxe/icon.png",
+        "description": "A stylish pickaxe with bolt on tips.",
+        "setValue": 12
+      },
+      {
+        "id": "DefaultPickaxe",
+        "name": "Default Pickaxe",
+        "rarity": "common",
+        "type": "pickaxe",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/defaultpickaxe/icon.png",
+        "description": "Perfectly unremarkable.",
+        "setValue": 5
+      },
+      {
+        "id": "Dev_Test_Pickaxe",
+        "name": "Test Pickaxe",
+        "rarity": "common",
+        "type": "pickaxe",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/dev_test_pickaxe/smallicon.png",
+        "description": "Used for testing pickaxes.",
+        "setValue": 5
+      },
+      {
+        "id": "HalloweenScythe",
+        "name": "Reaper",
+        "rarity": "rare",
+        "type": "pickaxe",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/halloweenscythe/icon.png",
+        "description": "Harvest resources... and souls.",
+        "setValue": 12
+      },
+      {
+        "id": "HappyPickaxe",
+        "name": "Lucky",
+        "rarity": "uncommon",
+        "type": "pickaxe",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/happypickaxe/icon.png",
+        "description": "A sturdy pickaxe with a great attitude.",
+        "setValue": 8
+      },
+      {
+        "id": "Pickaxe_AbstractMirror",
+        "name": "Stun Knife",
+        "rarity": "gaminglegends",
+        "type": "pickaxe",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/pickaxe_abstractmirror/icon.png",
+        "description": "An absolutely stunning knife.",
+        "setValue": 25
+      },
+      {
+        "id": "Pickaxe_AccentWall",
+        "name": "Norrington's Sacrifice",
+        "rarity": "rare",
+        "type": "pickaxe",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/pickaxe_accentwall/icon.png",
+        "description": "Plundered from a doomed opponent of Davy Jones.",
+        "setValue": 12
+      },
+      {
+        "id": "Pickaxe_AccumulateRetro",
+        "name": "Velocity Edge",
+        "rarity": "uncommon",
+        "type": "pickaxe",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/pickaxe_accumulateretro/icon.png",
+        "description": "Bring the speed.",
+        "setValue": 8
+      },
+      {
+        "id": "Pickaxe_AgedChasm",
+        "name": "Scorpius Whip",
+        "rarity": "rare",
+        "type": "pickaxe",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/pickaxe_agedchasm/icon.png",
+        "description": "This might sting a little.",
+        "setValue": 12
+      },
+      {
+        "id": "Pickaxe_AgentRoguePoison",
+        "name": "Reckoner's Blades",
+        "rarity": "uncommon",
+        "type": "pickaxe",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/pickaxe_agentroguepoison/icon.png",
+        "description": "Eye am always watching.",
+        "setValue": 8
+      },
+      {
+        "id": "Pickaxe_AgentSherbert",
+        "name": "Lucha Slashers",
+        "rarity": "epic",
+        "type": "pickaxe",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/pickaxe_agentsherbert/icon.png",
+        "description": "Claw through the competition.",
+        "setValue": 20
+      },
+      {
+        "id": "Pickaxe_AgentXKoi",
+        "name": "Jolt Batons",
+        "rarity": "rare",
+        "type": "pickaxe",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/pickaxe_agentxkoi/icon.png",
+        "description": "An unstable, yet shiny, gift from a monarch.",
+        "setValue": 12
+      },
+      {
+        "id": "Pickaxe_AgileRug",
+        "name": "Iron Sledge",
+        "rarity": "marvel",
+        "type": "pickaxe",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/pickaxe_agilerug/icon.png",
+        "description": "Expand the Iron Man arsenal.",
+        "setValue": 25
+      },
+      {
+        "id": "Pickaxe_AirKringle",
+        "name": "Winter's Wand",
+        "rarity": "rare",
+        "type": "pickaxe",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/pickaxe_airkringle/icon.png",
+        "description": "Cast a spell of comfy winter.",
+        "setValue": 12
+      },
+      {
+        "id": "Pickaxe_AkimboEnvoy",
+        "name": "Starbrite Slasher",
+        "rarity": "rare",
+        "type": "pickaxe",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/pickaxe_akimboenvoy/icon.png",
+        "description": "Shine brite as a falling star.",
+        "setValue": 12
+      },
+      {
+        "id": "Pickaxe_Alchemy_Bass",
+        "name": "Serpent's Eye",
+        "rarity": "rare",
+        "type": "pickaxe",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/pickaxe_alchemy_bass/icon.png",
+        "description": "Serpentine style with a venomous bite.",
+        "setValue": 12
+      },
+      {
+        "id": "Pickaxe_Alchemy_Drum",
+        "name": "Potion Master",
+        "rarity": "rare",
+        "type": "pickaxe",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/pickaxe_alchemy_drum/icon.png",
+        "description": "Concoct a potent potion of mystical groves.",
+        "setValue": 12
+      },
+      {
+        "id": "Pickaxe_Alchemy_Guitar",
+        "name": "Astral Eye",
+        "rarity": "rare",
+        "type": "pickaxe",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/pickaxe_alchemy_guitar/icon.png",
+        "description": "A shimmering transcendent harbinger of tone.",
+        "setValue": 12
+      },
+      {
+        "id": "Pickaxe_Alchemy_Keytar",
+        "name": "Jade Dragon Blade",
+        "rarity": "rare",
+        "type": "pickaxe",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/pickaxe_alchemy_keytar/icon.png",
+        "description": "Hit a lucky streak.",
+        "setValue": 12
+      },
+      {
+        "id": "Pickaxe_Alchemy_Mic",
+        "name": "Elix Vox",
+        "rarity": "rare",
+        "type": "pickaxe",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/pickaxe_alchemy_mic/icon.png",
+        "description": "Dominate with the ultimate vocal tonic.",
+        "setValue": 12
+      }
+    ],
+    "glider": [
+      {
+        "id": "DefaultGlider",
+        "name": "Glider",
+        "rarity": "common",
+        "type": "glider",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/defaultglider/icon.png",
+        "description": "Standard Battle Glider.",
+        "setValue": 5
+      },
+      {
+        "id": "Duo_Umbrella",
+        "name": "Duo Umbrella",
+        "rarity": "common",
+        "type": "glider",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/duo_umbrella/icon.png",
+        "description": "Duo Victory Umbrella.",
+        "setValue": 5
+      },
+      {
+        "id": "FounderGlider",
+        "name": "Founder's Glider",
+        "rarity": "common",
+        "type": "glider",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/founderglider/icon.png",
+        "description": "Founder's exclusive!",
+        "setValue": 5
+      },
+      {
+        "id": "FounderUmbrella",
+        "name": "Founder's Umbrella",
+        "rarity": "common",
+        "type": "glider",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/founderumbrella/icon.png",
+        "description": "Founder's exclusive!",
+        "setValue": 5
+      },
+      {
+        "id": "Glider_354_BinaryFemale",
+        "name": "The Imagined Wingspan",
+        "rarity": "rare",
+        "type": "glider",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/glider_354_binaryfemale/icon.png",
+        "description": "You'll never catch me. I'm too quick! And charming!",
+        "setValue": 12
+      },
+      {
+        "id": "Glider_AbstractMirror",
+        "name": "Slider",
+        "rarity": "gaminglegends",
+        "type": "glider",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/glider_abstractmirror/icon.png",
+        "description": "Technically an unmanned combat air vehicle. Technically.",
+        "setValue": 25
+      },
+      {
+        "id": "Glider_AgentSherbert",
+        "name": "Cazadora",
+        "rarity": "epic",
+        "type": "glider",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/glider_agentsherbert/icon.png",
+        "description": "A formidable friend for a true Dynamo.",
+        "setValue": 20
+      },
+      {
+        "id": "Glider_AnglePatch",
+        "name": "Fist of Doom",
+        "rarity": "marvel",
+        "type": "glider",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/glider_anglepatch/icon.png",
+        "description": "Bring doom from on high.",
+        "setValue": 25
+      },
+      {
+        "id": "Glider_Apprentice",
+        "name": "Whispering Wind",
+        "rarity": "epic",
+        "type": "glider",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/glider_apprentice/icon.png",
+        "description": "The vessel of the Whispered Conclave.",
+        "setValue": 20
+      },
+      {
+        "id": "Glider_AquaPeony",
+        "name": "Rescue Board",
+        "rarity": "epic",
+        "type": "glider",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/glider_aquapeony/icon.png",
+        "description": "For daring shoreline rescues.",
+        "setValue": 20
+      },
+      {
+        "id": "Glider_ArcticIceBlue",
+        "name": "Capsule No. 576",
+        "rarity": "rare",
+        "type": "glider",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/glider_arcticiceblue/icon.png",
+        "description": "Property of Capsule Corporation.",
+        "setValue": 12
+      },
+      {
+        "id": "Glider_ArcticIceTalus",
+        "name": "Red Ribbon Army Aircraft",
+        "rarity": "rare",
+        "type": "glider",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/glider_arcticicetalus/icon.png",
+        "description": "Property of Red Ribbon Army.",
+        "setValue": 12
+      },
+      {
+        "id": "Glider_AuraCop",
+        "name": "Bullet Rider",
+        "rarity": "epic",
+        "type": "glider",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/glider_auracop/icon.png",
+        "description": "Drop in bullet time.",
+        "setValue": 20
+      },
+      {
+        "id": "Glider_BadBear",
+        "name": "Hot Slurp Balloon",
+        "rarity": "epic",
+        "type": "glider",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/glider_badbear/icon.png",
+        "description": "Powered by the grizzly fizz of piping hot Slurp.",
+        "setValue": 20
+      },
+      {
+        "id": "Glider_BariumReboot32",
+        "name": "Scarlet Longboard",
+        "rarity": "rare",
+        "type": "glider",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/glider_bariumreboot32/icon.png",
+        "description": "Cruise all the way to the top.",
+        "setValue": 12
+      },
+      {
+        "id": "Glider_BengalBasher",
+        "name": "Victory Vaunter",
+        "rarity": "rare",
+        "type": "glider",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/glider_bengalbasher/icon.png",
+        "description": "Show them what a champion looks like.",
+        "setValue": 12
+      },
+      {
+        "id": "Glider_BentBaton",
+        "name": "Cheer Bolt",
+        "rarity": "epic",
+        "type": "glider",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/glider_bentbaton/icon.png",
+        "description": "Ride in on the roars of the storm.",
+        "setValue": 20
+      },
+      {
+        "id": "Glider_BirdNest",
+        "name": "Nue",
+        "rarity": "epic",
+        "type": "glider",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/glider_birdnest/smallicon.png",
+        "description": "A shikigami that has the ability to fly.",
+        "setValue": 20
+      },
+      {
+        "id": "Glider_Bites",
+        "name": "Chromestruck Fire",
+        "rarity": "epic",
+        "type": "glider",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/glider_bites/icon.png",
+        "description": "A gift from the impenetrable.",
+        "setValue": 20
+      },
+      {
+        "id": "Glider_BlondeJaw",
+        "name": "Mothra",
+        "rarity": "epic",
+        "type": "glider",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/glider_blondejaw/icon.png",
+        "description": "Queen of the Monsters.",
+        "setValue": 20
+      }
+    ],
+    "wrap": [
+      {
+        "id": "ChillyFabric",
+        "name": "Aurora Royale",
+        "rarity": "uncommon",
+        "type": "wrap",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/chillyfabric/icon.png",
+        "description": "Show your style.",
+        "setValue": 8
+      },
+      {
+        "id": "Wrap_001_ArcticCamo",
+        "name": "Arctic Camo",
+        "rarity": "rare",
+        "type": "wrap",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_001_arcticcamo/icon.png",
+        "description": "Show your style.",
+        "setValue": 12
+      },
+      {
+        "id": "Wrap_002_HolidayGreen",
+        "name": "Festive Paper",
+        "rarity": "rare",
+        "type": "wrap",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_002_holidaygreen/icon.png",
+        "description": "Show your style.",
+        "setValue": 12
+      },
+      {
+        "id": "Wrap_003_AnodizedRed",
+        "name": "Ultra Red",
+        "rarity": "rare",
+        "type": "wrap",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_003_anodizedred/icon.png",
+        "description": "Show your style.",
+        "setValue": 12
+      },
+      {
+        "id": "Wrap_004_DurrBurgerPJs",
+        "name": "Durrr Burger",
+        "rarity": "rare",
+        "type": "wrap",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_004_durrburgerpjs/icon.png",
+        "description": "Show your style.",
+        "setValue": 12
+      },
+      {
+        "id": "Wrap_005_CarbonFiber",
+        "name": "Carbon & Gold",
+        "rarity": "rare",
+        "type": "wrap",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_005_carbonfiber/icon.png",
+        "description": "Show your style.",
+        "setValue": 12
+      },
+      {
+        "id": "Wrap_006_Ice",
+        "name": "Indigo Ice",
+        "rarity": "rare",
+        "type": "wrap",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_006_ice/icon.png",
+        "description": "Show your style.",
+        "setValue": 12
+      },
+      {
+        "id": "Wrap_007_CandyCane",
+        "name": "Candy Cane",
+        "rarity": "uncommon",
+        "type": "wrap",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_007_candycane/icon.png",
+        "description": "Show your style.",
+        "setValue": 8
+      },
+      {
+        "id": "Wrap_009_NewYears",
+        "name": "Disco",
+        "rarity": "rare",
+        "type": "wrap",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_009_newyears/icon.png",
+        "description": "Show your style.",
+        "setValue": 12
+      },
+      {
+        "id": "Wrap_010_BlueEmissive",
+        "name": "Blue Metallic",
+        "rarity": "uncommon",
+        "type": "wrap",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_010_blueemissive/icon.png",
+        "description": "Show your style.",
+        "setValue": 8
+      },
+      {
+        "id": "Wrap_011_HotCold",
+        "name": "Hot & Cold",
+        "rarity": "uncommon",
+        "type": "wrap",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_011_hotcold/icon.png",
+        "description": "Show your style.",
+        "setValue": 8
+      },
+      {
+        "id": "Wrap_012_DragonMask",
+        "name": "Golden Clouds",
+        "rarity": "rare",
+        "type": "wrap",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_012_dragonmask/icon.png",
+        "description": "Show your style.",
+        "setValue": 12
+      },
+      {
+        "id": "Wrap_013_Valentines",
+        "name": "Valentine",
+        "rarity": "uncommon",
+        "type": "wrap",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_013_valentines/icon.png",
+        "description": "Show your style.",
+        "setValue": 8
+      },
+      {
+        "id": "Wrap_014_IceCream",
+        "name": "Sprinkles",
+        "rarity": "uncommon",
+        "type": "wrap",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_014_icecream/icon.png",
+        "description": "Show your style.",
+        "setValue": 8
+      },
+      {
+        "id": "Wrap_015_Snowboard",
+        "name": "Chromatic",
+        "rarity": "uncommon",
+        "type": "wrap",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_015_snowboard/icon.png",
+        "description": "Show your style.",
+        "setValue": 8
+      },
+      {
+        "id": "Wrap_016_CuddleTeam",
+        "name": "Cuddle Hearts",
+        "rarity": "rare",
+        "type": "wrap",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_016_cuddleteam/icon.png",
+        "description": "Show your style.",
+        "setValue": 12
+      },
+      {
+        "id": "Wrap_017_DragonNinja",
+        "name": "Dragon Scales",
+        "rarity": "rare",
+        "type": "wrap",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_017_dragonninja/icon.png",
+        "description": "Show your style.",
+        "setValue": 12
+      },
+      {
+        "id": "Wrap_018_Magma",
+        "name": "Magma",
+        "rarity": "epic",
+        "type": "wrap",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_018_magma/icon.png",
+        "description": "Show your style.",
+        "setValue": 20
+      },
+      {
+        "id": "Wrap_019_Tiger",
+        "name": "Tiger Stripes",
+        "rarity": "rare",
+        "type": "wrap",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_019_tiger/icon.png",
+        "description": "Show your style.",
+        "setValue": 12
+      },
+      {
+        "id": "Wrap_020_TropicalCamo",
+        "name": "Tropical Camo",
+        "rarity": "rare",
+        "type": "wrap",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_020_tropicalcamo/icon.png",
+        "description": "Show your style.",
+        "setValue": 12
+      }
+    ],
+    "emote": [
+      {
+        "id": "EID_AbstractMirror",
+        "name": "!",
+        "rarity": "gaminglegends",
+        "type": "emote",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_abstractmirror/icon.png",
+        "description": "Found you!",
+        "setValue": 25
+      },
+      {
+        "id": "EID_AccentWall",
+        "name": "Davy's Pipe Organ",
+        "rarity": "uncommon",
+        "type": "emote",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_accentwall/icon.png",
+        "description": "Play it loud enough for Calypso to hear.",
+        "setValue": 8
+      },
+      {
+        "id": "EID_Accolades",
+        "name": "Accolades",
+        "rarity": "rare",
+        "type": "emote",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_accolades/icon.png",
+        "description": "Soak it all in.",
+        "setValue": 12
+      },
+      {
+        "id": "EID_AcrobaticSuperhero",
+        "name": "Ground Pound",
+        "rarity": "uncommon",
+        "type": "emote",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_acrobaticsuperhero/icon.png",
+        "description": "Take it for a spin.",
+        "setValue": 8
+      },
+      {
+        "id": "EID_Adapter",
+        "name": "you should see me in a crown",
+        "rarity": "icon",
+        "type": "emote",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_adapter/icon.png",
+        "description": "see me.",
+        "setValue": 15
+      },
+      {
+        "id": "EID_Adoration",
+        "name": "Cupid's Arrow",
+        "rarity": "icon",
+        "type": "emote",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_adoration/icon.png",
+        "description": "Feel the love.",
+        "setValue": 15
+      },
+      {
+        "id": "EID_Aerobics",
+        "name": "Work It Out",
+        "rarity": "rare",
+        "type": "emote",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_aerobics/icon.png",
+        "description": "Break a sweat.",
+        "setValue": 12
+      },
+      {
+        "id": "EID_Affection",
+        "name": "Make Some Waves",
+        "rarity": "icon",
+        "type": "emote",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_affection/icon.png",
+        "description": "Feel the rhythm, elbows first.",
+        "setValue": 15
+      },
+      {
+        "id": "EID_Affluent",
+        "name": "Show Ya",
+        "rarity": "icon",
+        "type": "emote",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_affluent/icon.png",
+        "description": "Get your groove on.",
+        "setValue": 15
+      },
+      {
+        "id": "EID_AfroHouse",
+        "name": "Bombastic",
+        "rarity": "rare",
+        "type": "emote",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_afrohouse/icon.png",
+        "description": "Step up and show 'em what you've got.",
+        "setValue": 12
+      },
+      {
+        "id": "EID_Afterparty",
+        "name": "Disco (Surf Curse)",
+        "rarity": "icon",
+        "type": "emote",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_afterparty/icon.png",
+        "description": "Let the disco move through you.",
+        "setValue": 15
+      },
+      {
+        "id": "EID_Afterparty_Sync",
+        "name": "null",
+        "rarity": "uncommon",
+        "type": "emote",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_afterparty_sync/icon.png",
+        "description": "null",
+        "setValue": 8
+      },
+      {
+        "id": "EID_Afterparty_Sync_Follower",
+        "name": "null",
+        "rarity": "uncommon",
+        "type": "emote",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_afterparty_sync_follower/icon.png",
+        "description": "null",
+        "setValue": 8
+      },
+      {
+        "id": "EID_AgentSherbert",
+        "name": "Count It!",
+        "rarity": "rare",
+        "type": "emote",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_agentsherbert/icon.png",
+        "description": "Looks like they're down for the count.",
+        "setValue": 12
+      },
+      {
+        "id": "EID_AirGuitar",
+        "name": "Air Shredder",
+        "rarity": "rare",
+        "type": "emote",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_airguitar/icon.png",
+        "description": "The guitar is in your mind.",
+        "setValue": 12
+      },
+      {
+        "id": "EID_AirHorn",
+        "name": "Air Horn",
+        "rarity": "uncommon",
+        "type": "emote",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_airhorn/icon.png",
+        "description": "Subtle.",
+        "setValue": 8
+      },
+      {
+        "id": "EID_AirHornRaisin",
+        "name": "Air Horn",
+        "rarity": "uncommon",
+        "type": "emote",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_airhornraisin/icon.png",
+        "description": "Subtle.",
+        "setValue": 8
+      },
+      {
+        "id": "EID_Alchemy_BZWS8",
+        "name": "Heart-rizon",
+        "rarity": "gaminglegends",
+        "type": "emote",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_alchemy_bzws8/icon.png",
+        "description": "With love from the world of Horizon.",
+        "setValue": 25
+      },
+      {
+        "id": "EID_Alfredo",
+        "name": "Lil' Diplodoculus",
+        "rarity": "icon",
+        "type": "emote",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_alfredo/icon.png",
+        "description": "3, 2, 1, drop it...",
+        "setValue": 15
+      },
+      {
+        "id": "EID_Alien",
+        "name": "Extraterrestrial",
+        "rarity": "rare",
+        "type": "emote",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_alien/icon.png",
+        "description": "Interplanetary groove.",
+        "setValue": 12
+      }
+    ]
+  },
+  "allItems": [
+    {
+      "id": "Character_AbstractMirror_Rogue",
+      "name": "Solid Snake",
+      "rarity": "gaminglegends",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_abstractmirror_rogue/icon.png",
+      "description": "A master of stealth, unrivaled in covert ops.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_AccentWall",
+      "name": "Davy Jones",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_accentwall/icon.png",
+      "description": "Infamous captain of the Flying Dutchman.",
+      "setValue": 20
+    },
+    {
+      "id": "Character_AgedChasm",
+      "name": "Scorpius Operative",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_agedchasm/icon.png",
+      "description": "Flawless and venomous.",
+      "setValue": 20
+    },
+    {
+      "id": "Character_AgentSherbert",
+      "name": "Mariposa",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_agentsherbert/icon.png",
+      "description": "The daring Dynamo reinvented.",
+      "setValue": 20
+    },
+    {
+      "id": "Character_AgentXKoi",
+      "name": "Koi Striker Envoy",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_agentxkoi/icon.png",
+      "description": "The Koi will accept nothing less than the best.",
+      "setValue": 20
+    },
+    {
+      "id": "Character_AgileRug",
+      "name": "Iron Man",
+      "rarity": "marvel",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_agilerug/icon.png",
+      "description": "I am Iron Man.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_AirKringle",
+      "name": "Flakey the Snowbird",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_airkringle/icon.png",
+      "description": "He's flying home for the holidays.",
+      "setValue": 20
+    },
+    {
+      "id": "Character_AkimboEnvoy",
+      "name": "Brite Agent",
+      "rarity": "uncommon",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_akimboenvoy/icon.png",
+      "description": "Bold, brite, and ready for recon.",
+      "setValue": 8
+    },
+    {
+      "id": "Character_Alien_Robot",
+      "name": "Trespasser Defector",
+      "rarity": "uncommon",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_alien_robot/icon.png",
+      "description": "Invader no more.",
+      "setValue": 8
+    },
+    {
+      "id": "Character_AllKnowing",
+      "name": "Sinister Glare",
+      "rarity": "rare",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_allknowing/icon.png",
+      "description": "He holds your fate in his hand.",
+      "setValue": 12
+    },
+    {
+      "id": "Character_AlmondSplash",
+      "name": "Santa Dogg",
+      "rarity": "icon",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_almondsplash/icon.png",
+      "description": "Get ready for Snoop on the Stoop.",
+      "setValue": 15
+    },
+    {
+      "id": "Character_Amour",
+      "name": "Folly",
+      "rarity": "rare",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_amour/icon.png",
+      "description": "Fool for love.",
+      "setValue": 12
+    },
+    {
+      "id": "Character_AnglePatch_Lodge",
+      "name": "Doom",
+      "rarity": "marvel",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_anglepatch_lodge/icon.png",
+      "description": "DOOM above all!",
+      "setValue": 25
+    },
+    {
+      "id": "Character_AnglePatch_Royal_NPC",
+      "name": "TBD",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_anglepatch_royal_npc/icon.png",
+      "description": "TBD",
+      "setValue": 20
+    },
+    {
+      "id": "Character_AnodizedMetal",
+      "name": "Haruka of the Masks",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_anodizedmetal/icon.png",
+      "description": "Never reveal your true face.",
+      "setValue": 20
+    },
+    {
+      "id": "Character_AntiPesto",
+      "name": "Agent Weaver",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_antipesto/icon.png",
+      "description": "Draw them into your web.",
+      "setValue": 20
+    },
+    {
+      "id": "Character_AntiZappo",
+      "name": "Agent Webb",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_antizappo/icon.png",
+      "description": "Weave a dangerous game.",
+      "setValue": 20
+    },
+    {
+      "id": "Character_ApplePound",
+      "name": "Toji Fushiguro",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_applepound/icon.png",
+      "description": "The infamous Sorcerer Killer.",
+      "setValue": 20
+    },
+    {
+      "id": "Character_Apprentice",
+      "name": "Nezumi",
+      "rarity": "legendary",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_apprentice/icon.png",
+      "description": "Master your power, before it masters you.",
+      "setValue": 35
+    },
+    {
+      "id": "Character_AquaPeony",
+      "name": "Tide Strider",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_aquapeony/icon.png",
+      "description": "Ride the tides to victory.",
+      "setValue": 20
+    },
+    {
+      "id": "Backpack_1ChaosClothBaseSKM",
+      "name": "PanelCloth_NoChaosCloth",
+      "rarity": "rare",
+      "type": "backpack",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_1chaosclothbaseskm/smallicon.png",
+      "description": "null",
+      "setValue": 12
+    },
+    {
+      "id": "Backpack_2ChaosClothEmpty",
+      "name": "PanelCloth_EmptyChaosCloth",
+      "rarity": "rare",
+      "type": "backpack",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_2chaosclothempty/smallicon.png",
+      "description": "null",
+      "setValue": 12
+    },
+    {
+      "id": "Backpack_3ChaosClothTest",
+      "name": "Chaos Cloth Test Cape",
+      "rarity": "rare",
+      "type": "backpack",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_3chaosclothtest/icon.png",
+      "description": "Based on Hela's Cape",
+      "setValue": 12
+    },
+    {
+      "id": "Backpack_AbstractMirror",
+      "name": "Metal Gear Mk. II",
+      "rarity": "gaminglegends",
+      "type": "backpack",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_abstractmirror/icon.png",
+      "description": "Backs you up on the battlefield.",
+      "setValue": 25
+    },
+    {
+      "id": "Backpack_AccentWall",
+      "name": "Lil Kraken",
+      "rarity": "rare",
+      "type": "backpack",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_accentwall/icon.png",
+      "description": "Awww, he just woke up!",
+      "setValue": 12
+    },
+    {
+      "id": "Backpack_AgedChasm",
+      "name": "Scorpius Ops Pack",
+      "rarity": "rare",
+      "type": "backpack",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_agedchasm/icon.png",
+      "description": "Ready for the perfect sting operation.",
+      "setValue": 12
+    },
+    {
+      "id": "Backpack_AgentAceHeart",
+      "name": "Tekk Pack",
+      "rarity": "rare",
+      "type": "backpack",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_agentaceheart/icon.png",
+      "description": "Always ready for a comeback.",
+      "setValue": 12
+    },
+    {
+      "id": "Backpack_AgentSherbert",
+      "name": "Cazadora Wings",
+      "rarity": "epic",
+      "type": "backpack",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_agentsherbert/icon.png",
+      "description": "The hunt is always with you.",
+      "setValue": 20
+    },
+    {
+      "id": "Backpack_AgentXKoi",
+      "name": "Undertow",
+      "rarity": "epic",
+      "type": "backpack",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_agentxkoi/icon.png",
+      "description": "The sea hungers for those who dare cross it.",
+      "setValue": 20
+    },
+    {
+      "id": "Backpack_AgileRug",
+      "name": "Arc Counter",
+      "rarity": "marvel",
+      "type": "backpack",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_agilerug/icon.png",
+      "description": "Proof that Tony Stark has a backbling.",
+      "setValue": 25
+    },
+    {
+      "id": "Backpack_AirKringle",
+      "name": "Flakey's Snowbag",
+      "rarity": "rare",
+      "type": "backpack",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_airkringle/icon.png",
+      "description": "It's full of snow! And... nope, just snow.",
+      "setValue": 12
+    },
+    {
+      "id": "Backpack_AkimboEnvoy",
+      "name": "Starbrite Pack",
+      "rarity": "uncommon",
+      "type": "backpack",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_akimboenvoy/icon.png",
+      "description": "Stay brite.",
+      "setValue": 8
+    },
+    {
+      "id": "Backpack_Alchemy_Bass",
+      "name": "Serpent's Eye",
+      "rarity": "rare",
+      "type": "backpack",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_alchemy_bass/icon.png",
+      "description": "Serpentine style with a venomous bite.",
+      "setValue": 12
+    },
+    {
+      "id": "Backpack_Alchemy_Drum",
+      "name": "Potion Master",
+      "rarity": "rare",
+      "type": "backpack",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_alchemy_drum/icon.png",
+      "description": "Concoct a potent potion of mystical groves.",
+      "setValue": 12
+    },
+    {
+      "id": "Backpack_Alchemy_Guitar",
+      "name": "Astral Eye",
+      "rarity": "rare",
+      "type": "backpack",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_alchemy_guitar/icon.png",
+      "description": "A shimmering transcendent harbinger of tone.",
+      "setValue": 12
+    },
+    {
+      "id": "Backpack_Alchemy_Keytar",
+      "name": "Jade Dragon Blade",
+      "rarity": "rare",
+      "type": "backpack",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_alchemy_keytar/icon.png",
+      "description": "Hit a lucky streak.",
+      "setValue": 12
+    },
+    {
+      "id": "Backpack_Alchemy_Mic",
+      "name": "Elix Vox",
+      "rarity": "rare",
+      "type": "backpack",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_alchemy_mic/icon.png",
+      "description": "Dominate with the ultimate vocal tonic.",
+      "setValue": 12
+    },
+    {
+      "id": "Backpack_AllKnowing",
+      "name": "Dark Grasp",
+      "rarity": "rare",
+      "type": "backpack",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_allknowing/icon.png",
+      "description": "Clutching at a grave power.",
+      "setValue": 12
+    },
+    {
+      "id": "Backpack_AlmondSplash",
+      "name": "That's Cold Jac!",
+      "rarity": "icon",
+      "type": "backpack",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_almondsplash/icon.png",
+      "description": "The chillest hound in the pound.",
+      "setValue": 15
+    },
+    {
+      "id": "Backpack_AlmondSplash_Bass",
+      "name": "Snoop's Holladizzle Bass",
+      "rarity": "icon",
+      "type": "backpack",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/backpack_almondsplash_bass/icon.png",
+      "description": "Play the rhythm of the season.",
+      "setValue": 15
+    },
+    {
+      "id": "BoltonPickaxe",
+      "name": "Close Shave",
+      "rarity": "rare",
+      "type": "pickaxe",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/boltonpickaxe/icon.png",
+      "description": "A stylish pickaxe with bolt on tips.",
+      "setValue": 12
+    },
+    {
+      "id": "DefaultPickaxe",
+      "name": "Default Pickaxe",
+      "rarity": "common",
+      "type": "pickaxe",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/defaultpickaxe/icon.png",
+      "description": "Perfectly unremarkable.",
+      "setValue": 5
+    },
+    {
+      "id": "Dev_Test_Pickaxe",
+      "name": "Test Pickaxe",
+      "rarity": "common",
+      "type": "pickaxe",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/dev_test_pickaxe/smallicon.png",
+      "description": "Used for testing pickaxes.",
+      "setValue": 5
+    },
+    {
+      "id": "HalloweenScythe",
+      "name": "Reaper",
+      "rarity": "rare",
+      "type": "pickaxe",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/halloweenscythe/icon.png",
+      "description": "Harvest resources... and souls.",
+      "setValue": 12
+    },
+    {
+      "id": "HappyPickaxe",
+      "name": "Lucky",
+      "rarity": "uncommon",
+      "type": "pickaxe",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/happypickaxe/icon.png",
+      "description": "A sturdy pickaxe with a great attitude.",
+      "setValue": 8
+    },
+    {
+      "id": "Pickaxe_AbstractMirror",
+      "name": "Stun Knife",
+      "rarity": "gaminglegends",
+      "type": "pickaxe",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/pickaxe_abstractmirror/icon.png",
+      "description": "An absolutely stunning knife.",
+      "setValue": 25
+    },
+    {
+      "id": "Pickaxe_AccentWall",
+      "name": "Norrington's Sacrifice",
+      "rarity": "rare",
+      "type": "pickaxe",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/pickaxe_accentwall/icon.png",
+      "description": "Plundered from a doomed opponent of Davy Jones.",
+      "setValue": 12
+    },
+    {
+      "id": "Pickaxe_AccumulateRetro",
+      "name": "Velocity Edge",
+      "rarity": "uncommon",
+      "type": "pickaxe",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/pickaxe_accumulateretro/icon.png",
+      "description": "Bring the speed.",
+      "setValue": 8
+    },
+    {
+      "id": "Pickaxe_AgedChasm",
+      "name": "Scorpius Whip",
+      "rarity": "rare",
+      "type": "pickaxe",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/pickaxe_agedchasm/icon.png",
+      "description": "This might sting a little.",
+      "setValue": 12
+    },
+    {
+      "id": "Pickaxe_AgentRoguePoison",
+      "name": "Reckoner's Blades",
+      "rarity": "uncommon",
+      "type": "pickaxe",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/pickaxe_agentroguepoison/icon.png",
+      "description": "Eye am always watching.",
+      "setValue": 8
+    },
+    {
+      "id": "Pickaxe_AgentSherbert",
+      "name": "Lucha Slashers",
+      "rarity": "epic",
+      "type": "pickaxe",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/pickaxe_agentsherbert/icon.png",
+      "description": "Claw through the competition.",
+      "setValue": 20
+    },
+    {
+      "id": "Pickaxe_AgentXKoi",
+      "name": "Jolt Batons",
+      "rarity": "rare",
+      "type": "pickaxe",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/pickaxe_agentxkoi/icon.png",
+      "description": "An unstable, yet shiny, gift from a monarch.",
+      "setValue": 12
+    },
+    {
+      "id": "Pickaxe_AgileRug",
+      "name": "Iron Sledge",
+      "rarity": "marvel",
+      "type": "pickaxe",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/pickaxe_agilerug/icon.png",
+      "description": "Expand the Iron Man arsenal.",
+      "setValue": 25
+    },
+    {
+      "id": "Pickaxe_AirKringle",
+      "name": "Winter's Wand",
+      "rarity": "rare",
+      "type": "pickaxe",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/pickaxe_airkringle/icon.png",
+      "description": "Cast a spell of comfy winter.",
+      "setValue": 12
+    },
+    {
+      "id": "Pickaxe_AkimboEnvoy",
+      "name": "Starbrite Slasher",
+      "rarity": "rare",
+      "type": "pickaxe",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/pickaxe_akimboenvoy/icon.png",
+      "description": "Shine brite as a falling star.",
+      "setValue": 12
+    },
+    {
+      "id": "Pickaxe_Alchemy_Bass",
+      "name": "Serpent's Eye",
+      "rarity": "rare",
+      "type": "pickaxe",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/pickaxe_alchemy_bass/icon.png",
+      "description": "Serpentine style with a venomous bite.",
+      "setValue": 12
+    },
+    {
+      "id": "Pickaxe_Alchemy_Drum",
+      "name": "Potion Master",
+      "rarity": "rare",
+      "type": "pickaxe",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/pickaxe_alchemy_drum/icon.png",
+      "description": "Concoct a potent potion of mystical groves.",
+      "setValue": 12
+    },
+    {
+      "id": "Pickaxe_Alchemy_Guitar",
+      "name": "Astral Eye",
+      "rarity": "rare",
+      "type": "pickaxe",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/pickaxe_alchemy_guitar/icon.png",
+      "description": "A shimmering transcendent harbinger of tone.",
+      "setValue": 12
+    },
+    {
+      "id": "Pickaxe_Alchemy_Keytar",
+      "name": "Jade Dragon Blade",
+      "rarity": "rare",
+      "type": "pickaxe",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/pickaxe_alchemy_keytar/icon.png",
+      "description": "Hit a lucky streak.",
+      "setValue": 12
+    },
+    {
+      "id": "Pickaxe_Alchemy_Mic",
+      "name": "Elix Vox",
+      "rarity": "rare",
+      "type": "pickaxe",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/pickaxe_alchemy_mic/icon.png",
+      "description": "Dominate with the ultimate vocal tonic.",
+      "setValue": 12
+    },
+    {
+      "id": "DefaultGlider",
+      "name": "Glider",
+      "rarity": "common",
+      "type": "glider",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/defaultglider/icon.png",
+      "description": "Standard Battle Glider.",
+      "setValue": 5
+    },
+    {
+      "id": "Duo_Umbrella",
+      "name": "Duo Umbrella",
+      "rarity": "common",
+      "type": "glider",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/duo_umbrella/icon.png",
+      "description": "Duo Victory Umbrella.",
+      "setValue": 5
+    },
+    {
+      "id": "FounderGlider",
+      "name": "Founder's Glider",
+      "rarity": "common",
+      "type": "glider",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/founderglider/icon.png",
+      "description": "Founder's exclusive!",
+      "setValue": 5
+    },
+    {
+      "id": "FounderUmbrella",
+      "name": "Founder's Umbrella",
+      "rarity": "common",
+      "type": "glider",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/founderumbrella/icon.png",
+      "description": "Founder's exclusive!",
+      "setValue": 5
+    },
+    {
+      "id": "Glider_354_BinaryFemale",
+      "name": "The Imagined Wingspan",
+      "rarity": "rare",
+      "type": "glider",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/glider_354_binaryfemale/icon.png",
+      "description": "You'll never catch me. I'm too quick! And charming!",
+      "setValue": 12
+    },
+    {
+      "id": "Glider_AbstractMirror",
+      "name": "Slider",
+      "rarity": "gaminglegends",
+      "type": "glider",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/glider_abstractmirror/icon.png",
+      "description": "Technically an unmanned combat air vehicle. Technically.",
+      "setValue": 25
+    },
+    {
+      "id": "Glider_AgentSherbert",
+      "name": "Cazadora",
+      "rarity": "epic",
+      "type": "glider",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/glider_agentsherbert/icon.png",
+      "description": "A formidable friend for a true Dynamo.",
+      "setValue": 20
+    },
+    {
+      "id": "Glider_AnglePatch",
+      "name": "Fist of Doom",
+      "rarity": "marvel",
+      "type": "glider",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/glider_anglepatch/icon.png",
+      "description": "Bring doom from on high.",
+      "setValue": 25
+    },
+    {
+      "id": "Glider_Apprentice",
+      "name": "Whispering Wind",
+      "rarity": "epic",
+      "type": "glider",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/glider_apprentice/icon.png",
+      "description": "The vessel of the Whispered Conclave.",
+      "setValue": 20
+    },
+    {
+      "id": "Glider_AquaPeony",
+      "name": "Rescue Board",
+      "rarity": "epic",
+      "type": "glider",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/glider_aquapeony/icon.png",
+      "description": "For daring shoreline rescues.",
+      "setValue": 20
+    },
+    {
+      "id": "Glider_ArcticIceBlue",
+      "name": "Capsule No. 576",
+      "rarity": "rare",
+      "type": "glider",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/glider_arcticiceblue/icon.png",
+      "description": "Property of Capsule Corporation.",
+      "setValue": 12
+    },
+    {
+      "id": "Glider_ArcticIceTalus",
+      "name": "Red Ribbon Army Aircraft",
+      "rarity": "rare",
+      "type": "glider",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/glider_arcticicetalus/icon.png",
+      "description": "Property of Red Ribbon Army.",
+      "setValue": 12
+    },
+    {
+      "id": "Glider_AuraCop",
+      "name": "Bullet Rider",
+      "rarity": "epic",
+      "type": "glider",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/glider_auracop/icon.png",
+      "description": "Drop in bullet time.",
+      "setValue": 20
+    },
+    {
+      "id": "Glider_BadBear",
+      "name": "Hot Slurp Balloon",
+      "rarity": "epic",
+      "type": "glider",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/glider_badbear/icon.png",
+      "description": "Powered by the grizzly fizz of piping hot Slurp.",
+      "setValue": 20
+    },
+    {
+      "id": "Glider_BariumReboot32",
+      "name": "Scarlet Longboard",
+      "rarity": "rare",
+      "type": "glider",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/glider_bariumreboot32/icon.png",
+      "description": "Cruise all the way to the top.",
+      "setValue": 12
+    },
+    {
+      "id": "Glider_BengalBasher",
+      "name": "Victory Vaunter",
+      "rarity": "rare",
+      "type": "glider",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/glider_bengalbasher/icon.png",
+      "description": "Show them what a champion looks like.",
+      "setValue": 12
+    },
+    {
+      "id": "Glider_BentBaton",
+      "name": "Cheer Bolt",
+      "rarity": "epic",
+      "type": "glider",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/glider_bentbaton/icon.png",
+      "description": "Ride in on the roars of the storm.",
+      "setValue": 20
+    },
+    {
+      "id": "Glider_BirdNest",
+      "name": "Nue",
+      "rarity": "epic",
+      "type": "glider",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/glider_birdnest/smallicon.png",
+      "description": "A shikigami that has the ability to fly.",
+      "setValue": 20
+    },
+    {
+      "id": "Glider_Bites",
+      "name": "Chromestruck Fire",
+      "rarity": "epic",
+      "type": "glider",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/glider_bites/icon.png",
+      "description": "A gift from the impenetrable.",
+      "setValue": 20
+    },
+    {
+      "id": "Glider_BlondeJaw",
+      "name": "Mothra",
+      "rarity": "epic",
+      "type": "glider",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/glider_blondejaw/icon.png",
+      "description": "Queen of the Monsters.",
+      "setValue": 20
+    },
+    {
+      "id": "ChillyFabric",
+      "name": "Aurora Royale",
+      "rarity": "uncommon",
+      "type": "wrap",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/chillyfabric/icon.png",
+      "description": "Show your style.",
+      "setValue": 8
+    },
+    {
+      "id": "Wrap_001_ArcticCamo",
+      "name": "Arctic Camo",
+      "rarity": "rare",
+      "type": "wrap",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_001_arcticcamo/icon.png",
+      "description": "Show your style.",
+      "setValue": 12
+    },
+    {
+      "id": "Wrap_002_HolidayGreen",
+      "name": "Festive Paper",
+      "rarity": "rare",
+      "type": "wrap",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_002_holidaygreen/icon.png",
+      "description": "Show your style.",
+      "setValue": 12
+    },
+    {
+      "id": "Wrap_003_AnodizedRed",
+      "name": "Ultra Red",
+      "rarity": "rare",
+      "type": "wrap",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_003_anodizedred/icon.png",
+      "description": "Show your style.",
+      "setValue": 12
+    },
+    {
+      "id": "Wrap_004_DurrBurgerPJs",
+      "name": "Durrr Burger",
+      "rarity": "rare",
+      "type": "wrap",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_004_durrburgerpjs/icon.png",
+      "description": "Show your style.",
+      "setValue": 12
+    },
+    {
+      "id": "Wrap_005_CarbonFiber",
+      "name": "Carbon & Gold",
+      "rarity": "rare",
+      "type": "wrap",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_005_carbonfiber/icon.png",
+      "description": "Show your style.",
+      "setValue": 12
+    },
+    {
+      "id": "Wrap_006_Ice",
+      "name": "Indigo Ice",
+      "rarity": "rare",
+      "type": "wrap",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_006_ice/icon.png",
+      "description": "Show your style.",
+      "setValue": 12
+    },
+    {
+      "id": "Wrap_007_CandyCane",
+      "name": "Candy Cane",
+      "rarity": "uncommon",
+      "type": "wrap",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_007_candycane/icon.png",
+      "description": "Show your style.",
+      "setValue": 8
+    },
+    {
+      "id": "Wrap_009_NewYears",
+      "name": "Disco",
+      "rarity": "rare",
+      "type": "wrap",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_009_newyears/icon.png",
+      "description": "Show your style.",
+      "setValue": 12
+    },
+    {
+      "id": "Wrap_010_BlueEmissive",
+      "name": "Blue Metallic",
+      "rarity": "uncommon",
+      "type": "wrap",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_010_blueemissive/icon.png",
+      "description": "Show your style.",
+      "setValue": 8
+    },
+    {
+      "id": "Wrap_011_HotCold",
+      "name": "Hot & Cold",
+      "rarity": "uncommon",
+      "type": "wrap",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_011_hotcold/icon.png",
+      "description": "Show your style.",
+      "setValue": 8
+    },
+    {
+      "id": "Wrap_012_DragonMask",
+      "name": "Golden Clouds",
+      "rarity": "rare",
+      "type": "wrap",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_012_dragonmask/icon.png",
+      "description": "Show your style.",
+      "setValue": 12
+    },
+    {
+      "id": "Wrap_013_Valentines",
+      "name": "Valentine",
+      "rarity": "uncommon",
+      "type": "wrap",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_013_valentines/icon.png",
+      "description": "Show your style.",
+      "setValue": 8
+    },
+    {
+      "id": "Wrap_014_IceCream",
+      "name": "Sprinkles",
+      "rarity": "uncommon",
+      "type": "wrap",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_014_icecream/icon.png",
+      "description": "Show your style.",
+      "setValue": 8
+    },
+    {
+      "id": "Wrap_015_Snowboard",
+      "name": "Chromatic",
+      "rarity": "uncommon",
+      "type": "wrap",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_015_snowboard/icon.png",
+      "description": "Show your style.",
+      "setValue": 8
+    },
+    {
+      "id": "Wrap_016_CuddleTeam",
+      "name": "Cuddle Hearts",
+      "rarity": "rare",
+      "type": "wrap",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_016_cuddleteam/icon.png",
+      "description": "Show your style.",
+      "setValue": 12
+    },
+    {
+      "id": "Wrap_017_DragonNinja",
+      "name": "Dragon Scales",
+      "rarity": "rare",
+      "type": "wrap",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_017_dragonninja/icon.png",
+      "description": "Show your style.",
+      "setValue": 12
+    },
+    {
+      "id": "Wrap_018_Magma",
+      "name": "Magma",
+      "rarity": "epic",
+      "type": "wrap",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_018_magma/icon.png",
+      "description": "Show your style.",
+      "setValue": 20
+    },
+    {
+      "id": "Wrap_019_Tiger",
+      "name": "Tiger Stripes",
+      "rarity": "rare",
+      "type": "wrap",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_019_tiger/icon.png",
+      "description": "Show your style.",
+      "setValue": 12
+    },
+    {
+      "id": "Wrap_020_TropicalCamo",
+      "name": "Tropical Camo",
+      "rarity": "rare",
+      "type": "wrap",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/wrap_020_tropicalcamo/icon.png",
+      "description": "Show your style.",
+      "setValue": 12
+    },
+    {
+      "id": "EID_AbstractMirror",
+      "name": "!",
+      "rarity": "gaminglegends",
+      "type": "emote",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_abstractmirror/icon.png",
+      "description": "Found you!",
+      "setValue": 25
+    },
+    {
+      "id": "EID_AccentWall",
+      "name": "Davy's Pipe Organ",
+      "rarity": "uncommon",
+      "type": "emote",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_accentwall/icon.png",
+      "description": "Play it loud enough for Calypso to hear.",
+      "setValue": 8
+    },
+    {
+      "id": "EID_Accolades",
+      "name": "Accolades",
+      "rarity": "rare",
+      "type": "emote",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_accolades/icon.png",
+      "description": "Soak it all in.",
+      "setValue": 12
+    },
+    {
+      "id": "EID_AcrobaticSuperhero",
+      "name": "Ground Pound",
+      "rarity": "uncommon",
+      "type": "emote",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_acrobaticsuperhero/icon.png",
+      "description": "Take it for a spin.",
+      "setValue": 8
+    },
+    {
+      "id": "EID_Adapter",
+      "name": "you should see me in a crown",
+      "rarity": "icon",
+      "type": "emote",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_adapter/icon.png",
+      "description": "see me.",
+      "setValue": 15
+    },
+    {
+      "id": "EID_Adoration",
+      "name": "Cupid's Arrow",
+      "rarity": "icon",
+      "type": "emote",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_adoration/icon.png",
+      "description": "Feel the love.",
+      "setValue": 15
+    },
+    {
+      "id": "EID_Aerobics",
+      "name": "Work It Out",
+      "rarity": "rare",
+      "type": "emote",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_aerobics/icon.png",
+      "description": "Break a sweat.",
+      "setValue": 12
+    },
+    {
+      "id": "EID_Affection",
+      "name": "Make Some Waves",
+      "rarity": "icon",
+      "type": "emote",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_affection/icon.png",
+      "description": "Feel the rhythm, elbows first.",
+      "setValue": 15
+    },
+    {
+      "id": "EID_Affluent",
+      "name": "Show Ya",
+      "rarity": "icon",
+      "type": "emote",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_affluent/icon.png",
+      "description": "Get your groove on.",
+      "setValue": 15
+    },
+    {
+      "id": "EID_AfroHouse",
+      "name": "Bombastic",
+      "rarity": "rare",
+      "type": "emote",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_afrohouse/icon.png",
+      "description": "Step up and show 'em what you've got.",
+      "setValue": 12
+    },
+    {
+      "id": "EID_Afterparty",
+      "name": "Disco (Surf Curse)",
+      "rarity": "icon",
+      "type": "emote",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_afterparty/icon.png",
+      "description": "Let the disco move through you.",
+      "setValue": 15
+    },
+    {
+      "id": "EID_Afterparty_Sync",
+      "name": "null",
+      "rarity": "uncommon",
+      "type": "emote",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_afterparty_sync/icon.png",
+      "description": "null",
+      "setValue": 8
+    },
+    {
+      "id": "EID_Afterparty_Sync_Follower",
+      "name": "null",
+      "rarity": "uncommon",
+      "type": "emote",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_afterparty_sync_follower/icon.png",
+      "description": "null",
+      "setValue": 8
+    },
+    {
+      "id": "EID_AgentSherbert",
+      "name": "Count It!",
+      "rarity": "rare",
+      "type": "emote",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_agentsherbert/icon.png",
+      "description": "Looks like they're down for the count.",
+      "setValue": 12
+    },
+    {
+      "id": "EID_AirGuitar",
+      "name": "Air Shredder",
+      "rarity": "rare",
+      "type": "emote",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_airguitar/icon.png",
+      "description": "The guitar is in your mind.",
+      "setValue": 12
+    },
+    {
+      "id": "EID_AirHorn",
+      "name": "Air Horn",
+      "rarity": "uncommon",
+      "type": "emote",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_airhorn/icon.png",
+      "description": "Subtle.",
+      "setValue": 8
+    },
+    {
+      "id": "EID_AirHornRaisin",
+      "name": "Air Horn",
+      "rarity": "uncommon",
+      "type": "emote",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_airhornraisin/icon.png",
+      "description": "Subtle.",
+      "setValue": 8
+    },
+    {
+      "id": "EID_Alchemy_BZWS8",
+      "name": "Heart-rizon",
+      "rarity": "gaminglegends",
+      "type": "emote",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_alchemy_bzws8/icon.png",
+      "description": "With love from the world of Horizon.",
+      "setValue": 25
+    },
+    {
+      "id": "EID_Alfredo",
+      "name": "Lil' Diplodoculus",
+      "rarity": "icon",
+      "type": "emote",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_alfredo/icon.png",
+      "description": "3, 2, 1, drop it...",
+      "setValue": 15
+    },
+    {
+      "id": "EID_Alien",
+      "name": "Extraterrestrial",
+      "rarity": "rare",
+      "type": "emote",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/eid_alien/icon.png",
+      "description": "Interplanetary groove.",
+      "setValue": 12
+    }
+  ]
+}

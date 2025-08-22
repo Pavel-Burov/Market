@@ -97,47 +97,45 @@ public class AccountService : IAccountService
             };
 
             // Create Epic account data
-            var epicData = new EpicAccountData
-            {
-                Id = Guid.NewGuid(),
-                AccountId = request.AccountId,
-                Email = request.Email,
-                Password = request.Password,
-                EmailPassword = request.EmailPassword,
-                TotalValue = request.EpicGamesValue,
-                TotalGames = request.TotalGames,
-                Games = request.Games,
-                EpicGamesTitles = request.Games, // Используем games для backward compatibility
-                TotalCostRub = request.TotalCostRub,
-                TotalCostUsd = request.TotalCostUsd,
-                FormattedTotalRub = request.FormattedTotalRub,
-                FormattedTotalUsd = request.FormattedTotalUsd,
-                AccountListingId = accountListing.Id,
-                CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow
-            };
+                    var epicData = new EpicAccountData
+        {
+            Id = Guid.NewGuid(),
+            TotalValue = request.EpicGamesValue,
+            TotalGames = request.TotalGames,
+            Games = request.Games,
+            EpicGamesTitles = request.Games, // Используем games для backward compatibility
+            AccountListingId = accountListing.Id,
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
+        };
+
+        // Учетные данные теперь в AccountListing
+        accountListing.AccountId = request.AccountId;
+        accountListing.AccountEmail = request.Email;
+        accountListing.AccountPassword = request.Password;
+        accountListing.EmailPassword = request.EmailPassword;
 
             accountListing.EpicData = epicData;
 
             // Create Fortnite data if provided
             if (request.TotalItems > 0 || request.FortniteValue > 0)
             {
-                var fortniteData = new FortniteAccountData
-                {
-                    Id = Guid.NewGuid(),
-                    FortniteValue = request.FortniteValue,
-                    TotalItems = request.TotalItems,
-                    OutfitCount = request.OutfitCount,
-                    BackpackCount = request.BackpackCount,
-                    PickaxeCount = request.PickaxeCount,
-                    GliderCount = request.GliderCount,
-                    WrapCount = request.WrapCount,
-                    EmoteCount = request.EmoteCount,
-                    TypeCounts = request.TypeCounts,
-                    AccountListingId = accountListing.Id,
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
-                };
+                            var fortniteData = new FortniteAccountData
+            {
+                Id = Guid.NewGuid(),
+                FortniteValue = request.FortniteValue,
+                TotalItems = request.TotalItems,
+                OutfitCount = request.OutfitCount,
+                BackpackCount = request.BackpackCount,
+                PickaxeCount = request.PickaxeCount,
+                GliderCount = request.GliderCount,
+                WrapCount = request.WrapCount,
+                EmoteCount = request.EmoteCount,
+                // TypeCounts теперь calculated property, не нужно присваивать
+                AccountListingId = accountListing.Id,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow
+            };
 
                 // Add Fortnite items
                 foreach (var itemDto in request.Outfits)
@@ -305,22 +303,20 @@ public class AccountService : IAccountService
             var epicData = new EpicAccountData
             {
                 Id = Guid.NewGuid(),
-                AccountId = request.AccountCredentials.Username ?? request.AccountCredentials.Email ?? "unknown",
-                Email = request.AccountCredentials.Email,
-                Password = request.AccountCredentials.Password,
-                EmailPassword = request.AccountCredentials.EmailPassword,
                 TotalValue = request.EpicGamesData.TotalValue,
                 TotalGames = request.EpicGamesData.TotalGames,
                 Games = request.EpicGamesData.Games?.Select(g => g.Name).ToList() ?? new List<string>(),
                 EpicGamesTitles = request.EpicGamesData.Games?.Select(g => g.Name).ToList() ?? new List<string>(),
-                TotalCostRub = request.EpicGamesData.TotalCostRub,
-                TotalCostUsd = request.EpicGamesData.TotalCostUsd,
-                FormattedTotalRub = request.EpicGamesData.FormattedTotalRub,
-                FormattedTotalUsd = request.EpicGamesData.FormattedTotalUsd,
                 AccountListingId = accountListing.Id,
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow
             };
+
+            // Учетные данные теперь в AccountListing
+            accountListing.AccountId = request.AccountCredentials.Username ?? request.AccountCredentials.Email ?? "unknown";
+            accountListing.AccountEmail = request.AccountCredentials.Email;
+            accountListing.AccountPassword = request.AccountCredentials.Password;
+            accountListing.EmailPassword = request.AccountCredentials.EmailPassword;
 
             // Add detailed Epic Games
             foreach (var game in request.EpicGamesData.Games ?? new List<GameInfoDto>())
@@ -355,7 +351,7 @@ public class AccountService : IAccountService
                     GliderCount = request.FortniteData.GliderCount,
                     WrapCount = request.FortniteData.WrapCount,
                     EmoteCount = request.FortniteData.EmoteCount,
-                    TypeCounts = request.FortniteData.TypeCounts,
+                    // TypeCounts теперь calculated property, не нужно присваивать
                     AccountListingId = accountListing.Id,
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow
@@ -387,65 +383,23 @@ public class AccountService : IAccountService
             // Create processing data if provided
             if (request.DatabaseData != null)
             {
-                var processingData = new AccountProcessingData
-                {
-                    Id = Guid.NewGuid(),
-                    PromoCode = request.DatabaseData.PromoCode,
-                    AccountDomain = request.DatabaseData.AccountDomain,
-                    MarketStatus = request.DatabaseData.MarketStatus,
-                    ItemId = request.DatabaseData.ItemId,
-                    MarketItemId = request.DatabaseData.MarketItemId,
-                    MarketUrl = request.DatabaseData.MarketUrl,
-                    MarketError = request.DatabaseData.MarketError,
-                    ProcessingStarted = request.DatabaseData.ProcessingStarted,
-                    ProcessedAt = request.DatabaseData.ProcessedAt,
-                    Verified = request.DatabaseData.Verified,
-                    VerifiedAt = request.DatabaseData.VerifiedAt,
-                    AccountValue = request.DatabaseData.AccountValue,
-                    TotalValue = request.DatabaseData.TotalValue,
-                    Categories = request.DatabaseData.Categories,
-                    CategoryValues = request.DatabaseData.CategoryValues,
-                    SoldAt = request.DatabaseData.SoldAt,
-                    HoldUntil = request.DatabaseData.HoldUntil,
-                    AccountListingId = accountListing.Id,
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
-                };
-                accountListing.ProcessingData = processingData;
+            // ProcessingData интегрировано в AccountListing - объект не создаем
+                // ProcessingData интегрировано в AccountListing
+            accountListing.ProcessingStatus = "completed";
+            accountListing.ProcessedAt = DateTime.UtcNow;
+            accountListing.IsVerified = true;
+            accountListing.VerifiedAt = DateTime.UtcNow;
             }
 
-            // Create metadata
-            var metadata = new AccountMetadata
-            {
-                Id = Guid.NewGuid(),
-                ProcessingTime = request.Metadata.ProcessingTime,
-                CheckerVersion = request.Metadata.CheckerVersion,
-                ApiVersion = request.Metadata.ApiVersion,
-                Timestamp = request.Metadata.Timestamp,
-                SuccessRate = request.Metadata.SuccessRate,
-                DataCompleteness = request.Metadata.DataCompleteness,
-                AccountListingId = accountListing.Id,
-                CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow
-            };
-            accountListing.Metadata = metadata;
+            // Metadata интегрировано в AccountListing - объект не создаем
+            // Metadata интегрировано в AccountListing
+            accountListing.ProcessingStatus = "completed";
+            accountListing.ProcessedAt = request.Metadata.Timestamp;
+            accountListing.IsVerified = request.Metadata.DataCompleteness.Values.All(x => x);
+            accountListing.VerifiedAt = accountListing.IsVerified ? DateTime.UtcNow : null;
 
-            // Create analytics
-            var analytics = new AccountAnalytics
-            {
-                Id = Guid.NewGuid(),
-                EstimatedDemand = request.Analytics.EstimatedDemand,
-                PriceCompetitiveness = request.Analytics.PriceCompetitiveness,
-                RecommendedCategory = request.Analytics.RecommendedCategory,
-                SimilarListingsCount = request.Analytics.SimilarListingsCount,
-                AverageMarketPrice = request.Analytics.AverageMarketPrice,
-                PriceRangeMin = request.Analytics.PriceRange.Min,
-                PriceRangeMax = request.Analytics.PriceRange.Max,
-                AccountListingId = accountListing.Id,
-                CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow
-            };
-            accountListing.Analytics = analytics;
+            // Analytics убрано - объект не создаем
+            // Analytics убрано - будет использоваться AccountStatistics view
 
             // Add screenshots
             foreach (var screenshotUrl in request.ListingDetails.Screenshots ?? new List<string>())
@@ -773,8 +727,8 @@ public class AccountService : IAccountService
                 Type = listing.Category == AccountCategory.Fortnite ? "fortnite" : "epic_games",
                 Credentials = new AccountCredentialsDto
                 {
-                    Username = listing.EpicData?.AccountId,
-                    Email = listing.EpicData?.Email,
+                    Username = listing.AccountId,
+                    Email = listing.AccountEmail,
                     // Note: Don't expose passwords in DTO
                     TwoFactorEnabled = false // TODO: Get real 2FA status
                 },
@@ -1132,10 +1086,10 @@ public class AccountService : IAccountService
             {
                 credentials = new AccountCredentials
                 {
-                    Username = epicData.AccountId,
-                    Email = epicData.Email,
-                    Password = epicData.Password,
-                    EmailPassword = epicData.EmailPassword
+                    Username = account.AccountId,
+                    Email = account.AccountEmail,
+                    Password = account.AccountPassword,
+                    EmailPassword = account.EmailPassword
                 };
             }
 
@@ -1173,4 +1127,6 @@ public class AccountService : IAccountService
             };
         }
     }
+
+
 }

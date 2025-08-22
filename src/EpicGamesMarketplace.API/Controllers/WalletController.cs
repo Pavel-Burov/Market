@@ -29,7 +29,13 @@ public class WalletController : BaseController
             return ErrorResponse("User not authenticated", 401);
 
         var balance = await _balanceService.GetBalanceAsync(CurrentUserId.Value);
-        return SuccessResponse(new { balance });
+        // Return format matching documentation
+        return Ok(new
+        {
+            balance = balance,
+            currency = "USD",
+            lastUpdated = DateTime.UtcNow
+        });
     }
 
     /// <summary>
@@ -51,11 +57,13 @@ public class WalletController : BaseController
         if (!result.Success)
             return ErrorResponse(result.Error);
 
-        return SuccessResponse(new
+        // Return format matching documentation
+        return Ok(new
         {
-            message = "Deposit processed successfully",
+            transactionId = result.TransactionId,
+            message = "Баланс пополнен успешно",
             newBalance = result.NewBalance,
-            transactionId = result.TransactionId
+            amount = request.Amount
         });
     }
 

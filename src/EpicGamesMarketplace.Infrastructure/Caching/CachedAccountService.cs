@@ -1,6 +1,7 @@
 using EpicGamesMarketplace.Application.Common.Interfaces;
 using EpicGamesMarketplace.Application.Common.Models;
 using EpicGamesMarketplace.Domain.Enums;
+using EpicGamesMarketplace.Domain.Entities;
 using Microsoft.Extensions.Caching.Distributed;
 using Microsoft.Extensions.Logging;
 using System.Text.Json;
@@ -686,4 +687,6 @@ public class CachedAccountService : IAccountService
             _logger.LogWarning(ex, "Error removing cache key {CacheKey}", cacheKey);
         }
     }
+
+
 }

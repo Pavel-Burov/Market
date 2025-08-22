@@ -37,6 +37,31 @@ public class AccountListingConfiguration : IEntityTypeConfiguration<AccountListi
         builder.Property(x => x.IsFeatured)
             .HasDefaultValue(false);
             
+        // Consolidated credential fields
+        builder.Property(x => x.AccountEmail)
+            .HasMaxLength(255);
+            
+        builder.Property(x => x.AccountPassword)
+            .HasMaxLength(255);
+            
+        builder.Property(x => x.EmailPassword)
+            .HasMaxLength(255);
+            
+        builder.Property(x => x.AccountId)
+            .HasMaxLength(100);
+        
+        // Consolidated processing fields
+        builder.Property(x => x.TotalValue)
+            .HasPrecision(18, 2)
+            .HasDefaultValue(0m);
+            
+        builder.Property(x => x.ProcessingStatus)
+            .HasMaxLength(50)
+            .HasDefaultValue("pending");
+            
+        builder.Property(x => x.IsVerified)
+            .HasDefaultValue(false);
+            
         // Performance indexes
         builder.HasIndex(x => x.Category);
         builder.HasIndex(x => x.Status);
@@ -44,6 +69,8 @@ public class AccountListingConfiguration : IEntityTypeConfiguration<AccountListi
         builder.HasIndex(x => x.IsFeatured);
         builder.HasIndex(x => x.CreatedAt);
         builder.HasIndex(x => new { x.Category, x.Status, x.Price });
+        builder.HasIndex(x => x.ProcessingStatus);
+        builder.HasIndex(x => x.IsVerified);
         
         // Simple text search using LIKE - we can implement full-text search later
         // For now, we'll use regular indexes on Title and Description for basic search

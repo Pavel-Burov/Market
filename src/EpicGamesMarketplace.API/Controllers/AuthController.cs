@@ -19,7 +19,7 @@ public class AuthController : BaseController
     /// Register a new user account
     /// </summary>
     /// <param name="request">Registration details</param>
-    /// <returns>Authentication result with tokens and user data</returns>
+    /// <returns>Registration result with message and user ID</returns>
     [HttpPost("register")]
     public async Task<IActionResult> Register([FromBody] RegisterRequest request)
     {
@@ -35,7 +35,12 @@ public class AuthController : BaseController
             return BadRequest(result);
         }
 
-        return Ok(result);
+        // Return format matching documentation
+        return StatusCode(201, new
+        {
+            message = "Пользователь зарегистрирован успешно",
+            userId = result.Data?.User?.Id
+        });
     }
 
     /// <summary>
@@ -58,7 +63,19 @@ public class AuthController : BaseController
             return BadRequest(result);
         }
 
-        return Ok(result);
+        // Return format matching documentation
+        return Ok(new
+        {
+            accessToken = result.AccessToken,
+            refreshToken = result.RefreshToken,
+            expiresAt = result.ExpiresAt,
+            user = new
+            {
+                id = result.Data?.User?.Id,
+                email = result.Data?.User?.Email,
+                role = result.Data?.User?.Role
+            }
+        });
     }
 
     /// <summary>
@@ -88,7 +105,19 @@ public class AuthController : BaseController
             return BadRequest(result);
         }
 
-        return Ok(result);
+        // Return format matching documentation
+        return Ok(new
+        {
+            accessToken = result.AccessToken,
+            refreshToken = result.RefreshToken,
+            expiresAt = result.ExpiresAt,
+            user = new
+            {
+                id = result.Data?.User?.Id,
+                email = result.Data?.User?.Email,
+                role = result.Data?.User?.Role
+            }
+        });
     }
 
     /// <summary>
@@ -104,10 +133,10 @@ public class AuthController : BaseController
             await _authService.RevokeTokenAsync(request.RefreshToken);
         }
 
-        return Ok(new ApiResponse<object> 
-        { 
-            Success = true, 
-            Message = "Logged out successfully" 
+        return Ok(new
+        {
+            success = true,
+            message = "Logged out successfully"
         });
     }
 
@@ -131,10 +160,10 @@ public class AuthController : BaseController
             return BadRequest(result);
         }
 
-        return Ok(new ApiResponse<object> 
-        { 
-            Success = true, 
-            Message = "Password reset email sent if account exists" 
+        return Ok(new
+        {
+            success = true,
+            message = "Password reset email sent if account exists"
         });
     }
 
@@ -158,10 +187,10 @@ public class AuthController : BaseController
             return BadRequest(result);
         }
 
-        return Ok(new ApiResponse<object> 
-        { 
-            Success = true, 
-            Message = "Password reset successfully" 
+        return Ok(new
+        {
+            success = true,
+            message = "Password reset successfully"
         });
     }
 
@@ -185,10 +214,10 @@ public class AuthController : BaseController
             return BadRequest(result);
         }
 
-        return Ok(new ApiResponse<object> 
-        { 
-            Success = true, 
-            Message = "Email verified successfully" 
+        return Ok(new
+        {
+            success = true,
+            message = "Email verified successfully"
         });
     }
 
@@ -212,10 +241,10 @@ public class AuthController : BaseController
             return BadRequest(result);
         }
 
-        return Ok(new ApiResponse<object> 
-        { 
-            Success = true, 
-            Message = "Verification email sent if account exists" 
+        return Ok(new
+        {
+            success = true,
+            message = "Verification email sent if account exists"
         });
     }
 

@@ -1,0 +1,1692 @@
+{
+  "totalOutfits": 100,
+  "outfitsByRarity": {
+    "common": [
+      {
+        "id": "Character_BengalBasher_NPC",
+        "name": "NPC",
+        "rarity": "common",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bengalbasher_npc/smallicon.png",
+        "description": "TBD",
+        "setValue": 5
+      }
+    ],
+    "uncommon": [
+      {
+        "id": "Character_AkimboEnvoy",
+        "name": "Brite Agent",
+        "rarity": "uncommon",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_akimboenvoy/icon.png",
+        "description": "Bold, brite, and ready for recon.",
+        "setValue": 10
+      },
+      {
+        "id": "Character_Alien_Robot",
+        "name": "Trespasser Defector",
+        "rarity": "uncommon",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_alien_robot/icon.png",
+        "description": "Invader no more.",
+        "setValue": 10
+      },
+      {
+        "id": "Character_BestDressedFNCS",
+        "name": "Champion Stash'd",
+        "rarity": "uncommon",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bestdressedfncs/icon.png",
+        "description": "No one said winning it all was easy.",
+        "setValue": 10
+      },
+      {
+        "id": "Character_BriteDino",
+        "name": "Brite Hunter",
+        "rarity": "uncommon",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_britedino/icon.png",
+        "description": "Hunt on the bright side.",
+        "setValue": 10
+      },
+      {
+        "id": "Character_BunnyBR",
+        "name": "Miss Bunny Penny",
+        "rarity": "uncommon",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bunnybr/icon.png",
+        "description": "Spring into action. Save the world!",
+        "setValue": 10
+      }
+    ],
+    "rare": [
+      {
+        "id": "Character_AllKnowing",
+        "name": "Sinister Glare",
+        "rarity": "rare",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_allknowing/icon.png",
+        "description": "He holds your fate in his hand.",
+        "setValue": 15
+      },
+      {
+        "id": "Character_Amour",
+        "name": "Folly",
+        "rarity": "rare",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_amour/icon.png",
+        "description": "Fool for love.",
+        "setValue": 15
+      },
+      {
+        "id": "Character_Ballerina",
+        "name": "Snowdancer",
+        "rarity": "rare",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_ballerina/icon.png",
+        "description": "Winter fairy of the northern climes.",
+        "setValue": 15
+      },
+      {
+        "id": "Character_BalletAssassin",
+        "name": "Clara",
+        "rarity": "rare",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_balletassassin/icon.png",
+        "description": "Elegant and deadly.",
+        "setValue": 15
+      },
+      {
+        "id": "Character_BiruFang",
+        "name": "Core Knight Talus",
+        "rarity": "rare",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_birufang/icon.png",
+        "description": "A kinetic heart, still bound by duty.",
+        "setValue": 15
+      },
+      {
+        "id": "Character_BlueGlaze",
+        "name": "Chase",
+        "rarity": "rare",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_blueglaze/icon.png",
+        "description": "Pure of heart. Nerves of steel.",
+        "setValue": 15
+      },
+      {
+        "id": "Character_BlueJet",
+        "name": "Jun-Hwan",
+        "rarity": "rare",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bluejet/icon.png",
+        "description": "Burn bright. Burn fast.",
+        "setValue": 15
+      },
+      {
+        "id": "Character_BoneMarrow",
+        "name": "Crossheart",
+        "rarity": "rare",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bonemarrow/icon.png",
+        "description": "Never skip a beat.",
+        "setValue": 15
+      },
+      {
+        "id": "Character_Boredom",
+        "name": "Remi",
+        "rarity": "rare",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_boredom/icon.png",
+        "description": "He's got a little devil in him.",
+        "setValue": 15
+      },
+      {
+        "id": "Character_BrightIon",
+        "name": "Comet",
+        "rarity": "rare",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_brightion/icon.png",
+        "description": "Live life in hyperdrive.",
+        "setValue": 15
+      }
+    ],
+    "epic": [
+      {
+        "id": "Character_AccentWall",
+        "name": "Davy Jones",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_accentwall/icon.png",
+        "description": "Infamous captain of the Flying Dutchman.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_AgedChasm",
+        "name": "Scorpius Operative",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_agedchasm/icon.png",
+        "description": "Flawless and venomous.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_AgentSherbert",
+        "name": "Mariposa",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_agentsherbert/icon.png",
+        "description": "The daring Dynamo reinvented.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_AgentXKoi",
+        "name": "Koi Striker Envoy",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_agentxkoi/icon.png",
+        "description": "The Koi will accept nothing less than the best.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_AirKringle",
+        "name": "Flakey the Snowbird",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_airkringle/icon.png",
+        "description": "He's flying home for the holidays.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_AnglePatch_Royal_NPC",
+        "name": "TBD",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_anglepatch_royal_npc/icon.png",
+        "description": "TBD",
+        "setValue": 25
+      },
+      {
+        "id": "Character_AnodizedMetal",
+        "name": "Haruka of the Masks",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_anodizedmetal/icon.png",
+        "description": "Never reveal your true face.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_AntiPesto",
+        "name": "Agent Weaver",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_antipesto/icon.png",
+        "description": "Draw them into your web.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_AntiZappo",
+        "name": "Agent Webb",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_antizappo/icon.png",
+        "description": "Weave a dangerous game.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_ApplePound",
+        "name": "Toji Fushiguro",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_applepound/icon.png",
+        "description": "The infamous Sorcerer Killer.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_AquaPeony",
+        "name": "Tide Strider",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_aquapeony/icon.png",
+        "description": "Ride the tides to victory.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_ArcticBreeze",
+        "name": "Agent Blanc",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_arcticbreeze/icon.png",
+        "description": "It's all in shades of black and white.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_AshenMagnusSlant",
+        "name": "Killswitch",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_ashenmagnusslant/icon.png",
+        "description": "Tracker. Hunter. Eliminator.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_AstralLilac",
+        "name": "Dex Diamond",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_astrallilac/icon.png",
+        "description": "A steely home run hero.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_AuraCop_Bullet",
+        "name": "Outlaw Midas",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_auracop_bullet/icon.png",
+        "description": "A glittering, SHADOWy gunslinger.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_AuraCop_NPC",
+        "name": "Outlaw Midas",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_auracop_npc/icon.png",
+        "description": "A glittering, SHADOWy gunslinger.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_AuroraDart",
+        "name": "Soirée",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_auroradart/icon.png",
+        "description": "Up all night.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_AuroraJump",
+        "name": "Party Starter",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_aurorajump/icon.png",
+        "description": "Remember this feeling.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_AutumnDelivery",
+        "name": "Elowen",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_autumndelivery/icon.png",
+        "description": "Bound by fate. Driven by duty.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_AvocadoSeal",
+        "name": "Kong",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_avocadoseal/icon.png",
+        "description": "King of the Hollow Earth and Great Apes.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_AzureBlade",
+        "name": "Iridia Vayne",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_azureblade/icon.png",
+        "description": "Shine brighter than those who would defy you.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BadBear",
+        "name": "Grriz",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_badbear/icon.png",
+        "description": "They called him \"little.\" Big mistake.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BadCat",
+        "name": "Bad Kit",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_badcat/icon.png",
+        "description": "He's one bad mecha-kitty.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BakerStep",
+        "name": "Bebop",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bakerstep/icon.png",
+        "description": "Mutant warthog, professional thief and one of Shredder's \"top\" henchmen.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_Ballerina_Honey",
+        "name": "Honeydancer",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_ballerina_honey/icon.png",
+        "description": "Summer fairy of the fragrant fields.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BananaAdventure",
+        "name": "Adventure Peely",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bananaadventure/icon.png",
+        "description": "Ripe for an incredible journey.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BananaCake",
+        "name": "Island Adventure Peely",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bananacake/icon.png",
+        "description": "The finest adventurer of the bunch.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BananaPhilosopher",
+        "name": "Peelosopher Bananocrates",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bananaphilosopher/icon.png",
+        "description": "The only true wisdom is knowing you are NaNa.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BandageNinjaFNCS",
+        "name": "Champion Kuno",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bandageninjafncs/icon.png",
+        "description": "Master the competition.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BariumDemon",
+        "name": "Keleritas",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bariumdemon/icon.png",
+        "description": "Speed demon. Literally.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BatterBoi",
+        "name": "Doughberman",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_batterboi/icon.png",
+        "description": "Rise with the dawn and lift 'til night.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BattleHound_Fierce",
+        "name": "Battle Tiger",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_battlehound_fierce/icon.png",
+        "description": "Pounce into battle.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BengalBasher_Suit",
+        "name": "Oscar",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bengalbasher_suit/icon.png",
+        "description": "Nothing's gonna change his stripes.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BentBaton",
+        "name": "Haylee Skye",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bentbaton/icon.png",
+        "description": "Make the crowd roar.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BillyGold",
+        "name": "Jax Spade",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_billygold/icon.png",
+        "description": "His luck's never gonna run out.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BionicKitty",
+        "name": "Neko-RX1",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bionickitty/icon.png",
+        "description": "Initiate M.E.O.W. protocol.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BionicSmoke",
+        "name": "Carey",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bionicsmoke/icon.png",
+        "description": "Build your victory on the fly.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BirdNest",
+        "name": "Yuji Itadori",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_birdnest/smallicon.png",
+        "description": "Talent like his has not been seen in a thousand years.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BirdNestNavy",
+        "name": "Streetwear Yuji Itadori",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_birdnestnavy/smallicon.png",
+        "description": "Focused and ready to train.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BiscuitFluff",
+        "name": "Pawline",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_biscuitfluff/icon.png",
+        "description": "Have a bunderful day! Or else.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_Bites",
+        "name": "Bytes",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bites/icon.png",
+        "description": "Few survive the journey into darkness.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BitterSweet",
+        "name": "Pineapple Pete",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bittersweet/icon.png",
+        "description": "Bring a whole explosion of flavor.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BlazerVeil",
+        "name": "Antonia",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_blazerveil/smallicon.png",
+        "description": "Destructive by design.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BlingHearts_NPC",
+        "name": "null",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_blinghearts_npc/smallicon.png",
+        "description": "TBD",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BlondeJaw",
+        "name": "Godzilla Evolved",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_blondejaw/icon.png",
+        "description": "King of the Monsters.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BlowWire",
+        "name": "Yulejacket",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_blowwire/icon.png",
+        "description": "Frosty and fearless.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BlueMystery_Dark",
+        "name": "Covert Cobalt",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bluemystery_dark/icon.png",
+        "description": "When you need the best, call the best.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BluntWhimsy",
+        "name": "Ayla Winn",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bluntwhimsy/icon.png",
+        "description": "Dangerously sweet.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BoomShot_Blam",
+        "name": "Dynamo TNTina",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_boomshot_blam/icon.png",
+        "description": "Strike a match and light the fuse.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_Booster",
+        "name": "The Engineer",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_booster/icon.png",
+        "description": "Create something masterful.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_Bountress",
+        "name": "Saskia",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bountress/icon.png",
+        "description": "You don't want to be on her list.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BrainMatter",
+        "name": "Bianca Belair",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_brainmatter/smallicon.png",
+        "description": "The EST of WWE.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BrawnyBass",
+        "name": "Fish Thicc",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_brawnybass/smallicon.png",
+        "description": "More ripped than the tide.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BrightBionic",
+        "name": "Luminary Hypatia",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_brightbionic/icon.png",
+        "description": "A captain traversing through digital space and time.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BrightDisk",
+        "name": "Heroic Hope",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_brightdisk/icon.png",
+        "description": "See a brighter future.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BronzeHat",
+        "name": "Rebel Oro",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bronzehat/icon.png",
+        "description": "Revenge, gilded in gold.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BucketKick",
+        "name": "Knightmare",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bucketkick/icon.png",
+        "description": "Warrior of the midnight rift.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BuffBeak",
+        "name": "Captain Talon",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_buffbeak/icon.png",
+        "description": "The eagle has landed.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BuffCatCruise",
+        "name": "Purradise Meowscles",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_buffcatcruise/icon.png",
+        "description": "From the catwalk to the boardwalk.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_BurntBagel",
+        "name": "Pumpkin King",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_burntbagel/icon.png",
+        "description": "Make way for the king of the pumpkin patch.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_ButterPlate",
+        "name": "Mechagodzilla",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_butterplate/icon.png",
+        "description": "An biomechanical anti-Titan weapon made by Apex Cybernetics.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_ButtonCase",
+        "name": "Cody Rhodes",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_buttoncase/icon.png",
+        "description": "He finished his story for him and his family.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_ButtonChild",
+        "name": "Shadow Monks",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_buttonchild/icon.png",
+        "description": "Fear the monkey.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_ByteGear",
+        "name": "The Ron-troller",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bytegear/icon.png",
+        "description": "The ultimate gamer's final form.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_CabbageSugar",
+        "name": "Allen the Alien",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_cabbagesugar/icon.png",
+        "description": "Is your planet ready for evaluation?",
+        "setValue": 25
+      },
+      {
+        "id": "Character_CafeStove",
+        "name": "Kikoru Shinomiya",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_cafestove/icon.png",
+        "description": "A highly regarded warrior in Kaiju Neutralization.",
+        "setValue": 25
+      },
+      {
+        "id": "Character_CajunTaco",
+        "name": "Marceline",
+        "rarity": "epic",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_cajuntaco/icon.png",
+        "description": "Your favorite red-drinking vampire queen.",
+        "setValue": 25
+      }
+    ],
+    "legendary": [
+      {
+        "id": "Character_Apprentice",
+        "name": "Nezumi",
+        "rarity": "legendary",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_apprentice/icon.png",
+        "description": "Master your power, before it masters you.",
+        "setValue": 40
+      },
+      {
+        "id": "Character_ArcticIceBlue",
+        "name": "Son Gohan",
+        "rarity": "legendary",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_arcticiceblue/icon.png",
+        "description": "Half Saiyan with immense hidden power, trained by Piccolo.",
+        "setValue": 40
+      },
+      {
+        "id": "Character_ArcticIceTalus",
+        "name": "Piccolo",
+        "rarity": "legendary",
+        "type": "outfit",
+        "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_arcticicetalus/icon.png",
+        "description": "A calm, cool, and solitary Namekian fighter.",
+        "setValue": 40
+      }
+    ],
+    "mythic": []
+  },
+  "allOutfits": [
+    {
+      "id": "Character_AbstractMirror_Rogue",
+      "name": "Solid Snake",
+      "rarity": "gaminglegends",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_abstractmirror_rogue/icon.png",
+      "description": "A master of stealth, unrivaled in covert ops.",
+      "setValue": 5
+    },
+    {
+      "id": "Character_AccentWall",
+      "name": "Davy Jones",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_accentwall/icon.png",
+      "description": "Infamous captain of the Flying Dutchman.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_AgedChasm",
+      "name": "Scorpius Operative",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_agedchasm/icon.png",
+      "description": "Flawless and venomous.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_AgentSherbert",
+      "name": "Mariposa",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_agentsherbert/icon.png",
+      "description": "The daring Dynamo reinvented.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_AgentXKoi",
+      "name": "Koi Striker Envoy",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_agentxkoi/icon.png",
+      "description": "The Koi will accept nothing less than the best.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_AgileRug",
+      "name": "Iron Man",
+      "rarity": "marvel",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_agilerug/icon.png",
+      "description": "I am Iron Man.",
+      "setValue": 5
+    },
+    {
+      "id": "Character_AirKringle",
+      "name": "Flakey the Snowbird",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_airkringle/icon.png",
+      "description": "He's flying home for the holidays.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_AkimboEnvoy",
+      "name": "Brite Agent",
+      "rarity": "uncommon",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_akimboenvoy/icon.png",
+      "description": "Bold, brite, and ready for recon.",
+      "setValue": 10
+    },
+    {
+      "id": "Character_Alien_Robot",
+      "name": "Trespasser Defector",
+      "rarity": "uncommon",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_alien_robot/icon.png",
+      "description": "Invader no more.",
+      "setValue": 10
+    },
+    {
+      "id": "Character_AllKnowing",
+      "name": "Sinister Glare",
+      "rarity": "rare",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_allknowing/icon.png",
+      "description": "He holds your fate in his hand.",
+      "setValue": 15
+    },
+    {
+      "id": "Character_AlmondSplash",
+      "name": "Santa Dogg",
+      "rarity": "icon",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_almondsplash/icon.png",
+      "description": "Get ready for Snoop on the Stoop.",
+      "setValue": 5
+    },
+    {
+      "id": "Character_Amour",
+      "name": "Folly",
+      "rarity": "rare",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_amour/icon.png",
+      "description": "Fool for love.",
+      "setValue": 15
+    },
+    {
+      "id": "Character_AnglePatch_Lodge",
+      "name": "Doom",
+      "rarity": "marvel",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_anglepatch_lodge/icon.png",
+      "description": "DOOM above all!",
+      "setValue": 5
+    },
+    {
+      "id": "Character_AnglePatch_Royal_NPC",
+      "name": "TBD",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_anglepatch_royal_npc/icon.png",
+      "description": "TBD",
+      "setValue": 25
+    },
+    {
+      "id": "Character_AnodizedMetal",
+      "name": "Haruka of the Masks",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_anodizedmetal/icon.png",
+      "description": "Never reveal your true face.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_AntiPesto",
+      "name": "Agent Weaver",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_antipesto/icon.png",
+      "description": "Draw them into your web.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_AntiZappo",
+      "name": "Agent Webb",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_antizappo/icon.png",
+      "description": "Weave a dangerous game.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_ApplePound",
+      "name": "Toji Fushiguro",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_applepound/icon.png",
+      "description": "The infamous Sorcerer Killer.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_Apprentice",
+      "name": "Nezumi",
+      "rarity": "legendary",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_apprentice/icon.png",
+      "description": "Master your power, before it masters you.",
+      "setValue": 40
+    },
+    {
+      "id": "Character_AquaPeony",
+      "name": "Tide Strider",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_aquapeony/icon.png",
+      "description": "Ride the tides to victory.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_ArcticBreeze",
+      "name": "Agent Blanc",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_arcticbreeze/icon.png",
+      "description": "It's all in shades of black and white.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_ArcticIceBlue",
+      "name": "Son Gohan",
+      "rarity": "legendary",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_arcticiceblue/icon.png",
+      "description": "Half Saiyan with immense hidden power, trained by Piccolo.",
+      "setValue": 40
+    },
+    {
+      "id": "Character_ArcticIceTalus",
+      "name": "Piccolo",
+      "rarity": "legendary",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_arcticicetalus/icon.png",
+      "description": "A calm, cool, and solitary Namekian fighter.",
+      "setValue": 40
+    },
+    {
+      "id": "Character_AshenMagnusSlant",
+      "name": "Killswitch",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_ashenmagnusslant/icon.png",
+      "description": "Tracker. Hunter. Eliminator.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_AstralLilac",
+      "name": "Dex Diamond",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_astrallilac/icon.png",
+      "description": "A steely home run hero.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_AuraCop_Bullet",
+      "name": "Outlaw Midas",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_auracop_bullet/icon.png",
+      "description": "A glittering, SHADOWy gunslinger.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_AuraCop_NPC",
+      "name": "Outlaw Midas",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_auracop_npc/icon.png",
+      "description": "A glittering, SHADOWy gunslinger.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_AuroraDart",
+      "name": "Soirée",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_auroradart/icon.png",
+      "description": "Up all night.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_AuroraJump",
+      "name": "Party Starter",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_aurorajump/icon.png",
+      "description": "Remember this feeling.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_AutumnDelivery",
+      "name": "Elowen",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_autumndelivery/icon.png",
+      "description": "Bound by fate. Driven by duty.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_AvocadoSeal",
+      "name": "Kong",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_avocadoseal/icon.png",
+      "description": "King of the Hollow Earth and Great Apes.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_AzureBlade",
+      "name": "Iridia Vayne",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_azureblade/icon.png",
+      "description": "Shine brighter than those who would defy you.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BadBear",
+      "name": "Grriz",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_badbear/icon.png",
+      "description": "They called him \"little.\" Big mistake.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BadCat",
+      "name": "Bad Kit",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_badcat/icon.png",
+      "description": "He's one bad mecha-kitty.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BakerStep",
+      "name": "Bebop",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bakerstep/icon.png",
+      "description": "Mutant warthog, professional thief and one of Shredder's \"top\" henchmen.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_Ballerina",
+      "name": "Snowdancer",
+      "rarity": "rare",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_ballerina/icon.png",
+      "description": "Winter fairy of the northern climes.",
+      "setValue": 15
+    },
+    {
+      "id": "Character_Ballerina_Honey",
+      "name": "Honeydancer",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_ballerina_honey/icon.png",
+      "description": "Summer fairy of the fragrant fields.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BalletAssassin",
+      "name": "Clara",
+      "rarity": "rare",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_balletassassin/icon.png",
+      "description": "Elegant and deadly.",
+      "setValue": 15
+    },
+    {
+      "id": "Character_BananaAdventure",
+      "name": "Adventure Peely",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bananaadventure/icon.png",
+      "description": "Ripe for an incredible journey.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BananaCake",
+      "name": "Island Adventure Peely",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bananacake/icon.png",
+      "description": "The finest adventurer of the bunch.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BananaPhilosopher",
+      "name": "Peelosopher Bananocrates",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bananaphilosopher/icon.png",
+      "description": "The only true wisdom is knowing you are NaNa.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BandageNinjaFNCS",
+      "name": "Champion Kuno",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bandageninjafncs/icon.png",
+      "description": "Master the competition.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BariumDemon",
+      "name": "Keleritas",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bariumdemon/icon.png",
+      "description": "Speed demon. Literally.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BasilStrong",
+      "name": "Hulk",
+      "rarity": "marvel",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_basilstrong/icon.png",
+      "description": "Monstrous alter ego of Dr. Bruce Banner.",
+      "setValue": 5
+    },
+    {
+      "id": "Character_BatterBoi",
+      "name": "Doughberman",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_batterboi/icon.png",
+      "description": "Rise with the dawn and lift 'til night.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BattleHound_Fierce",
+      "name": "Battle Tiger",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_battlehound_fierce/icon.png",
+      "description": "Pounce into battle.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BeetTread",
+      "name": "Stormtrooper Samurai",
+      "rarity": "starwars",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_beettread/icon.png",
+      "description": "Vader's loyal, lethal foot soldiers.",
+      "setValue": 5
+    },
+    {
+      "id": "Character_BengalBasher_NPC",
+      "name": "NPC",
+      "rarity": "common",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bengalbasher_npc/smallicon.png",
+      "description": "TBD",
+      "setValue": 5
+    },
+    {
+      "id": "Character_BengalBasher_Suit",
+      "name": "Oscar",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bengalbasher_suit/icon.png",
+      "description": "Nothing's gonna change his stripes.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BentBaton",
+      "name": "Haylee Skye",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bentbaton/icon.png",
+      "description": "Make the crowd roar.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BerryTartBrunt",
+      "name": "Rap Princess Ice Spice",
+      "rarity": "icon",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_berrytartbrunt/icon.png",
+      "description": "She's coming for the crown.",
+      "setValue": 5
+    },
+    {
+      "id": "Character_BerryTartRiver",
+      "name": "Ice Spice",
+      "rarity": "icon",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_berrytartriver/icon.png",
+      "description": "Rap's rising princess.",
+      "setValue": 5
+    },
+    {
+      "id": "Character_BestDressedFNCS",
+      "name": "Champion Stash'd",
+      "rarity": "uncommon",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bestdressedfncs/icon.png",
+      "description": "No one said winning it all was easy.",
+      "setValue": 10
+    },
+    {
+      "id": "Character_BikeMold",
+      "name": "Iron Man Mk 45",
+      "rarity": "marvel",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bikemold/icon.png",
+      "description": "The Avengers' benefactor and creator of a gamma powered Battle Bus.",
+      "setValue": 5
+    },
+    {
+      "id": "Character_Billy",
+      "name": "A Goat",
+      "rarity": "gaminglegends",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_billy/icon.png",
+      "description": "The GOATest of All Time.",
+      "setValue": 5
+    },
+    {
+      "id": "Character_BillyGold",
+      "name": "Jax Spade",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_billygold/icon.png",
+      "description": "His luck's never gonna run out.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BinGrass",
+      "name": "Captain Phasma",
+      "rarity": "starwars",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bingrass/icon.png",
+      "description": "Loyal captain of the First Order.",
+      "setValue": 5
+    },
+    {
+      "id": "Character_BionicKitty",
+      "name": "Neko-RX1",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bionickitty/icon.png",
+      "description": "Initiate M.E.O.W. protocol.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BionicSmoke",
+      "name": "Carey",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bionicsmoke/icon.png",
+      "description": "Build your victory on the fly.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BirdNest",
+      "name": "Yuji Itadori",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_birdnest/smallicon.png",
+      "description": "Talent like his has not been seen in a thousand years.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BirdNestNavy",
+      "name": "Streetwear Yuji Itadori",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_birdnestnavy/smallicon.png",
+      "description": "Focused and ready to train.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BiruFang",
+      "name": "Core Knight Talus",
+      "rarity": "rare",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_birufang/icon.png",
+      "description": "A kinetic heart, still bound by duty.",
+      "setValue": 15
+    },
+    {
+      "id": "Character_BiscuitFluff",
+      "name": "Pawline",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_biscuitfluff/icon.png",
+      "description": "Have a bunderful day! Or else.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_Bites",
+      "name": "Bytes",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bites/icon.png",
+      "description": "Few survive the journey into darkness.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BitterSweet",
+      "name": "Pineapple Pete",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bittersweet/icon.png",
+      "description": "Bring a whole explosion of flavor.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BlazerVeil",
+      "name": "Antonia",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_blazerveil/smallicon.png",
+      "description": "Destructive by design.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BlingHearts_NPC",
+      "name": "null",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_blinghearts_npc/smallicon.png",
+      "description": "TBD",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BlondeJaw",
+      "name": "Godzilla Evolved",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_blondejaw/icon.png",
+      "description": "King of the Monsters.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BlowWire",
+      "name": "Yulejacket",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_blowwire/icon.png",
+      "description": "Frosty and fearless.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BlueGlaze",
+      "name": "Chase",
+      "rarity": "rare",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_blueglaze/icon.png",
+      "description": "Pure of heart. Nerves of steel.",
+      "setValue": 15
+    },
+    {
+      "id": "Character_BlueJet",
+      "name": "Jun-Hwan",
+      "rarity": "rare",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bluejet/icon.png",
+      "description": "Burn bright. Burn fast.",
+      "setValue": 15
+    },
+    {
+      "id": "Character_BlueMystery_Dark",
+      "name": "Covert Cobalt",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bluemystery_dark/icon.png",
+      "description": "When you need the best, call the best.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BluntWhimsy",
+      "name": "Ayla Winn",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bluntwhimsy/icon.png",
+      "description": "Dangerously sweet.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BoneMarrow",
+      "name": "Crossheart",
+      "rarity": "rare",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bonemarrow/icon.png",
+      "description": "Never skip a beat.",
+      "setValue": 15
+    },
+    {
+      "id": "Character_BoomShot_Blam",
+      "name": "Dynamo TNTina",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_boomshot_blam/icon.png",
+      "description": "Strike a match and light the fuse.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_Booster",
+      "name": "The Engineer",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_booster/icon.png",
+      "description": "Create something masterful.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_Boredom",
+      "name": "Remi",
+      "rarity": "rare",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_boredom/icon.png",
+      "description": "He's got a little devil in him.",
+      "setValue": 15
+    },
+    {
+      "id": "Character_Bountress",
+      "name": "Saskia",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bountress/icon.png",
+      "description": "You don't want to be on her list.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BrainMatter",
+      "name": "Bianca Belair",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_brainmatter/smallicon.png",
+      "description": "The EST of WWE.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BrakePedal",
+      "name": "Young Adult Groot",
+      "rarity": "marvel",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_brakepedal/icon.png",
+      "description": "He loves you guys.",
+      "setValue": 5
+    },
+    {
+      "id": "Character_BraveBuild",
+      "name": "Marshall Never More",
+      "rarity": "icon",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bravebuild/icon.png",
+      "description": "The sharper, but not gentler Eminem.",
+      "setValue": 5
+    },
+    {
+      "id": "Character_BraveBuildSuper",
+      "name": "Rap Boy",
+      "rarity": "icon",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bravebuildsuper/icon.png",
+      "description": "I came to save the game.",
+      "setValue": 5
+    },
+    {
+      "id": "Character_BrawnyBass",
+      "name": "Fish Thicc",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_brawnybass/smallicon.png",
+      "description": "More ripped than the tide.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BrightBionic",
+      "name": "Luminary Hypatia",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_brightbionic/icon.png",
+      "description": "A captain traversing through digital space and time.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BrightDisk",
+      "name": "Heroic Hope",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_brightdisk/icon.png",
+      "description": "See a brighter future.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BrightIon",
+      "name": "Comet",
+      "rarity": "rare",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_brightion/icon.png",
+      "description": "Live life in hyperdrive.",
+      "setValue": 15
+    },
+    {
+      "id": "Character_BriteDino",
+      "name": "Brite Hunter",
+      "rarity": "uncommon",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_britedino/icon.png",
+      "description": "Hunt on the bright side.",
+      "setValue": 10
+    },
+    {
+      "id": "Character_BronzeHat",
+      "name": "Rebel Oro",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bronzehat/icon.png",
+      "description": "Revenge, gilded in gold.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BucketKick",
+      "name": "Knightmare",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bucketkick/icon.png",
+      "description": "Warrior of the midnight rift.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BuffBeak",
+      "name": "Captain Talon",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_buffbeak/icon.png",
+      "description": "The eagle has landed.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BuffCatCruise",
+      "name": "Purradise Meowscles",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_buffcatcruise/icon.png",
+      "description": "From the catwalk to the boardwalk.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_BunnyBR",
+      "name": "Miss Bunny Penny",
+      "rarity": "uncommon",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bunnybr/icon.png",
+      "description": "Spring into action. Save the world!",
+      "setValue": 10
+    },
+    {
+      "id": "Character_BurntBagel",
+      "name": "Pumpkin King",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_burntbagel/icon.png",
+      "description": "Make way for the king of the pumpkin patch.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_ButterPlate",
+      "name": "Mechagodzilla",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_butterplate/icon.png",
+      "description": "An biomechanical anti-Titan weapon made by Apex Cybernetics.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_ButtonCase",
+      "name": "Cody Rhodes",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_buttoncase/icon.png",
+      "description": "He finished his story for him and his family.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_ButtonChild",
+      "name": "Shadow Monks",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_buttonchild/icon.png",
+      "description": "Fear the monkey.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_ByteGear",
+      "name": "The Ron-troller",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_bytegear/icon.png",
+      "description": "The ultimate gamer's final form.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_CabbageSugar",
+      "name": "Allen the Alien",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_cabbagesugar/icon.png",
+      "description": "Is your planet ready for evaluation?",
+      "setValue": 25
+    },
+    {
+      "id": "Character_CafeStove",
+      "name": "Kikoru Shinomiya",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_cafestove/icon.png",
+      "description": "A highly regarded warrior in Kaiju Neutralization.",
+      "setValue": 25
+    },
+    {
+      "id": "Character_CajunTaco",
+      "name": "Marceline",
+      "rarity": "epic",
+      "type": "outfit",
+      "iconUrl": "https://fortnite-api.com/images/cosmetics/br/character_cajuntaco/icon.png",
+      "description": "Your favorite red-drinking vampire queen.",
+      "setValue": 25
+    }
+  ]
+}

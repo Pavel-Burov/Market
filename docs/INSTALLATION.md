@@ -485,4 +485,3 @@ dotnet test tests/EpicGamesMarketplace.SecurityTests
 - [API Documentation](API_REQUESTS.md)
 - [cURL Examples](CURL_EXAMPLES.md)
 - [Performance Testing](../tests/EpicGamesMarketplace.IntegrationTests/Performance/README.md)
-- [Architecture Overview](ARCHITECTURE.md)

@@ -1,5 +1,6 @@
 using EpicGamesMarketplace.Application.Common.Models;
 using EpicGamesMarketplace.Domain.Enums;
+using EpicGamesMarketplace.Domain.Entities;
 
 namespace EpicGamesMarketplace.Application.Common.Interfaces;
 
@@ -19,4 +20,6 @@ public interface IAccountService
     Task<SearchResultDto<AccountListingDto>> GetFeaturedWithPaginationAsync(SearchRequest request);
     Task<bool> UpdateStatusAsync(Guid id, AccountStatus status);
     Task<PurchaseResponse> PurchaseAccountAsync(Guid accountId, Guid buyerId, PurchaseRequest request);
+
+
 }

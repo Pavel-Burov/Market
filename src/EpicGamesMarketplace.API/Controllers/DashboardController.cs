@@ -31,7 +31,12 @@ public class DashboardController : BaseController
         try
         {
             var dashboard = await _dashboardService.GetSellerDashboardAsync(CurrentUserId.Value);
-            return SuccessResponse(dashboard);
+            // Return format matching documentation
+            return Ok(new
+            {
+                success = true,
+                data = dashboard
+            });
         }
         catch (ArgumentException ex)
         {
@@ -53,7 +58,12 @@ public class DashboardController : BaseController
         try
         {
             var dashboard = await _dashboardService.GetBuyerDashboardAsync(CurrentUserId.Value);
-            return SuccessResponse(dashboard);
+            // Return format matching documentation
+            return Ok(new
+            {
+                success = true,
+                data = dashboard
+            });
         }
         catch (ArgumentException ex)
         {
@@ -72,7 +82,12 @@ public class DashboardController : BaseController
         try
         {
             var dashboard = await _dashboardService.GetAdminDashboardAsync();
-            return SuccessResponse(dashboard);
+            // Return format matching documentation
+            return Ok(new
+            {
+                success = true,
+                data = dashboard
+            });
         }
         catch (Exception ex)
         {

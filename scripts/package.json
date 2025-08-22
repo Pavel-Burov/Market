@@ -1,0 +1,12 @@
+{
+  "name": "db-scripts",
+  "version": "1.0.0",
+  "description": "Database utility scripts",
+  "scripts": {
+    "test-api": "node test-api.js",
+    "clear-data": "node clear-account-data.js"
+  },
+  "dependencies": {
+    "pg": "^8.11.3"
+  }
+}

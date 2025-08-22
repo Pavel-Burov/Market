@@ -11,20 +11,13 @@ public class EpicAccountDataConfiguration : IEntityTypeConfiguration<EpicAccount
     {
         builder.HasKey(x => x.Id);
         
-        builder.Property(x => x.AccountId)
-            .IsRequired()
-            .HasMaxLength(100);
+        // AccountId перенесено в AccountListing
             
-        builder.Property(x => x.Email)
-            .IsRequired()
-            .HasMaxLength(255);
+        // Email перенесено в AccountListing
             
-        builder.Property(x => x.Password)
-            .IsRequired()
-            .HasMaxLength(255);
+        // Password перенесено в AccountListing
             
-        builder.Property(x => x.EmailPassword)
-            .HasMaxLength(255);
+        // EmailPassword перенесено в AccountListing
             
         builder.Property(x => x.TotalValue)
             .HasPrecision(18, 2)
@@ -55,21 +48,12 @@ public class EpicAccountDataConfiguration : IEntityTypeConfiguration<EpicAccount
             .HasColumnType("jsonb")
             .HasDefaultValueSql("'[]'::jsonb");
             
-        builder.Property(x => x.TotalCostRub)
-            .HasPrecision(18, 2)
-            .HasDefaultValue(0m);
+        // TotalCostRub удалено
             
-        builder.Property(x => x.TotalCostUsd)
-            .HasPrecision(18, 2)
-            .HasDefaultValue(0m);
+        // TotalCostUsd удалено
             
-        builder.Property(x => x.FormattedTotalRub)
-            .HasMaxLength(50)
-            .HasDefaultValue(string.Empty);
-            
-        builder.Property(x => x.FormattedTotalUsd)
-            .HasMaxLength(50)
-            .HasDefaultValue(string.Empty);
+        // FormattedTotalRub удалено
+        // FormattedTotalUsd удалено
             
         // Relationship with AccountListing
         builder.HasOne(x => x.AccountListing)

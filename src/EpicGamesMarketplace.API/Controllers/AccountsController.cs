@@ -1,6 +1,7 @@
 using EpicGamesMarketplace.API.Filters;
 using EpicGamesMarketplace.Application.Common.Interfaces;
 using EpicGamesMarketplace.Application.Common.Models;
+using EpicGamesMarketplace.Application.Common.Extensions;
 using EpicGamesMarketplace.Domain.Enums;
 using EpicGamesMarketplace.Infrastructure.Identity;
 using Microsoft.AspNetCore.Authorization;
@@ -64,7 +65,18 @@ public class AccountsController : BaseController
             };
 
             var result = await _accountService.GetCatalogWithPaginationAsync(request);
-            return Ok(result);
+            
+            // Преобразуем в плоскую структуру без паролей
+            if (result.Success && result.Data?.Items != null)
+            {
+                var response = result.Data.Items.ToFlatPaginatedDto(
+                    result.Data.Metadata.Pagination.TotalCount, 
+                    result.Data.Metadata.Pagination.Page, 
+                    result.Data.Metadata.Pagination.PageSize);
+                return Ok(response);
+            }
+            
+            return ErrorResponse("Failed to retrieve catalog");
         }
         catch (Exception ex)
         {
@@ -101,7 +113,9 @@ public class AccountsController : BaseController
                 return ErrorResponse("Account not found", 404);
             }
 
-            return SuccessResponse(account);
+            // Преобразуем в плоскую структуру без паролей
+            var response = account.ToFlatDto();
+            return Ok(response);
         }
         catch (Exception ex)
         {
@@ -177,7 +191,18 @@ public class AccountsController : BaseController
             };
 
             var result = await _accountService.SearchWithPaginationAsync(request);
-            return Ok(result);
+            
+            // Преобразуем в плоскую структуру без паролей
+            if (result.Success && result.Data?.Items != null)
+            {
+                var response = result.Data.Items.ToFlatPaginatedDto(
+                    result.Data.Metadata.Pagination.TotalCount, 
+                    result.Data.Metadata.Pagination.Page, 
+                    result.Data.Metadata.Pagination.PageSize);
+                return Ok(response);
+            }
+            
+            return ErrorResponse("Search failed");
         }
         catch (Exception ex)
         {
@@ -228,7 +253,18 @@ public class AccountsController : BaseController
             };
 
             var result = await _accountService.GetFeaturedWithPaginationAsync(request);
-            return Ok(result);
+            
+            // Преобразуем в плоскую структуру без паролей
+            if (result.Success && result.Data?.Items != null)
+            {
+                var response = result.Data.Items.ToFlatPaginatedDto(
+                    result.Data.Metadata.Pagination.TotalCount, 
+                    result.Data.Metadata.Pagination.Page, 
+                    result.Data.Metadata.Pagination.PageSize);
+                return Ok(response);
+            }
+            
+            return ErrorResponse("Failed to get featured accounts");
         }
         catch (Exception ex)
         {
@@ -390,7 +426,12 @@ public class AccountsController : BaseController
             }
 
             var accounts = await _accountService.GetBySellerAsync(CurrentUserId.Value);
-            return SuccessResponse(accounts);
+            // Return format matching documentation
+            return Ok(new
+            {
+                success = true,
+                data = accounts
+            });
         }
         catch (Exception ex)
         {
@@ -433,7 +474,18 @@ public class AccountsController : BaseController
                 return ErrorResponse("Failed to update account status");
             }
 
-            return SuccessResponse<object>(message: "Account status updated successfully");
+            // Return format matching documentation
+            return Ok(new
+            {
+                success = true,
+                message = "Account status updated successfully",
+                data = new
+                {
+                    id = id,
+                    status = request.Status.ToString(),
+                    updatedAt = DateTime.UtcNow
+                }
+            });
         }
         catch (Exception ex)
         {

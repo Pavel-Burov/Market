@@ -35,7 +35,8 @@ public class UserController : BaseController
                 return ErrorResponse("User profile not found", 404);
             }
 
-            return SuccessResponse(profile);
+            // Return direct profile object as per documentation
+            return Ok(profile);
         }
         catch (Exception ex)
         {
@@ -60,7 +61,13 @@ public class UserController : BaseController
         try
         {
             var updatedProfile = await _userService.UpdateUserProfileAsync(CurrentUserId.Value, request);
-            return SuccessResponse(updatedProfile, "Profile updated successfully");
+            // Return format matching documentation
+            return Ok(new
+            {
+                success = true,
+                message = "Profile updated successfully",
+                data = updatedProfile
+            });
         }
         catch (ArgumentException ex)
         {
@@ -90,7 +97,12 @@ public class UserController : BaseController
                 return ErrorResponse("User not found", 404);
             }
 
-            return SuccessResponse(user);
+            // Return format matching documentation
+            return Ok(new
+            {
+                success = true,
+                data = user
+            });
         }
         catch (Exception ex)
         {
@@ -120,7 +132,11 @@ public class UserController : BaseController
                 return ErrorResponse("Failed to change password. Please check your current password.");
             }
 
-            return SuccessResponse<object>(null, "Password changed successfully");
+            return Ok(new
+            {
+                success = true,
+                message = "Password changed successfully"
+            });
         }
         catch (ArgumentException ex)
         {
@@ -145,7 +161,17 @@ public class UserController : BaseController
         try
         {
             var balance = await _userService.GetUserBalanceAsync(CurrentUserId.Value);
-            return SuccessResponse(new { balance });
+            // Return format matching documentation
+            return Ok(new
+            {
+                success = true,
+                data = new
+                {
+                    balance = balance,
+                    currency = "USD",
+                    lastUpdated = DateTime.UtcNow
+                }
+            });
         }
         catch (Exception ex)
         {

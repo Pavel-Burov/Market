@@ -30,43 +30,14 @@
     "account_data": {
       "type": "epic_games",
       "epic_games": {
-        "account_id": "epic_games_aaa_002",
-        "email": "account2@example.com",
-        "total_games": 12,
+        "total_games": 6,
         "games": [
-          {
-            "id": "gta5_premium",
-            "title": "Grand Theft Auto V: Premium Edition",
-            "developer": "Rockstar Games",
-            "genre": "Action/Adventure",
-            "value": {
-              "amount": 29.99,
-              "currency": "USD"
-            },
-            "acquisition_date": "2021-05-15T00:00:00Z"
-          },
-          {
-            "id": "borderlands3",
-            "title": "Borderlands 3",
-            "developer": "Gearbox Software",
-            "genre": "Action/RPG",
-            "value": {
-              "amount": 59.99,
-              "currency": "USD"
-            },
-            "acquisition_date": "2021-09-16T00:00:00Z"
-          },
-          {
-            "id": "ac_valhalla",
-            "title": "Assassin's Creed Valhalla Gold Edition",
-            "developer": "Ubisoft",
-            "genre": "Action/Adventure",
-            "value": {
-              "amount": 99.99,
-              "currency": "USD"
-            },
-            "acquisition_date": "2022-12-15T00:00:00Z"
-          }
+          "Grand Theft Auto V: Premium Edition",
+          "Borderlands 3", 
+          "Assassin's Creed Valhalla Gold Edition",
+          "Tony Hawk's Pro Skater 1 + 2",
+          "Control Ultimate Edition",
+          "Metro Exodus Gold Edition"
         ],
         "value": {
           "amount": 240.00,

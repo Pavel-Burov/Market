@@ -13,18 +13,27 @@ public class AccountListing : BaseEntity
     public bool IsNegotiable { get; set; } = false;
     public bool IsFeatured { get; set; } = false;
     
+    // Consolidated account credentials (moved from EpicAccountData)
+    public string? AccountEmail { get; set; }
+    public string? AccountPassword { get; set; }
+    public string? EmailPassword { get; set; }
+    public string? AccountId { get; set; }
+    
+    // Consolidated processing data (moved from AccountProcessingData)
+    public decimal TotalValue { get; set; } = 0m;
+    public string ProcessingStatus { get; set; } = "pending";
+    public DateTime? ProcessedAt { get; set; }
+    public bool IsVerified { get; set; } = false;
+    public DateTime? VerifiedAt { get; set; }
+    public DateTime? SoldAt { get; set; }
+    
     // Seller information
     public Guid SellerId { get; set; }
     public virtual User Seller { get; set; } = null!;
     
-    // Account data relationships (one-to-one)
+    // Simplified account data relationships (one-to-one)
     public virtual EpicAccountData? EpicData { get; set; }
     public virtual FortniteAccountData? FortniteData { get; set; }
-    
-    // Processing and analytics data
-    public virtual AccountProcessingData? ProcessingData { get; set; }
-    public virtual AccountMetadata? Metadata { get; set; }
-    public virtual AccountAnalytics? Analytics { get; set; }
     
     // Media and metadata
     public virtual ICollection<Screenshot> Screenshots { get; set; } = new List<Screenshot>();
